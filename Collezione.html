@@ -230,7 +230,7 @@ img.grande{display:block;margin:0 auto 1rem;max-width:100%;height:68vh;object-fi
 .quadro img{max-height:12.6rem;max-width:100%;border-radius:2px;box-shadow:0 .2rem .6rem rgba(23,35,42,.45);transition:transform .14s ease-out}body[data-arch=dischi] .quadro img{max-height:9.6rem}
 .quadro .cust{zoom:1.62}.quadro .album{zoom:1.12}
 .tessera:hover .quadro>*{transform:translateY(-.25rem)}.tessera.qui .quadro>*{outline:4px solid var(--segno);outline-offset:2px}
-.tessera b{font:600 .98rem/1.2 var(--titoli);max-width:100%;max-height:2.4em;overflow:hidden;overflow-wrap:anywhere}.tessera small{font-size:.88rem;line-height:1.2;color:var(--tenue);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tessera b{font:600 .98rem/1.2 var(--titoli);max-width:100%;max-height:2.4em;overflow:hidden;overflow-wrap:anywhere}.tessera>small{font-size:.88rem;line-height:1.2;color:var(--tenue);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .coppia button:not(:first-child):not(:last-child){border-left:0}
 .barra .fermati{background:var(--segno);color:#17232a;border-radius:3px;margin:.4rem 0;padding:.2rem .7rem}
 @media (max-width:1000px){.figura{display:grid}}
@@ -1530,8 +1530,8 @@ async function avviaCaccia() {
   if (!q) return;
   const lista = (q === 'tutti' ? senza : nuove).map(r => r[s.id]), io = caccia = { a, n: lista.length, fatte: 0, trovate: 0, ferma: false }, uguali = new Map(); let guasti = 0, fine = '';
   barra();
-  for (const id of lista) {
-    if (io.ferma || (!archivio.cartella && !archivio.prova)) break; const r = db[a]?.righe.get(id); if (!r || copertine.ha(a, id)) { io.fatte++; continue; }
+  for (let x = 0; x < lista.length; x++) {
+    const id = lista[x]; if (io.ferma || (!archivio.cartella && !archivio.prova)) break; const r = db[a]?.righe.get(id); if (!r || copertine.ha(a, id)) { io.fatte++; continue; }
     const k = [nudo(r.TITOLO), r.ANNO, a === 'film' ? r.ID_REGIA : r.ID_NOME].join('|');
     try {
       let b = uguali.get(k), esito = '';                                  // più edizioni dello stesso titolo: una ricerca sola
@@ -1539,7 +1539,7 @@ async function avviaCaccia() {
       if (typeof b === 'string') { esito = b; b = null; }
       if (b) { await copertine.salva(a, id, b); io.trovate++; if (scheda?.id === id && vista === 'scheda' && arch === a) scheda.cop?.(); } else { copertine.tentate[a].set(id, esito); copertine.annota(); }
       guasti = 0; io.fatte++;
-    } catch (e) { console.error(e); if (++guasti >= 8) { fine = `Ricerca interrotta: ${e.message}. Puoi riprenderla più tardi.`; break; } io.pausa = true; aggiornaCaccia(); for (let t = Math.min(90, 4 * 2 ** guasti); t > 0 && !io.ferma; t--) await attendi(1000); io.pausa = false; }   // sito occupato: si aspetta sempre di più
+    } catch (e) { console.error(e); const rete = /^il (sito|computer)/.test(e.message); if (!rete) { if (++guasti >= 3) { fine = 'Ricerca interrotta: non riesco a salvare nella cartella.'; break; } continue; } x--; if (++guasti >= 8) { fine = `Ricerca interrotta: ${e.message}. Puoi riprenderla più tardi.`; break; } io.pausa = true; aggiornaCaccia(); for (let t = Math.min(90, 4 * 2 ** guasti); t > 0 && !io.ferma; t--) await attendi(1000); io.pausa = false; }   // sito occupato: si aspetta sempre di più
     aggiornaCaccia(); await attendi(250);
   }
   caccia = null; await copertine.annota(true); barra(); if (vista === 'ricerca' && tabellaAttiva instanceof Galleria) tabellaAttiva.disegna(true);
