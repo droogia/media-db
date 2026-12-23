@@ -1,10 +1,12 @@
 # media-db
 
-**Version 001.1**
+**Version 001.2**
 
 A catalogue for a private collection of films and discs, in a single, self-contained HTML file (`Collezione.html`). It replaces two Microsoft Access databases, `Film.mdb` and `Dischi.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
 
 **Live:** https://droogia.github.io/media-db/
+
+**Try it without data:** https://droogia.github.io/media-db/Collezione.html#prova opens a few sample cards; nothing is saved.
 
 ![The collection as a shelf of spines](scaffale.png)
 
@@ -23,6 +25,7 @@ A catalogue for a private collection of films and discs, in a single, self-conta
 - [Software architecture](#software-architecture)
 - [Checks](#checks)
 - [Online completion](#online-completion)
+- [Covers](#covers)
 - [Files](#files)
 - [Changelog](#changelog)
 
@@ -30,11 +33,12 @@ A catalogue for a private collection of films and discs, in a single, self-conta
 
 - **Import from Access**: reads the original `.mdb` files, which are never modified
 - **Search** (*Ricerca*): words in any field, or field by field, "contains" or "starts with", with the Access wildcards `*` and `?`; accents and capitals are ignored
-- **Two views**: sortable table with selectable columns (*Tabella*), or a shelf of coloured spines (*Scaffale*)
+- **Three views**: sortable table with selectable columns (*Tabella*), a shelf of coloured spines (*Scaffale*), or a wall of covers (*Copertine*)
 - **Cards** (*Schede*): fast keyboard entry, names completed while typing, warning when the title is already in the collection, duplicate a card for another edition
 - **Lists** (*Elenchi*): directors, actors, countries, formats and so on; rename everywhere, merge duplicates, delete unused entries
 - **Checks** (*Controlli*): finds probable errors and missing fields, fixes the simple ones in one go, exports a report
 - **Online completion** (*Completa da internet*): Wikidata for films, MusicBrainz for discs
+- **Covers**: shown in the card without saving them, or saved in the folder; found one at a time or all together in the background
 - **Readable capitals** (*Maiuscole leggibili*): shows `CITTA' DI CARTA, LA` as `Città di Carta, La` on screen and in print, without touching the stored text
 - **Bulk edit**, **undo** (up to 200 steps per session), **print** with preview, **Excel export**
 - **Automatic saving** with one backup copy per day of use
@@ -243,6 +247,9 @@ flowchart TD
     IMP --> MEM["In-memory data<br>Map id → record"]
     STO <--> MEM
     NET["Wikidata, MusicBrainz"] --> COMP[Online completion]
+    ART["Wikipedia, Cover Art Archive"] --> COV[Covers]
+    COV <--> IMG[("Copertine/<br>image files")]
+    COV --> VIEWS
     COMP --> CARD[Cards]
     CARD --> TX["modifica()<br>change + undo log"]
     LIST[Lists] --> TX
@@ -274,7 +281,8 @@ The script is divided into numbered sections:
 | 15. *Custodie, icone e scaffale* | Drawn cases and sleeves, shelf view |
 | 16. *Controlli* | Check rules |
 | 17. *Completamento da internet* | Wikidata and MusicBrainz clients |
-| 18. *Avvio* | Startup |
+| 18. *Copertine* | Cover search, storage, card controls, background job, gallery view, sample page |
+| 19. *Avvio* | Startup |
 
 ### Data model
 
@@ -305,7 +313,7 @@ Every change goes through `modifica(description, work)`, which records the previ
 
 ### Privacy
 
-The collection stays on the computer, also when the program is opened from the live page. The only network requests are those of *Completa da internet*, which send the title and, for discs, the artist.
+The collection stays on the computer, also when the program is opened from the live page. The only network requests are those of *Completa da internet* and of the cover search, which send the title and, for discs, the artist.
 
 ### The Access reader
 
@@ -334,6 +342,7 @@ The result goes in the first `<script>` of `Collezione.html`. Licences are in `T
 | *Errori quasi certi* (almost certain) | Same value in year and running time\*; stray character in the year\*; impossible year, running time or date; missing apostrophe in the running time\*; repeated actors or gaps; actor not in the list; unbalanced brackets; extra spaces\* | Impossible year; unbalanced brackets; extra spaces\* |
 | *Da guardare* (to look at) | Year different from the one in `COLLOCAZIONE 2`; same film with different years; same number on films that are not paired | Possible duplicates |
 | *Campi mancanti* (missing) | Sixteen fields; year that can be recovered from `COLLOCAZIONE 2`\* | Seven fields |
+| *Copertine* (covers) | Results of the background search: to be chosen, not found | The same |
 | *Elenchi* (lists) | Entries that are equal or differ by one letter | The same |
 
 \* can be corrected for all the cards at once.
@@ -350,6 +359,28 @@ The result goes in the first `<script>` of `Collezione.html`. Licences are in `T
 
 Candidates are ranked by title, year and director (or by medium, year and label). The chosen one is compared with the card, and only fields that are empty or clearly wrong are ticked in advance. Values are converted to the conventions of the archive: capitals, accents as apostrophes, article at the end, existing entries of the lists where they match. No key or registration is needed.
 
+## Covers
+
+| | Films | Discs |
+|---|---|---|
+| Source | Lead image of the [Wikipedia](https://www.wikipedia.org/) page (English, then Italian) linked to the Wikidata entry | [Cover Art Archive](https://coverartarchive.org/), for the edition or, failing that, the album |
+| Size | Up to 330 pixels wide | 250 pixels |
+
+- **In a card**, *Mostra la copertina* finds the cover and only shows it. *Salva la copertina* keeps it, *Un'altra* moves to the next candidate, *Dal computer* or dragging a file onto the picture uses an image of your own (reduced to 700 pixels). With *Mostra sempre*, the cover is looked for every time a card is opened, still without saving it.
+- **All together**: *Cerca le copertine mancanti*, in the *Copertine* view, works in the background, can be stopped, and resumes where it left off. It saves a cover only when title and year or director match (artist and title for discs). The uncertain ones are listed in *Controlli*.
+- *Completa da internet* also offers the cover of the chosen result.
+
+Saved covers are ordinary files in the data folder, named after the card code:
+
+```
+Copertine/
+  Film/145.jpg
+  Dischi/7.jpg
+  ricerca.json      cards already searched, with the outcome
+```
+
+They are not part of the archive files, of the daily backups or of undo.
+
 ## Files
 
 | File | Purpose |
@@ -362,5 +393,6 @@ Candidates are ranked by title, year and director (or by medium, year and label)
 
 ## Changelog
 
+- **v001.2**: covers: shown in the card, saved in the folder, searched in the background; *Copertine* view; sample page
 - **v001.1**: checks with report and automatic corrections; online completion; readable capitals; shelf view, card header with drawn case, colours by format
 - **v001.0**: first version: import from Access, search, cards, lists, prints, Excel export, automatic saving and backups

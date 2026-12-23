@@ -214,6 +214,28 @@ dialog .azioni small{margin-right:auto;align-self:center;font-size:.92rem;color:
 @media (max-width:1000px){.controlli{grid-template-columns:1fr}.figura{display:none}.dorso{grid-template-columns:1fr auto;min-height:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* ===== 001.2: copertine ===== */
+.figura{min-width:7.8rem;min-height:11rem;border-radius:4px}.figura .cust,.figura .album{zoom:1.45}
+.figura img{height:11rem;max-width:12rem;object-fit:contain;border-radius:3px;box-shadow:.2rem .3rem .9rem rgba(0,0,0,.55);cursor:zoom-in;display:block}
+.figura.sopra{outline:3px dashed var(--segno);outline-offset:4px}
+.comandicop{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.45rem;font-size:.95rem;color:#dbe4e8}
+.comandicop button{padding:.15rem .6rem;color:var(--inchiostro)}.comandicop label{display:flex;gap:.35rem;align-items:center;cursor:pointer}.comandicop input{width:1.1rem;height:1.1rem;accent-color:var(--segno)}
+img.grande{display:block;margin:0 auto 1rem;max-width:100%;height:68vh;object-fit:contain}
+.postocop{display:flex;gap:1rem;align-items:center;margin:.2rem 0 .7rem}.postocop img{height:9rem;border-radius:3px;box-shadow:0 2px 8px rgba(23,35,42,.35)}.postocop label{display:flex!important;gap:.5rem;border:0!important;align-items:center}
+.galleria{flex:1;min-height:0;overflow:auto;padding:0 1rem;background:#d3dadd;position:relative}.galleria .corpo{position:relative}
+.galleria .ripiano{background:none;border:0;box-shadow:none;padding:.9rem 0 0;gap:0;align-items:flex-start}
+.tessera{flex:none;background:none;border:0;display:grid;justify-items:center;gap:.15rem;padding:0 .4rem;white-space:normal;min-width:0}
+.tessera:hover:not(:disabled){background:none}
+.quadro{height:12.6rem;display:grid;place-items:end center}body[data-arch=dischi] .quadro{height:9.6rem}
+.quadro img{max-height:12.6rem;max-width:100%;border-radius:2px;box-shadow:0 .2rem .6rem rgba(23,35,42,.45);transition:transform .14s ease-out}body[data-arch=dischi] .quadro img{max-height:9.6rem}
+.quadro .cust{zoom:1.62}.quadro .album{zoom:1.12}
+.tessera:hover .quadro>*{transform:translateY(-.25rem)}.tessera.qui .quadro>*{outline:4px solid var(--segno);outline-offset:2px}
+.tessera b{font:600 .98rem/1.2 var(--titoli);max-width:100%;max-height:2.4em;overflow:hidden;overflow-wrap:anywhere}.tessera small{font-size:.88rem;line-height:1.2;color:var(--tenue);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coppia button:not(:first-child):not(:last-child){border-left:0}
+.barra .fermati{background:var(--segno);color:#17232a;border-radius:3px;margin:.4rem 0;padding:.2rem .7rem}
+@media (max-width:1000px){.figura{display:grid}}
+.tessera .tt{text-align:left}
+
 </style>
 </head>
 <body data-arch="film">
@@ -235,7 +257,7 @@ dialog .azioni small{margin-right:auto;align-self:center;font-size:.92rem;color:
    I dati stanno in due file di testo (JSON, una scheda per riga) nella cartella
    scelta dall'utente; i file .mdb vengono solo letti, mai modificati.
    ========================================================================== */
-const VERSIONE = '001.1';
+const VERSIONE = '001.2';
 
 /* ---------- 1. Struttura dei due archivi ---------------------------------- */
 /* tipi: testo | suggerito (testo con proposte) | elenco (voce di un elenco, si salva l'ID)
@@ -460,7 +482,7 @@ const archivio = {
     } catch { return null; }
   },
   segna(a) {                                   // c'è qualcosa da salvare
-    this.da[a] = true; clearTimeout(this.attesa[a]);
+    if (this.prova) return; this.da[a] = true; clearTimeout(this.attesa[a]);
     if (!this.manuale) this.attesa[a] = setTimeout(() => this.salva(a), 700);
     barra();
   },
@@ -497,7 +519,7 @@ const archivio = {
     for (const k of vecchie.sort().slice(0, -60)) await dir.removeEntry(k);
   }
 };
-addEventListener('beforeunload', e => { if (archivio.da.film || archivio.da.dischi || cambiata()) { for (const a in SCHEMI) if (!archivio.manuale) archivio.salva(a); e.preventDefault(); } });
+addEventListener('beforeunload', e => { if (archivio.da.film || archivio.da.dischi || (cambiata() && !archivio.prova)) { for (const a in SCHEMI) if (!archivio.manuale) archivio.salva(a); e.preventDefault(); } });
 
 async function scegliCartella() {
   let c; try { c = await showDirectoryPicker({ id: 'collezione', mode: 'readwrite' }); }
@@ -537,7 +559,7 @@ async function apri() {
     }
     if (novita.length) avvisa('Importati da Access: ' + novita.join(' e ') + '.');
   } catch (e) { console.error(e); return inizio('Non riesco a leggere la cartella: ' + e.message); }
-  parti(guai);
+  parti(guai); copertine.leggi();
 }
 function parti(guai = []) {
   if (!db.film && !db.dischi) return inizio(guai.join('\n') || 'In questa cartella non ci sono né Film.mdb né Dischi.mdb, né gli archivi di questo programma. Scegli la cartella che li contiene.');
@@ -550,7 +572,7 @@ async function apriFile(files) {               // senza accesso alle cartelle (F
   for (const f of files) try {
     if (/\.mdb$/i.test(f.name)) Object.assign(db, leggiAccess(await f.arrayBuffer())); else { const r = daTesto(await f.text()); db[r.a] = r.d; }
   } catch (e) { guai.push(`${f.name}: ${e.message}`); }
-  parti(guai);
+  parti(guai); copertine.leggi();
 }
 async function inizio(messaggio) {
   vista = 'inizio'; barra();
@@ -574,17 +596,18 @@ function barra() {
   const b = $('#barra'); if (vista === 'inizio') { b.replaceChildren(el('span', { classe: 'stato', style: 'padding:.6rem' }, 'Collezione ' + VERSIONE)); return; }
   const daSalvare = archivio.da.film || archivio.da.dischi;
   const voce = (v, et) => el('button', { classe: 'voce', 'aria-current': vista === v ? 'page' : null, onclick: () => vai(v) }, et);
-  b.replaceChildren(
+  b.replaceChildren(...[
     ...Object.entries(SCHEMI).filter(([a]) => db[a]).map(([a, s]) => el('button', { classe: 'arch', 'aria-pressed': String(a === arch), onclick: () => cambiaArchivio(a) }, icona(a), s.nome)),
     voce('ricerca', 'Ricerca'), voce('scheda', 'Schede'), voce('elenchi', 'Elenchi'), voce('controlli', 'Controlli'),
     el('button', { classe: 'nuovo', title: 'Alt+N', onclick: nuova }, S().nuovo), el('span', { classe: 'sep' }),
-    archivio.manuale ? (daSalvare && el('button', { classe: 'stato guaio', onclick: scaricaTutto }, 'Scarica le modifiche'))
-      : el('span', { classe: 'stato' + (archivio.errore ? ' guaio' : '') }, archivio.errore || (daSalvare ? 'Salvo…' : archivio.ora ? 'Salvato alle ' + archivio.ora : 'Tutto salvato')),
+    caccia && el('span', { classe: 'stato', id: 'caccia' }, testoCaccia()), caccia && el('button', { classe: 'fermati', onclick: () => { caccia.ferma = true; } }, 'Ferma'),
+    archivio.prova ? el('span', { classe: 'stato guaio' }, 'Prova: niente viene salvato') : archivio.manuale ? (daSalvare && el('button', { classe: 'stato guaio', onclick: scaricaTutto }, 'Scarica le modifiche'))
+      : (!caccia || archivio.errore) && el('span', { classe: 'stato' + (archivio.errore ? ' guaio' : '') }, archivio.errore || (daSalvare ? 'Salvo…' : archivio.ora ? 'Salvato alle ' + archivio.ora : 'Tutto salvato')),
     el('button', { disabled: !storia.length, title: storia.length ? 'Annulla: ' + storia.at(-1).descr : '', onclick: annulla }, 'Annulla'),
     el('label', { classe: 'interr', title: 'Cambia solo come si vedono i testi: in archivio le maiuscole restano come sono' }, el('input', { type: 'checkbox', checked: leggibili(), onchange: async e => { ricorda.scrivi('leggibili', e.target.checked); if (vista === 'scheda') { barra(); velature(); scheda.dorso(); } else mostra(vista); } }), 'Maiuscole leggibili'),
     el('button', { title: 'Caratteri più piccoli', 'aria-label': 'Caratteri più piccoli', onclick: () => caratteri(-1) }, 'A−'),
     el('button', { title: 'Caratteri più grandi', 'aria-label': 'Caratteri più grandi', onclick: () => caratteri(1) }, 'A+'),
-    el('button', { onclick: menuArchivio }, 'Archivio'));
+    el('button', { onclick: menuArchivio }, 'Archivio')].filter(Boolean));
 }
 function caratteri(d) {
   const px = Math.max(14, Math.min(30, ricorda.leggi('px', 18) + d)); ricorda.scrivi('px', px);
@@ -676,7 +699,7 @@ function vistaRicerca() {
   let righe = [];
   const visibili = () => { const v = ricorda.leggi('colonne.' + a, s.colonne).filter(n => s.campo[n]); return v.length ? v : s.colonne; };
   const colonne = () => visibili().map(n => ({ k: n, et: s.campo[n].et, w: largh(s.campo[n]), n: s.campo[n].tipo === 'numero', bollo: n === 'ID_SISTEMA' || n === 'ID_SUPPORTO', verso: (st.ordina ?? s.ordine[0]) === n ? st.verso ?? 1 : 0 }));
-  const scaf = ricorda.leggi('scaffale', false), tab = new (scaf ? Scaffale : Tabella)({ colonne: colonne(), cella: (r, k) => vedi(r, k), vuoto: 'Nessuna scheda corrisponde. Togli qualche criterio o scegli "Contiene".',
+  const modoV = ricorda.leggi('vista', 'tabella'), scaf = modoV !== 'tabella', tab = new ({ scaffale: Scaffale, copertine: Galleria }[modoV] ?? Tabella)({ colonne: colonne(), cella: (r, k) => vedi(r, k), vuoto: 'Nessuna scheda corrisponde. Togli qualche criterio o scegli "Contiene".',
     apri: r => { st.ultimo = r[s.id]; giro = righe.map(x => x[s.id]); percorso = null; scheda = { id: r[s.id] }; mostra('scheda'); },
     ordina: k => { $('#ultimi').setAttribute('aria-pressed', 'false'); st.verso = (st.ordina ?? s.ordine[0]) === k ? -(st.verso ?? 1) : 1; st.ordina = k; aggiorna(); } });
   function aggiorna(su = true) {
@@ -700,9 +723,10 @@ function vistaRicerca() {
       altri.length ? el('details', { open: altri.some(c => st.q[c.k]) }, el('summary', {}, 'Altri campi'), altri.map(casella)) : null,
       el('button', { onclick: () => { statoRicerca[a] = { q: {}, ovunque: '' }; mostra('ricerca'); } }, 'Cancella i criteri')),
     el('div', { classe: 'esiti' }, el('div', { classe: 'attrezzi' }, conto,
-      el('div', { classe: 'coppia', role: 'group', 'aria-label': 'Come vedere la collezione' }, [[false, 'Tabella'], [true, 'Scaffale']].map(([v, t]) => el('button', { 'aria-pressed': String(scaf === v), onclick: () => { ricorda.scrivi('scaffale', v); mostra('ricerca'); } }, t))),
+      el('div', { classe: 'coppia', role: 'group', 'aria-label': 'Come vedere la collezione' }, [['tabella', 'Tabella'], ['scaffale', 'Scaffale'], ['copertine', 'Copertine']].map(([v, t]) => el('button', { 'aria-pressed': String(modoV === v), onclick: () => { ricorda.scrivi('vista', v); mostra('ricerca'); } }, t))),
       scaf && el('select', { 'aria-label': 'Ordina per', onchange: e => { st.ordina = null; tab.ordina(e.target.value); } }, s.campi.filter(c => c.tipo !== 'note').map(c => el('option', { value: c.n, selected: (st.ordina ?? s.ordine[0]) === c.n }, 'Per ' + c.et.toLowerCase()))),
       el('button', { id: 'ultimi', 'aria-pressed': String(st.ordina === s.id), onclick: e => { const si = st.ordina !== s.id; st.ordina = si ? s.id : undefined; st.verso = si ? -1 : 1; st.ultimo = null; e.target.setAttribute('aria-pressed', si); aggiorna(); } }, 'Ultimi inseriti'),
+      modoV === 'copertine' && el('button', { classe: 'rete', onclick: avviaCaccia }, 'Cerca le copertine mancanti'),
       !scaf && el('button', { onclick: async () => { if (await scegliColonne(a, visibili())) mostra('ricerca'); } }, 'Colonne'),
       el('button', { disabled: false, onclick: () => modificaInBlocco(righe) }, 'Modifica in blocco'),
       el('button', { onclick: () => scarica(`${s.nome} ${oggi()}.xlsx`, faiExcel(a, righe), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') }, 'Esporta in Excel'),
@@ -816,6 +840,7 @@ async function lascia() {
     for (const [c, t] of voci) nuovo[c.n] = nuovaVoce(op, c, t);
     op.scheda(sc.id, nuovo);
   });
+  if (sc.copPend) { const b = sc.copPend; sc.copPend = null; try { await copertine.salva(arch, sc.id, b); } catch (e) { console.error(e); avvisa('Scheda salvata, ma non riesco a salvare la copertina.'); } }
   for (const c of s.campi) { sc.orig[c.n] = valore(nuovo, c.n).replace(/\r\n/g, '\n'); sc.ing[c.n].value = sc.orig[c.n]; }
   aggiornaSegni(); velature(); return true;
 }
@@ -832,14 +857,14 @@ function vistaScheda() {
   if (!scheda) { if (!ids.length) scheda = { id: null }; else scheda = { id: ids.at(-1) }; }       // Access apriva sull'ultima
   const sc = scheda, rec = sc.id == null ? (sc.base ?? Object.fromEntries(s.campi.map(c => [c.n, c.pred ? (c.tipo === 'elenco' ? idDiVoce(arch, c.elenco, c.pred) : c.pred) : null]))) : d.righe.get(sc.id);
   sc.orig = {}; sc.ing = {}; sc.veli = [];
-  const tit = el('h2'), anno = el('span', { classe: 'anno' }), figura = el('div', { classe: 'figura', 'aria-hidden': 'true' }), sup = el('div', { classe: 'sup' }), gemelli = el('div', { classe: 'gemelli' });
+  const tit = el('h2'), anno = el('span', { classe: 'anno' }), figura = el('div', { classe: 'figura', title: 'Puoi trascinare qui un\'immagine' }), comandi = el('div', { classe: 'comandicop' }), sup = el('div', { classe: 'sup' }), gemelli = el('div', { classe: 'gemelli' });
   const v = n => sc.ing[n].value;
   const dorso = sc.dorso = () => {
     const m = n => leggibili() ? leggibile(v(n), s.campo[n]) : v(n), disco = arch === 'dischi', f = v(disco ? 'ID_SUPPORTO' : 'ID_SISTEMA');
     tit.replaceChildren(...(disco && v('ID_NOME') ? [el('small', {}, m('ID_NOME'))] : []), m('TITOLO') || (sc.id == null ? s.nuovo : 'Senza titolo'), ...(!disco && !vuoto(v('ID_REGIA')) ? [el('small', {}, 'di ' + m('ID_REGIA'))] : []));
     anno.textContent = vuoto(v('ANNO')) ? '' : v('ANNO');
     sup.replaceChildren(...[f, v(disco ? 'ETICHETTA' : 'NUMERO')].filter(x => !vuoto(x)).map((x, i) => el('div', { classe: i || x !== f ? '' : 'targa', style: `--f:${formato(f).c}` }, x)));
-    figura.replaceChildren(disegnaCustodia(arch, m('TITOLO'), disco ? m('ID_NOME') : '', f));
+    figura.replaceChildren(sc.figura ?? disegnaCustodia(arch, m('TITOLO'), disco ? m('ID_NOME') : '', f));
     velature();
   };
   const radice = t => norm(t).replace(/\s*\(.*$/s, '').trim();
@@ -860,7 +885,7 @@ function vistaScheda() {
   sc.muovi = x => muovi(pos < 0 ? ids.length - 1 : pos + x);
   const num = el('input', { classe: 'num', value: pos < 0 ? '' : pos + 1, 'aria-label': 'Vai alla scheda numero', onkeydown: e => { if (e.key === 'Enter') { e.stopPropagation(); muovi(Math.max(0, Math.min(ids.length, +e.target.value || 1) - 1)); } } });
   const modulo = el('div', { classe: 'modulo', onkeydown: tastiModulo }, s.gruppi.map(g => el('fieldset', { classe: 'gruppo' }, g.map(campo))));
-  $('#vista').replaceChildren(el('div', { classe: 'dorso' + (sc.id == null ? ' nuova' : '') }, figura, el('div', { classe: 'chi' }, anno, tit, gemelli), sup), motivo() ?? '', modulo,
+  $('#vista').replaceChildren(el('div', { classe: 'dorso' + (sc.id == null ? ' nuova' : '') }, figura, el('div', { classe: 'chi' }, anno, tit, gemelli, comandi), sup), motivo() ?? '', modulo,
     el('div', { classe: 'piede' },
       el('button', { title: 'Prima scheda', disabled: pos === 0, onclick: () => muovi(0) }, '⏮'), el('button', { disabled: pos === 0, title: 'Pag su', onclick: () => sc.muovi(-1) }, 'Indietro'),
       num, `di ${n0(ids.length)}${giro ? ' trovate' : ''}`,
@@ -873,7 +898,7 @@ function vistaScheda() {
       el('button', { title: 'Per un\'altra edizione dello stesso titolo', onclick: async () => { if (!(await lascia()) || scheda?.id == null) return; const r = D().righe.get(scheda.id); scheda = { id: null, base: r }; giro = null; mostra('scheda'); avvisa('Copia della scheda: cambia quello che serve e salva.'); }, disabled: sc.id == null }, 'Duplica'),
       el('button', { disabled: sc.id == null, onclick: async () => { if (await lascia()) anteprima([D().righe.get(scheda.id)], 'schede'); } }, 'Stampa scheda'),
       el('button', { classe: 'rischio', disabled: sc.id == null, onclick: elimina }, 'Elimina')));
-  dorso(); aggiornaSegni(); if (sc.id == null) { cercaGemelli(); sc.ing[s.campi[0].n].focus(); }
+  dorso(); aggiornaSegni(); copertinaScheda(sc, figura, comandi); if (sc.id == null) { cercaGemelli(); sc.ing[s.campi[0].n].focus(); }
   function motivo() {
     const che = percorso?.motivi?.get(sc.id); if (!percorso) return null;
     return el('div', { classe: 'motivo' }, el('strong', {}, percorso.nome), el('span', {}, che ?? ''),
@@ -1136,14 +1161,16 @@ class Scaffale {                               // stessi comandi della Tabella, 
     if (!tutto && this.da === da && this.a === a) return; this.da = da; this.a = a;
     if (!n) { this.corpo.style.height = 'auto'; this.corpo.replaceChildren(el('div', { classe: 'vuoto' }, this.vuoto)); return; }
     this.corpo.style.height = n * alto + 'px';
+    this.corpo.replaceChildren(...Array.from({ length: a - da }, (_, j) => el('div', { classe: 'ripiano', style: `top:${(da + j) * alto}px;height:${alto}px` }, this.fila(this.righe.slice((da + j) * per, (da + j + 1) * per), (da + j) * per, largo))));
+  }
+  fila(righe, primo, largo) {
     const disco = arch === 'dischi', sup = disco ? 'ID_SUPPORTO' : 'ID_SISTEMA';
-    this.corpo.replaceChildren(...Array.from({ length: a - da }, (_, j) => el('div', { classe: 'ripiano', style: `top:${(da + j) * alto}px;height:${alto}px` },
-      this.righe.slice((da + j) * per, (da + j + 1) * per).map((r, k) => {
-        const i = (da + j) * per + k, t = vedi(r, 'TITOLO'), breve = t.replace(/\s*\(+[vV][.:].*$/, '') || t, nome = disco ? vedi(r, 'ID_NOME') : '', [x, y] = tintaDi(valore(r, 'TITOLO') + (disco ? valore(r, 'ID_NOME') : '')), anno = valore(r, 'ANNO');
+    return righe.map((r, k) => {
+        const i = primo + k, t = vedi(r, 'TITOLO'), breve = t.replace(/\s*\(+[vV][.:].*$/, '') || t, nome = disco ? vedi(r, 'ID_NOME') : '', [x, y] = tintaDi(valore(r, 'TITOLO') + (disco ? valore(r, 'ID_NOME') : '')), anno = valore(r, 'ANNO');
         return el('button', { classe: 'dorsetto' + (i === this.qui ? ' qui' : ''), tabIndex: -1, style: `width:${largo - 3}px;--x:${x};--y:${y};--f:${formato(valore(r, sup)).c}`,
           title: [nome, t, vuoto(anno) ? '' : anno, valore(r, sup), disco ? '' : vedi(r, 'ID_REGIA')].filter(q => !vuoto(q)).join('\n'), onclick: () => { this.qui = i; this.apri(r, i); } },
           el('span', { classe: 'scritta' }, nome ? el('b', {}, nome) : null, nome ? ' ' + breve : breve), el('span', { classe: 'annetto' }, vuoto(anno) ? '' : anno.slice(-2)));
-      }))));
+    });
   }
   scorri() { const { alto, per } = this.misure(), y = Math.floor(this.qui / per) * alto; if (y < this.el.scrollTop) this.el.scrollTop = y; else if (y + alto > this.el.scrollTop + this.el.clientHeight) this.el.scrollTop = y + alto - this.el.clientHeight; this.disegna(true); }
   tasto(e) {
@@ -1193,6 +1220,8 @@ regola('doppio', E, 'Anno e durata uguali', 'Lo stesso valore scritto due volte.
     const u = usi(e), coppie = quasiUguali(d.elenchi[e], e !== 'Supporto');
     lista('voci ' + e, L, `${s.nomiElenco[e]}: voci quasi uguali`, 'Aprendo la voce puoi scriverla come l\'altra: le due vengono unite in tutte le schede.', coppie.map(([a, b]) => { if ((u.get(a) ?? 0) > (u.get(b) ?? 0)) [a, b] = [b, a]; return { id: a, elenco: e, titolo: d.elenchi[e].get(a), che: `${n0(u.get(a) ?? 0)} schede. Somiglia a "${d.elenchi[e].get(b)}" (${n0(u.get(b) ?? 0)})` }; }), { elenco: e });
   }
+  for (const [k, v, n, x] of [['cop dubbio', 'dubbio', 'Copertina da scegliere', 'La ricerca ha trovato qualcosa, ma non è sicura che sia il titolo giusto.'], ['cop nessuna', 'nessuna', 'Copertina non trovata', 'Puoi trascinare un\'immagine sulla scheda, o riprovare con un altro titolo.']])
+    lista(k, 'Copertine', n, x, [...copertine.tentate[arch]].filter(([id, y]) => y === v && d.righe.has(id) && !copertine.ha(arch, id)).map(([id]) => ({ id, che: [d.righe.get(id).ANNO, vedi(d.righe.get(id), film ? 'ID_REGIA' : 'ETICHETTA')].filter(q => !vuoto(q)).join(', ') || 'Senza altri dati' })));
   for (const r of out) r.l = r.l.filter(x => !d.ignorati.has(r.k + '|' + x.id));
   return out.filter(r => r.l.length);
 }
@@ -1205,7 +1234,7 @@ function quasiUguali(m, lettere = true) {                      // uguali, o dive
 }
 const statoControlli = {};
 function vistaControlli() {
-  const s = S(), tutte = regole(), gruppi = [...new Set(tutte.map(r => r.gruppo))].sort((a, b) => ['Errori quasi certi', 'Da guardare', 'Campi mancanti', 'Elenchi'].indexOf(a) - ['Errori quasi certi', 'Da guardare', 'Campi mancanti', 'Elenchi'].indexOf(b));
+  const s = S(), tutte = regole(), gruppi = [...new Set(tutte.map(r => r.gruppo))].sort((a, b) => ['Errori quasi certi', 'Da guardare', 'Campi mancanti', 'Copertine', 'Elenchi'].indexOf(a) - ['Errori quasi certi', 'Da guardare', 'Campi mancanti', 'Copertine', 'Elenchi'].indexOf(b));
   const q = tutte.find(r => r.k === statoControlli[arch]) ?? tutte.find(r => r.gruppo === gruppi[0]);
   if (!q) { $('#vista').replaceChildren(el('div', { classe: 'inizio' }, el('h1', {}, 'Niente da segnalare'), el('p', {}, 'I controlli non trovano errori né campi mancanti.'))); return; }
   statoControlli[arch] = q.k;
@@ -1222,7 +1251,7 @@ function vistaControlli() {
     const n = q.l.length; modifica(`correzione "${q.nome}"`, op => { for (const x of q.l) op.scheda(x.id, q.correggi(D().righe.get(x.id))); }); mostra('controlli'); avvisa(`${n0(n)} schede corrette.`, ['Annulla', annulla]);
   }
   const report = () => scarica(`Controlli ${s.nome} ${oggi()}.xlsx`, excel('Controlli', [['Gruppo', 12], ['Controllo', 22], ['Codice', 5], ['Titolo o voce', 28], ['Che cosa non torna', 40]], tutte.flatMap(r => r.l.map(x => [r.gruppo, r.nome, x.id, x.elenco ? x.titolo : valore(D().righe.get(x.id), 'TITOLO'), x.che]))), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  const dimmi = ['anno', 'durata'].includes(q.k) || ['manca', 'annorecup'].some(k => q.k.startsWith(k)) && ['ANNO', 'ID_REGIA', 'ATTORE 1', 'DURATA', 'TITOLO ORIGINALE', 'ID_NAZIONE', 'ID_GENERE', 'ID_DISTRIBUZIONE', 'MUSICA', 'SCENEGGIATURA', 'FOTOGRAFIA', 'ETICHETTA'].some(k => q.k.endsWith(k));
+  const dimmi = ['anno', 'durata', 'cop dubbio', 'cop nessuna'].includes(q.k) || ['manca', 'annorecup'].some(k => q.k.startsWith(k)) && ['ANNO', 'ID_REGIA', 'ATTORE 1', 'DURATA', 'TITOLO ORIGINALE', 'ID_NAZIONE', 'ID_GENERE', 'ID_DISTRIBUZIONE', 'MUSICA', 'SCENEGGIATURA', 'FOTOGRAFIA', 'ETICHETTA'].some(k => q.k.endsWith(k));
   $('#vista').replaceChildren(el('div', { classe: 'elenchi controlli' },
     el('nav', {}, gruppi.flatMap(g => [el('h3', {}, g), ...tutte.filter(r => r.gruppo === g).map(r => el('button', { 'aria-current': r === q ? 'page' : null, onclick: () => { statoControlli[arch] = r.k; mostra('controlli'); } }, r.nome, el('span', {}, n0(r.l.length))))])),
     el('div', { classe: 'esiti' }, el('div', { classe: 'attrezzi' }, el('strong', {}, (q.k.startsWith('manca') ? 'Senza ' + q.nome.toLowerCase() : q.nome), el('small', {}, q.spiega)),
@@ -1237,9 +1266,10 @@ function vistaControlli() {
    Si inviano solo titolo e nome cercati. Nessuna chiave, nessuna registrazione. */
 const attendi = ms => new Promise(r => setTimeout(r, ms));
 let ultimaMB = 0;
+async function turnoMB() { const t = Math.max(Date.now(), ultimaMB + 1150); ultimaMB = t; await attendi(t - Date.now()); }
 async function scaricaJson(url, mb) {
   for (let giri = 0; ; giri++) {
-    if (mb) { await attendi(Math.max(0, ultimaMB + 1150 - Date.now())); ultimaMB = Date.now(); }
+    if (mb) await turnoMB();
     let r; try { r = await fetch(url, { signal: AbortSignal.timeout(20000) }); }
     catch (e) { throw new Error(e.name === 'TimeoutError' ? 'il sito non risponde' : navigator.onLine ? 'il sito non è raggiungibile' : 'il computer non è collegato a internet'); }
     if (r.ok) return r.json();
@@ -1270,14 +1300,14 @@ async function cercaFilm(testo) {
   const g = n => scheda.ing[n].value, titoli = testo != null ? [testo] : [...new Set([titoloDaCercare(g('TITOLO')), titoloDaCercare(g('TITOLO ORIGINALE'))].filter(t => !vuoto(t)))], ids = [];
   for (const t of titoli) { const q = t.replace(/[^\p{L}\p{N}' ]/gu, ' ').trim(), j = await scaricaJson(WD + 'action=query&list=search&srlimit=12&srprop=&srsearch=' + encodeURIComponent(q + ' haswbstatement:P57')); ids.push(...(j.query?.search ?? []).map(x => x.title)); }
   const unici = [...new Set(ids)].slice(0, 20); if (!unici.length) return [];
-  const j = await scaricaJson(WD + 'action=wbgetentities&props=labels%7Cclaims&languages=it%7Cen%7Cmul&languagefallback=1&ids=' + unici.join('%7C')), voci = Object.values(j.entities ?? {}).filter(e => e.claims);
+  const j = await scaricaJson(WD + 'action=wbgetentities&props=labels%7Cclaims%7Csitelinks&sitefilter=enwiki%7Citwiki&languages=it%7Cen%7Cmul&languagefallback=1&ids=' + unici.join('%7C')), voci = Object.values(j.entities ?? {}).filter(e => e.claims);
   await etichetteWD(voci.flatMap(e => qidWD(e, 'P57')));
   const anno = annoOk(g('ANNO')) ? +g('ANNO') : null, regia = vuoto(g('ID_REGIA')) ? null : norm(g('ID_REGIA')), cercati = titoli.map(norm);
   return voci.map(e => {
     const it = (e.labels.it ?? e.labels.en ?? e.labels.mul)?.value ?? '', orig = valoriWD(e, 'P1476')[0]?.text ?? '', a = annoWD(e), reg = nomiWD(qidWD(e, 'P57')); let p = 0;
     if (anno && a) p += Math.abs(a - anno) <= 1 ? 4 - Math.abs(a - anno) : -3; if (regia) p += reg.some(x => { const k = norm(x); return regia.includes(k) || k.includes(regia); }) ? 5 : -3;
     if ([it, e.labels.en?.value, orig].some(x => x && cercati.includes(norm(x)))) p += 3;
-    return { e, p, titolo: it, sotto: [orig && norm(orig) !== norm(it) ? orig : '', a, reg.join(', ')].filter(Boolean).join(', '), link: valoriWD(e, 'P345')[0] ? 'https://www.imdb.com/title/' + valoriWD(e, 'P345')[0] + '/' : 'https://www.wikidata.org/wiki/' + e.id, nomeLink: valoriWD(e, 'P345')[0] ? 'IMDb' : 'Wikidata', sicuro: p >= 7 };
+    return { e, p, siti: { enwiki: e.sitelinks?.enwiki?.title, itwiki: e.sitelinks?.itwiki?.title }, titolo: it, sotto: [orig && norm(orig) !== norm(it) ? orig : '', a, reg.join(', ')].filter(Boolean).join(', '), link: valoriWD(e, 'P345')[0] ? 'https://www.imdb.com/title/' + valoriWD(e, 'P345')[0] + '/' : 'https://www.wikidata.org/wiki/' + e.id, nomeLink: valoriWD(e, 'P345')[0] ? 'IMDb' : 'Wikidata', sicuro: p >= 7 };
   }).sort((x, y) => y.p - x.p).slice(0, 8);
 }
 const PAESI = { Q30: 'U.S.A.', Q145: 'GRAN BRETAGNA', Q183: 'GERMANIA', Q713750: 'GERMANIA', Q16957: 'GERMANIA', Q7318: 'GERMANIA', Q41304: 'GERMANIA', Q29999: 'OLANDA', Q55: 'OLANDA', Q15180: 'URSS', Q36704: 'JUGOSLAVIA', Q33946: 'CECOSLOVACCHIA', Q884: 'COREA DEL SUD', Q172579: 'ITALIA' };
@@ -1302,18 +1332,19 @@ async function datiFilm(c) {
   for (let i = 1; i <= 5; i++) if (vuoto(scheda.ing['ATTORE ' + i].value)) metti('ATTORE ' + i, altri.shift());
   return d;
 }
-async function cercaDischi(testo) {
-  const g = n => scheda.ing[n].value, pulisci = t => (t ?? '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean), E = l => '(' + l.join(' AND ') + ')';
+async function cercaDischi(testo, g = n => scheda.ing[n].value) {
+  const pulisci = t => (t ?? '').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean), E = l => '(' + l.join(' AND ') + ')';
   const titolo = pulisci(testo ?? titoloDaCercare(g('TITOLO')).split(' / ')[0]), nome = /AA\.VV/.test(g('ID_NOME')) ? [] : pulisci(g('ID_NOME').replace(/\s*\(.*$/, '').split(/ - | \/ /)[0]).filter(x => !/^(THE|JR)$/i.test(x));
   if (!titolo.length) throw new Error('manca il titolo da cercare');
   const url = q => 'https://musicbrainz.org/ws/2/release?fmt=json&limit=40&query=' + encodeURIComponent(q);
   let j = await scaricaJson(url('release:' + E(titolo) + (nome.length ? ' AND artist:' + E(nome) : '')), true);
+  const conNome = nome.length > 0 && j.releases?.length > 0;
   if (!j.releases?.length && nome.length) j = await scaricaJson(url('release:' + E(titolo)), true);
   const forma = formato(g('ID_SUPPORTO')).tipo, anno = +g('ANNO') || null, et = norm(g('ETICHETTA'));
   return (j.releases ?? []).map(r => {
     const f = [...new Set((r.media ?? []).map(m => m.format).filter(Boolean))].join(' + '), lab = [...new Set((r['label-info'] ?? []).map(l => l.label?.name).filter(Boolean))], a = r.date ? +r.date.slice(0, 4) : null; let p = (r.score ?? 0) / 20;
     if (forma === 'vinile' ? /Vinyl/.test(f) : forma === 'cd' ? /CD/.test(f) : forma === 'cassetta' && /Cassette/.test(f)) p += 3; if (anno && a) p += a === anno ? 4 : 0; if (et && lab.some(l => et.includes(norm(l)) || norm(l).includes(et))) p += 4; if (a) p += 1; if (r.status && r.status !== 'Official') p -= 3;
-    return { r, p, titolo: (r['artist-credit'] ?? []).map(x => x.name + (x.joinphrase ?? '')).join('') + ' / ' + r.title, sotto: [a, lab.join(' + '), f, r.country, r.disambiguation].filter(Boolean).join(', '), link: 'https://musicbrainz.org/release/' + r.id, nomeLink: 'MusicBrainz', a, lab };
+    return { r, p, titolo: (r['artist-credit'] ?? []).map(x => x.name + (x.joinphrase ?? '')).join('') + ' / ' + r.title, sotto: [a, lab.join(' + '), f, r.country, r.disambiguation].filter(Boolean).join(', '), link: 'https://musicbrainz.org/release/' + r.id, nomeLink: 'MusicBrainz', a, lab, conNome };
   }).sort((x, y) => y.p - x.p).slice(0, 12);
 }
 async function datiDisco(c) { const d = {}; if (c.a) d.ANNO = String(c.a); if (c.lab.length) d.ETICHETTA = daArchivio(c.lab.join('-')); if (vuoto(scheda.ing.TITOLO.value)) d.TITOLO = daArchivio(c.r.title); return d; }
@@ -1327,32 +1358,224 @@ async function completa() {
   const ids = giro?.filter(i => D().righe.has(i)) ?? [], prossima = sc.id != null ? ids[ids.indexOf(sc.id) + 1] : null, salta = prossima != null && ids.includes(sc.id);
   const pulsanti = (scelte) => azioni.replaceChildren(el('small', {}, `Dati di ${fonte}. Vengono inviati solo titolo e nome.`), el('button', { onclick: () => d.close() }, 'Chiudi'),
     ...(salta ? [el('button', { onclick: () => avanti() }, 'Salta alla prossima')] : []),
-    ...(scelte ? [el('button', { classe: salta ? '' : 'primo', onclick: () => { applica(scelte); d.close(); avvisa('Campi riempiti: controlla e salva.'); } }, 'Metti nella scheda'), ...(salta ? [el('button', { classe: 'primo', onclick: async () => { applica(scelte); d.close(); if (await lascia()) avanti(); } }, 'Salva e prossima')] : [])] : []));
+    ...(scelte ? [el('button', { classe: salta ? '' : 'primo', onclick: () => { applica(scelte); d.close(); if (cambiata()) avvisa('Campi riempiti: controlla e salva.'); } }, 'Metti nella scheda'), ...(salta ? [el('button', { classe: 'primo', onclick: async () => { applica(scelte); d.close(); if (await lascia()) avanti(); } }, 'Salva e prossima')] : [])] : []));
   function avanti() { if (d.open) d.close(); scheda = { id: prossima }; mostra('scheda'); completa(); }
-  function applica(scelte) { for (const [n, v, box] of scelte) if (box.checked) { sc.ing[n].value = v; (sc.fidate ??= new Set()).add(norm(v)); sc.ing[n].dispatchEvent(new Event('input', { bubbles: true })); } }
+  let cop = null;                                  // copertina del risultato scelto
+  function applica(scelte) { if (cop?.box.checked) sc.mettiCop(cop.blob); for (const [n, v, box] of scelte) if (box.checked) { sc.ing[n].value = v; (sc.fidate ??= new Set()).add(norm(v)); sc.ing[n].dispatchEvent(new Event('input', { bubbles: true })); } }
   async function cerca(testo) {
-    const mia = ++volta; confronto.replaceChildren(); pulsanti(); trovati.replaceChildren(el('p', {}, `Cerco su ${fonte}…`));
+    const mia = ++volta; cop = null; confronto.replaceChildren(); pulsanti(); trovati.replaceChildren(el('p', {}, `Cerco su ${fonte}…`));
     try {
-      const l = await (film ? cercaFilm : cercaDischi)(testo); if (mia !== volta || !d.open) return;
+      const l = await (film ? cercaFilm(testo) : cercaDischi(testo ?? undefined)); if (mia !== volta || !d.open) return;
       if (!l.length) { trovati.replaceChildren(el('p', {}, 'Nessun risultato. Prova con meno parole o con il titolo originale.')); return; }
       trovati.replaceChildren(...l.map(c => el('div', { classe: 'trovato' }, el('button', { onclick: ev => scegli(c, ev.currentTarget) }, el('b', {}, c.titolo), el('span', {}, c.sotto)), el('a', { href: c.link, target: '_blank', rel: 'noopener' }, c.nomeLink))));
       if (film ? l[0].sicuro : l.length === 1) scegli(l[0], trovati.querySelector('button'));
     } catch (e) { if (mia === volta && d.open) trovati.replaceChildren(el('p', { classe: 'guasto' }, `Ricerca non riuscita: ${e.message}.`)); }
   }
   async function scegli(c, b) {
-    const mia = ++volta; for (const x of trovati.querySelectorAll('button')) x.classList.toggle('scelto', x === b); confronto.replaceChildren(el('p', {}, 'Leggo i dati…')); pulsanti();
+    const mia = ++volta, posto = el('div', { classe: 'postocop' }), attuale = arch; cop = null; let pronte = null; for (const x of trovati.querySelectorAll('button')) x.classList.toggle('scelto', x === b); confronto.replaceChildren(el('p', {}, 'Leggo i dati…')); pulsanti();
+    immaginePer(attuale, c).then(i => { if (mia !== volta || !d.open) { return; } if (!i) return posto.replaceChildren(el('small', {}, 'Nessuna copertina per questo risultato.')); const box = el('input', { type: 'checkbox', checked: !sc.salvata, disabled: !i.blob }), u = i.blob ? URL.createObjectURL(i.blob) : i.url; if (i.blob) cop = { box, blob: i.blob }; posto.replaceChildren(el('img', { src: u, alt: 'Copertina trovata' }), el('label', {}, box, sc.salvata ? 'Sostituisci la copertina' : 'Salva la copertina')); if (pronte) pulsanti(pronte); }).catch(() => {});
     try {
-      const dati = await (film ? datiFilm : datiDisco)(c); if (mia !== volta || !d.open) return; const scelte = [], righe = [];
+      const dati = await (film ? datiFilm : datiDisco)(c); if (mia !== volta || !d.open) return; const scelte = pronte = [], righe = [];
       for (const x of s.campi) { const v = dati[x.n]; if (!v) continue; const ora = sc.ing[x.n].value, uguale = norm(ora) === norm(v); if (uguale) continue; const box = el('input', { type: 'checkbox', checked: daRifare(x.n, ora) }); scelte.push([x.n, v, box]); righe.push(el('label', {}, box, el('span', {}, x.et), el('span', { classe: 'ora' }, vuoto(ora) ? 'manca' : ora), el('b', {}, v))); }
-      if (!righe.length) { confronto.replaceChildren(el('p', {}, 'Non c\'è niente da aggiungere: i dati coincidono con la scheda.')); return; }
-      confronto.replaceChildren(el('div', { classe: 'testata' }, el('span', {}, ''), el('span', {}, 'Campo'), el('span', {}, 'Nella scheda'), el('span', {}, 'Su ' + fonte)), ...righe); pulsanti(scelte);
+      if (!righe.length) { confronto.replaceChildren(posto, el('p', {}, 'I dati coincidono già con la scheda.')); if (cop) pulsanti(scelte); return; }
+      confronto.replaceChildren(posto, el('div', { classe: 'testata' }, el('span', {}, ''), el('span', {}, 'Campo'), el('span', {}, 'Nella scheda'), el('span', {}, 'Su ' + fonte)), ...righe); pulsanti(scelte);
     } catch (e) { if (mia === volta && d.open) confronto.replaceChildren(el('p', { classe: 'guasto' }, `Lettura non riuscita: ${e.message}.`)); }
   }
   cerca(null);
 }
 
-/* ---------- 18. Avvio ------------------------------------------------------- */
+/* ---------- 18. Copertine --------------------------------------------------- */
+/* Film: immagine della pagina di Wikipedia (inglese, poi italiana) collegata alla voce Wikidata.
+   Dischi: Cover Art Archive, attraverso MusicBrainz.
+   Le immagini salvate stanno in Copertine/Film e Copertine/Dischi, col codice della scheda come nome. */
+const LATO = { film: 'Film', dischi: 'Dischi' };
+const nudo = t => norm(titoloDaCercare(t)).replace(/&/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const copertine = {
+  indice: { film: new Map(), dischi: new Map() }, tentate: { film: new Map(), dischi: new Map() }, memoria: new Map(), urls: new Map(), giro: 0,
+  ha(a, id) { return id != null && this.indice[a].has(id); },
+  async dir(a, crea) { const d = await archivio.cartella.getDirectoryHandle('Copertine', { create: crea }); return a ? d.getDirectoryHandle(LATO[a], { create: crea }) : d; },
+  async leggi() {                                  // elenco dei file, in sottofondo dopo l'apertura
+    const mio = ++this.giro, ind = { film: new Map(), dischi: new Map() }, ten = { film: new Map(), dischi: new Map() };
+    for (const u of this.urls.values()) URL.revokeObjectURL(u); this.urls.clear(); this.memoria.clear(); this.indice = ind; this.tentate = ten;
+    if (!archivio.cartella) return;
+    try {
+      const d = await this.dir(null, false);
+      try { const j = JSON.parse(await (await (await d.getFileHandle('ricerca.json')).getFile()).text()); for (const a in ten) for (const [k, v] of Object.entries(j[a] ?? {})) ten[a].set(+k, v); } catch { /* prima ricerca */ }
+      for (const a in ind) try { for await (const n of (await this.dir(a, false)).keys()) { const m = n.match(/^(\d+)\.(jpg|png|webp|gif)$/i); if (m) ind[a].set(+m[1], n); } } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+    } catch (e) { if (e.name !== 'NotFoundError') console.error(e); }
+    if (mio !== this.giro) return;
+    if (vista === 'ricerca' && tabellaAttiva instanceof Galleria) tabellaAttiva.disegna(true); if (vista === 'scheda') scheda?.cop?.();
+  },
+  async url(a, id) {
+    const k = a + id; let u = this.urls.get(k); if (u) { this.urls.delete(k); this.urls.set(k, u); return u; }
+    if (!this.ha(a, id)) return null;
+    let b = this.memoria.get(k); if (!b) try { b = await (await (await this.dir(a, false)).getFileHandle(this.indice[a].get(id))).getFile(); } catch { this.indice[a].delete(id); return null; }
+    u = URL.createObjectURL(b); this.urls.set(k, u);
+    if (this.urls.size > 600) { const [v, x] = this.urls.entries().next().value; this.urls.delete(v); URL.revokeObjectURL(x); }
+    return u;
+  },
+  scorda(k) { const u = this.urls.get(k); if (u) { URL.revokeObjectURL(u); this.urls.delete(k); } this.memoria.delete(k); },
+  async salva(a, id, blob) {
+    const est = { 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[blob.type] ?? 'jpg', nome = `${id}.${est}`, prima = this.indice[a].get(id);
+    if (archivio.cartella) { const d = await this.dir(a, true), w = await (await d.getFileHandle(nome, { create: true })).createWritable(); await w.write(blob); await w.close(); if (prima && prima !== nome) await d.removeEntry(prima).catch(() => {}); }
+    this.scorda(a + id); if (!archivio.cartella) this.memoria.set(a + id, blob);
+    this.indice[a].set(id, nome); if (this.tentate[a].delete(id)) this.annota();
+  },
+  async togli(a, id) { const n = this.indice[a].get(id); if (archivio.cartella) await (await this.dir(a, false)).removeEntry(n); this.scorda(a + id); this.indice[a].delete(id); },
+  annota(subito) {                                 // ricorda quali schede sono già state cercate
+    clearTimeout(this.t); if (!archivio.cartella) return;
+    const fai = async () => { try { const w = await (await (await this.dir(null, true)).getFileHandle('ricerca.json', { create: true })).createWritable(); await w.write(JSON.stringify(Object.fromEntries(Object.entries(this.tentate).map(([a, m]) => [a, Object.fromEntries(m)])))); await w.close(); } catch (e) { console.error(e); } };
+    if (subito) return fai(); this.t = setTimeout(fai, 3000);
+  }
+};
+async function riduci(blob, max = 700) {           // scansioni e foto: bastano 700 punti
+  const b = await createImageBitmap(blob), k = Math.min(1, max / Math.max(b.width, b.height)); if (k === 1 && blob.type === 'image/jpeg') return blob;
+  const c = el('canvas', { width: Math.round(b.width * k), height: Math.round(b.height * k) }); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); b.close();
+  return new Promise(ok => c.toBlob(ok, 'image/jpeg', .87));
+}
+/* l'immagine come blob; se il sito la lascia vedere ma non leggere, blob resta null e non si può salvare */
+async function prendiImmagine(url) {
+  try { const r = await fetch(url, { signal: AbortSignal.timeout(25000), referrerPolicy: 'no-referrer' }); if (!r.ok) return null; const b = await r.blob(); return b.type.startsWith('image/') ? { url, blob: b } : null; }
+  catch (e) { if (e.name === 'TimeoutError' || !navigator.onLine) throw new Error('il sito non risponde'); return new Promise(ok => { const i = new Image(); i.onload = () => ok({ url, blob: null }); i.onerror = () => ok(null); i.src = url; }); }
+}
+async function immaginePer(a, c) {
+  if (a === 'film') {
+    for (const [l, t] of [['en', c.siti?.enwiki], ['it', c.siti?.itwiki]]) if (t) {
+      const j = await scaricaJson(`https://${l}.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pilicense=any&pithumbsize=330&redirects=1&format=json&formatversion=2&origin=*&titles=${encodeURIComponent(t)}`), u = j.query?.pages?.[0]?.thumbnail?.source;
+      const i = u && await prendiImmagine(u); if (i) return { ...i, fonte: 'Wikipedia', pagina: `https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}` };
+    }
+    return null;
+  }
+  for (const u of ['release/' + c.r.id, c.r['release-group'] && 'release-group/' + c.r['release-group'].id]) { const i = u && await prendiImmagine(`https://coverartarchive.org/${u}/front-250`); if (i) return { ...i, fonte: 'Cover Art Archive', pagina: c.link }; }
+  return null;
+}
+/* Ricerca leggera per le sole copertine: per i film bastano nomi e descrizioni ("film del 1971 diretto da...") */
+async function candidatiCopertina(a, r) {
+  const g = n => valore(r, n, a);
+  if (a === 'dischi') {
+    const l = await cercaDischi(null, g), t = nudo(g('TITOLO')), vari = /AA\.VV/.test(g('ID_NOME')), et = norm(g('ETICHETTA'));
+    for (const c of l) { const x = nudo(c.r.title), tit = x === t || (Math.min(x.length, t.length) > 5 && (x.startsWith(t + ' ') || t.startsWith(x + ' '))); c.certo = tit && (vari ? c.a === +g('ANNO') || c.lab.some(q => et && (et.includes(norm(q)) || norm(q).includes(et))) : c.conNome); }
+    return l.sort((x, y) => y.certo - x.certo);
+  }
+  const anno = annoOk(g('ANNO')) ? +g('ANNO') : null, regia = vuoto(g('ID_REGIA')) ? null : norm(g('ID_REGIA')), pezzi = t => titoloDaCercare(t).split(/ - |: /).map(titoloDaCercare).filter(x => x.length > 3);
+  const titoli = [...new Set([titoloDaCercare(g('TITOLO')), titoloDaCercare(g('TITOLO ORIGINALE')), ...pezzi(g('TITOLO')), ...pezzi(g('TITOLO ORIGINALE'))].filter(t => !vuoto(t)))].slice(0, 5), miei = new Set(titoli.map(nudo)), visti = new Map();
+  for (const t of titoli) {
+    const j = await scaricaJson(WD + 'action=query&list=search&srlimit=8&srprop=&srsearch=' + encodeURIComponent(t.replace(/[^\p{L}\p{N}' ]/gu, ' ').trim() + ' haswbstatement:P57')), ids = (j.query?.search ?? []).map(x => x.title).filter(i => !visti.has(i)); if (!ids.length) continue;
+    const e = await scaricaJson(WD + 'action=wbgetentities&props=labels%7Cdescriptions%7Csitelinks&sitefilter=enwiki%7Citwiki&languages=it%7Cen%7Cfr%7Cde%7Ces%7Cmul&ids=' + ids.join('%7C'));
+    for (const x of Object.values(e.entities ?? {})) {
+      const nomi = Object.values(x.labels ?? {}).map(l => l.value), d = Object.values(x.descriptions ?? {}).map(l => l.value).join(' '), y = +(d.match(/\b(1[89]\d\d|20\d\d)\b/)?.[1] ?? 0), nd = norm(d);
+      const tit = nomi.some(n => miei.has(nudo(n))), reg = !!regia && regia.split(/ - |\/|,/).some(q => { q = q.trim(); return q.length > 3 && nd.includes(q); }), dy = anno && y ? Math.abs(anno - y) : null;
+      visti.set(x.id, { siti: { enwiki: x.sitelinks?.enwiki?.title, itwiki: x.sitelinks?.itwiki?.title }, titolo: x.labels?.it?.value ?? x.labels?.en?.value ?? nomi[0] ?? x.id, sotto: y || '', p: (tit ? 3 : 0) + (reg ? 5 : 0) + (dy == null ? 0 : dy <= 1 ? 4 - dy : -3), certo: !(dy > 2) && (tit && (reg || (dy != null && dy <= 1)) || (reg && dy === 0)) });
+    }
+    if ([...visti.values()].some(c => c.certo)) break;
+  }
+  const l = [...visti.values()].sort((x, y) => y.certo - x.certo || y.p - x.p); if (l.length > 1 && l[0].certo && l[1].certo && l[0].p === l[1].p) l[0].certo = false;
+  return l.filter(c => c.siti.enwiki || c.siti.itwiki);
+}
+
+/* --- nella scheda: vedere la copertina senza salvarla, salvarla, metterne una propria --- */
+const provvisorie = new Map();                     // trovate in questa sessione e non salvate
+function copertinaScheda(sc, figura, box) {
+  const a = arch, k = a + sc.id, mia = () => scheda === sc && vista === 'scheda';
+  const st = sc.stCop = (sc.id != null && provvisorie.get(k)) || { l: null, i: -1, img: null, nota: '' }; if (sc.id != null) provvisorie.set(k, st);
+  if (provvisorie.size > 300) provvisorie.delete(provvisorie.keys().next().value);
+  const b = (t, f, cl) => el('button', { classe: cl ?? '', onclick: f }, t);
+  const sempre = el('label', { title: 'Cerca la copertina ogni volta che apri una scheda, senza salvarla' }, el('input', { type: 'checkbox', checked: ricorda.leggi('mostraCop', false), onchange: e => { ricorda.scrivi('mostraCop', e.target.checked); if (e.target.checked && !st.img && !sc.salvata) mostra_(); } }), 'Mostra sempre');
+  async function disegna() {
+    const u = sc.copPend ? (sc.uPend ??= URL.createObjectURL(sc.copPend)) : copertine.ha(a, sc.id) ? await copertine.url(a, sc.id) : null; if (!mia()) return;
+    sc.salvata = !!u; const x = u ?? st.img?.vedi; sc.figura = x ? el('img', { src: x, alt: 'Copertina', title: 'Clicca per ingrandire', onclick: () => chiedi({ titolo: sc.ing.TITOLO.value, corpo: el('img', { classe: 'grande', src: x, alt: 'Copertina' }), azioni: [['Chiudi', null, 'primo']] }) }) : null; sc.dorso();
+    box.replaceChildren(...(u ? [el('span', {}, sc.copPend ? 'Verrà salvata con la scheda.' : ''), b('Cambia', dalPC), !sc.copPend && b('Togli', togli)] :
+      st.img ? [el('span', {}, (st.l[st.i].certo ? '' : 'Forse è questa: ') + st.l[st.i].titolo + (st.l[st.i].sotto ? ` (${st.l[st.i].sotto})` : '') + '. Solo mostrata, non salvata.'), st.img.blob && b('Salva la copertina', tieni), st.l.length > 1 && b('Un\'altra', () => prossima()), b('Dal computer', dalPC), sempre] :
+      [st.nota && el('span', {}, st.nota), b(st.l ? 'Cerca di nuovo' : 'Mostra la copertina', () => { st.l = null; mostra_(); }), b('Dal computer', dalPC), sempre]).filter(Boolean));
+  }
+  async function mostra_() {
+    const r = { ...(sc.id == null ? {} : db[a].righe.get(sc.id)) }; for (const c of SCHEMI[a].campi) { const v = interpreta(c, sc.ing[c.n].value); r[c.n] = v.v ?? null; }     // vale quello che si vede ora
+    if (vuoto(r.TITOLO)) { st.nota = 'Prima scrivi il titolo.'; return disegna(); }
+    st.nota = 'Cerco la copertina…'; st.img = null; await disegna(); box.querySelectorAll('button').forEach(x => x.disabled = true);
+    try { st.l = await candidatiCopertina(a, r); st.i = -1; await prossima(); } catch (e) { st.l = null; st.nota = `Ricerca non riuscita: ${e.message}.`; if (mia()) disegna(); }
+  }
+  async function prossima() {
+    if (st.img?.blob) URL.revokeObjectURL(st.img.vedi); st.img = null; st.nota = 'Cerco la copertina…'; const n = st.l.length;
+    try { for (let g = 0; g < Math.min(n, 6); g++) { st.i = (st.i + 1) % n; const i = await immaginePer(a, st.l[st.i]); if (i) { i.vedi = i.blob ? URL.createObjectURL(i.blob) : i.url; st.img = i; break; } if (!mia()) { st.nota = ''; return; } } st.nota = st.img ? '' : 'Copertina non trovata.'; }
+    catch (e) { st.nota = `Ricerca non riuscita: ${e.message}.`; }
+    if (mia()) disegna();
+  }
+  async function metti(blob) {
+    try { if (sc.id == null) { sc.copPend = blob; sc.uPend = null; } else await copertine.salva(a, sc.id, blob); if (mia()) await disegna(); avvisa(sc.id == null ? 'La copertina verrà salvata con la scheda.' : 'Copertina salvata.'); }
+    catch (e) { console.error(e); avvisa('Non riesco a salvare la copertina nella cartella.'); }
+  }
+  const tieni = () => metti(st.img.blob);
+  async function propria(f) { try { await metti(await riduci(f)); } catch { avvisa('Questo file non è un\'immagine che il browser sa leggere.'); } }
+  function dalPC() { el('input', { type: 'file', accept: 'image/*', onchange: e => e.target.files[0] && propria(e.target.files[0]) }).click(); }
+  async function togli() { if (!(await chiedi({ titolo: 'Togliere la copertina?', testo: 'Il file viene cancellato dalla cartella Copertine. Non si può annullare.', azioni: [['Tienila', false, 'primo'], ['Togli', true, 'rischio']] }))) return; try { await copertine.togli(a, sc.id); } catch { avvisa('Non riesco a cancellare il file.'); } disegna(); }
+  figura.addEventListener('dragover', e => { e.preventDefault(); figura.classList.add('sopra'); }); figura.addEventListener('dragleave', () => figura.classList.remove('sopra'));
+  figura.addEventListener('drop', e => { e.preventDefault(); figura.classList.remove('sopra'); const f = [...e.dataTransfer.files].find(x => x.type.startsWith('image/')); if (f) propria(f); });
+  sc.cop = disegna; sc.mettiCop = metti; disegna();
+  if (ricorda.leggi('mostraCop', false) && sc.id != null && !st.l && !copertine.ha(a, sc.id)) setTimeout(() => { if (mia() && !st.l && !copertine.ha(a, sc.id)) mostra_(); }, 700);   // chi scorre in fretta non fa partire ricerche
+}
+for (const t of ['dragover', 'drop']) addEventListener(t, e => e.preventDefault());    // un'immagine lasciata fuori posto non deve sostituire la pagina
+
+/* --- ricerca di tutte le copertine mancanti, in sottofondo --- */
+let caccia = null;
+async function avviaCaccia() {
+  if (caccia) return; const a = arch, s = SCHEMI[a];
+  if (!archivio.cartella && !archivio.prova) return avvisa('Per salvare le copertine serve la cartella: apri la pagina con Chrome o Edge.');
+  const senza = [...db[a].righe.values()].filter(r => !copertine.ha(a, r[s.id]) && !vuoto(valore(r, 'TITOLO', a))), nuove = senza.filter(r => !copertine.tentate[a].has(r[s.id]));
+  if (!senza.length) return avvisa('Tutte le schede hanno la copertina.');
+  const ore = n => { const m = Math.ceil(n * (a === 'film' ? 1.5 : 2.5) / 60); return m < 2 ? "circa un minuto" : m < 90 ? `circa ${m} minuti` : `circa ${Math.round(m / 60)} ore`; };
+  const q = await chiedi({ titolo: 'Cerca le copertine mancanti', testo: `${n0(senza.length)} ${s.nome.toLowerCase()} senza copertina, di cui ${n0(nuove.length)} mai cercati.\n\nLa ricerca salva solo le copertine sicure; le altre restano in "Controlli", da scegliere a mano. Puoi continuare a lavorare: basta lasciare aperta la pagina. Se la fermi, la volta dopo riprende da dove era arrivata.`,
+    azioni: [['Chiudi', null], senza.length > nuove.length && [`Tutti (${ore(senza.length)})`, 'tutti'], nuove.length && [`Cerca (${ore(nuove.length)})`, 'nuovi', 'primo']].filter(Boolean) });
+  if (!q) return;
+  const lista = (q === 'tutti' ? senza : nuove).map(r => r[s.id]), io = caccia = { a, n: lista.length, fatte: 0, trovate: 0, ferma: false }, uguali = new Map(); let guasti = 0, fine = '';
+  barra();
+  for (const id of lista) {
+    if (io.ferma || (!archivio.cartella && !archivio.prova)) break; const r = db[a]?.righe.get(id); if (!r || copertine.ha(a, id)) { io.fatte++; continue; }
+    const k = [nudo(r.TITOLO), r.ANNO, a === 'film' ? r.ID_REGIA : r.ID_NOME].join('|');
+    try {
+      let b = uguali.get(k), esito = '';                                  // più edizioni dello stesso titolo: una ricerca sola
+      if (b === undefined) { const l = await candidatiCopertina(a, r); b = null; if (!l.length) esito = 'nessuna'; else if (!l[0].certo) esito = 'dubbio'; else { for (const c of l.filter(c => c.certo).slice(0, a === 'film' ? 1 : 3)) { const i = await immaginePer(a, c); if (i && !i.blob) { fine = 'Il sito lascia vedere le immagini ma non salvarle.'; io.ferma = true; break; } if (i) { b = i.blob; break; } } if (!b) esito = 'nessuna'; } if (io.ferma && !b) break; uguali.set(k, b ?? esito); if (uguali.size > 300) uguali.delete(uguali.keys().next().value); }
+      if (typeof b === 'string') { esito = b; b = null; }
+      if (b) { await copertine.salva(a, id, b); io.trovate++; if (scheda?.id === id && vista === 'scheda' && arch === a) scheda.cop?.(); } else { copertine.tentate[a].set(id, esito); copertine.annota(); }
+      guasti = 0; io.fatte++;
+    } catch (e) { console.error(e); if (++guasti >= 3) { fine = `Ricerca interrotta: ${e.message}.`; break; } await attendi(4000); }
+    aggiornaCaccia(); await attendi(250);
+  }
+  caccia = null; await copertine.annota(true); barra(); if (vista === 'ricerca' && tabellaAttiva instanceof Galleria) tabellaAttiva.disegna(true);
+  avvisa(`${fine || (io.ferma ? 'Ricerca fermata.' : 'Ricerca finita.')} Copertine trovate: ${n0(io.trovate)} su ${n0(io.fatte)}.`);
+}
+const testoCaccia = () => `Copertine: ${n0(caccia.fatte)} di ${n0(caccia.n)}, trovate ${n0(caccia.trovate)}`;
+let ridisegno = 0;
+function aggiornaCaccia() { if (Date.now() - ridisegno > 2500 && caccia?.a === arch && vista === 'ricerca' && tabellaAttiva instanceof Galleria) { ridisegno = Date.now(); tabellaAttiva.disegna(true); } const s = $('#caccia'); if (s && caccia) s.textContent = testoCaccia(); }
+
+/* --- vista a copertine --- */
+class Galleria extends Scaffale {
+  constructor(o) { super(o); this.el.className = 'galleria'; }
+  misure() { const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), film = arch === 'film', per = Math.max(1, Math.floor((this.el.clientWidth - 2 * rem) / ((film ? 9.6 : 10.6) * rem))); return { largo: (this.el.clientWidth - 2 * rem) / per, alto: (film ? 17.6 : 15) * rem, per }; }
+  fila(righe, primo, largo) {
+    const disco = arch === 'dischi', id = S().id, sup = disco ? 'ID_SUPPORTO' : 'ID_SISTEMA', a = arch;
+    return righe.map((r, k) => {
+      const i = primo + k, t = vedi(r, 'TITOLO').replace(/\s*\(+[vV][.:].*$/, '') || vedi(r, 'TITOLO'), nome = disco ? vedi(r, 'ID_NOME') : '', anno = valore(r, 'ANNO'), q = el('span', { classe: 'quadro' }, disegnaCustodia(a, t, nome, valore(r, sup)));
+      if (copertine.ha(a, r[id])) copertine.url(a, r[id]).then(u => { if (u) q.replaceChildren(el('img', { src: u, alt: '', onerror: e => e.target.replaceWith(disegnaCustodia(a, t, nome, valore(r, sup))) })); });
+      return el('button', { classe: 'tessera' + (i === this.qui ? ' qui' : ''), tabIndex: -1, style: `width:${largo}px`, title: [nome, vedi(r, 'TITOLO'), vuoto(anno) ? '' : anno, valore(r, sup)].filter(x => !vuoto(x)).join('\n'), onclick: () => { this.qui = i; this.apri(r, i); } }, q, el('b', {}, t), el('small', {}, disco ? nome : [vuoto(anno) ? '' : anno, valore(r, sup)].filter(x => !vuoto(x)).join(', ')));
+    });
+  }
+}
+
+/* --- pagina di prova: indirizzo con #prova in fondo, pochi titoli di esempio, niente viene salvato --- */
+function datiProva() {
+  const tab = v => new Map(v.map((x, i) => [i + 1, x])), regie = ['.', 'DARIO ARGENTO', 'PIETRO GERMI', 'VALERIO ZURLINI', 'DAMIANO DAMIANI', 'ALFRED HITCHCOCK', 'JOHN LANDIS'], sis = ['.', 'DVD Z.2', 'BLU-RAY Z.B', 'VHS', '4K ULTRA HD+BLU-RAY'];
+  const film = [['PROFONDO ROSSO (v.I) (v.GB)', '1975', 2, 'PROFONDO ROSSO', 5], ["DIVORZIO ALL'ITALIANA", '1961', 3, "DIVORZIO ALL'ITALIANA", 2], ['RAGAZZA CON LA VALIGIA, LA', '1961', 4, 'RAGAZZA CON LA VALIGIA, LA', 3], ['CONFESSIONE DI UN COMMISSARIO DI POLIZIA AL PROCURATORE DELLA REPUBBLICA', '1971', 5, '', 2], ['UCCELLI, GLI (v.o.) (v.I)', '1963', 6, 'BIRDS, THE', 3], ['BLUES BROTHERS, THE', '.', 7, 'BLUES BROTHERS, THE', 4]];
+  const dischi = [['BEATLES, THE', 'ABBEY ROAD', 1969, 1, 'APPLE'], ['MORRICONE ENNIO', 'THE MISSION', 1986, 2, 'VIRGIN'], ['DAVIS MILES', 'KIND OF BLUE', null, 2, '']];
+  const e = { Regia: tab(regie), Attori: tab(['.']), Distribuzione: tab(['.']), Nazione: tab(['.', 'ITALIA', 'U.S.A.']), Genere: tab(['.', 'THRILLER', 'COMMEDIA']), Sistema: tab(sis), Video: tab(['.']), Audio: tab(['.']), Fonte: tab(['.']) };
+  const riga = (a, x) => { const s = SCHEMI[a]; return Object.fromEntries([s.id, ...s.campi.map(c => c.n)].map(n => [n, x[n] ?? null])); }, pros = (n, el_) => ({ ...n, ...Object.fromEntries(Object.entries(el_).map(([k, m]) => [k, m.size + 1])) });
+  db.film = { righe: new Map(film.map((f, i) => [i + 1, riga('film', { ID_FILM: i + 1, TITOLO: f[0], ANNO: f[1], ID_REGIA: f[2], 'TITOLO ORIGINALE': f[3], ID_SISTEMA: f[4], ...Object.fromEntries([1, 2, 3, 4, 5].map(k => ['ATTORE ' + k, '.'])) })])), elenchi: e, prossimi: pros({ FILM: 99 }, e), ignorati: new Map() };
+  const d = { Nomi: tab(dischi.map(x => x[0])), Supporto: tab(['L.P.', 'CD']), Categoria: tab(['GRUPPI STRANIERI']), Collocazione: tab(['GRUPPI STRANIERI']) };
+  db.dischi = { righe: new Map(dischi.map((x, i) => [i + 1, riga('dischi', { ID_DISCO: i + 1, ID_NOME: i + 1, TITOLO: x[1], ANNO: x[2], ID_SUPPORTO: x[3], ETICHETTA: x[4] || null })])), elenchi: d, prossimi: pros({ DISCHI: 99 }, d), ignorati: new Map() };
+}
+
+/* ---------- 19. Avvio ------------------------------------------------------- */
 (async () => {
+  if (location.hash === '#prova') { archivio.prova = archivio.manuale = true; datiProva(); return parti(); }
   if (!archivio.manuale) { const c = await archivio.idb('readonly'); try { if (c && await c.queryPermission?.({ mode: 'readwrite' }) === 'granted') { archivio.cartella = c; return await apri(); } } catch { /* si riparte dalla pagina iniziale */ } }
   inizio();
 })();
