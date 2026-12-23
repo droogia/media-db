@@ -235,6 +235,8 @@ img.grande{display:block;margin:0 auto 1rem;max-width:100%;height:68vh;object-fi
 .barra .fermati{background:var(--segno);color:#17232a;border-radius:3px;margin:.4rem 0;padding:.2rem .7rem}
 @media (max-width:1000px){.figura{display:grid}}
 .tessera .tt{text-align:left}
+dialog.largo .trovati{max-height:11.5rem}dialog.largo .confronto{max-height:min(24rem,42vh)}
+.tessera .cust .tt{font-size:.62rem;overflow-wrap:normal;hyphens:auto}.barra button{padding-inline:.75rem}
 
 </style>
 </head>
@@ -1537,13 +1539,13 @@ async function avviaCaccia() {
       if (typeof b === 'string') { esito = b; b = null; }
       if (b) { await copertine.salva(a, id, b); io.trovate++; if (scheda?.id === id && vista === 'scheda' && arch === a) scheda.cop?.(); } else { copertine.tentate[a].set(id, esito); copertine.annota(); }
       guasti = 0; io.fatte++;
-    } catch (e) { console.error(e); if (++guasti >= 3) { fine = `Ricerca interrotta: ${e.message}.`; break; } await attendi(4000); }
+    } catch (e) { console.error(e); if (++guasti >= 8) { fine = `Ricerca interrotta: ${e.message}. Puoi riprenderla più tardi.`; break; } io.pausa = true; aggiornaCaccia(); for (let t = Math.min(90, 4 * 2 ** guasti); t > 0 && !io.ferma; t--) await attendi(1000); io.pausa = false; }   // sito occupato: si aspetta sempre di più
     aggiornaCaccia(); await attendi(250);
   }
   caccia = null; await copertine.annota(true); barra(); if (vista === 'ricerca' && tabellaAttiva instanceof Galleria) tabellaAttiva.disegna(true);
   avvisa(`${fine || (io.ferma ? 'Ricerca fermata.' : 'Ricerca finita.')} Copertine trovate: ${n0(io.trovate)} su ${n0(io.fatte)}.`);
 }
-const testoCaccia = () => `Copertine: ${n0(caccia.fatte)} di ${n0(caccia.n)}, trovate ${n0(caccia.trovate)}`;
+const testoCaccia = () => `Copertine: ${n0(caccia.fatte)} di ${n0(caccia.n)}, trovate ${n0(caccia.trovate)}${caccia.pausa ? ' (sito occupato, aspetto)' : ''}`;
 let ridisegno = 0;
 function aggiornaCaccia() { if (Date.now() - ridisegno > 2500 && caccia?.a === arch && vista === 'ricerca' && tabellaAttiva instanceof Galleria) { ridisegno = Date.now(); tabellaAttiva.disegna(true); } const s = $('#caccia'); if (s && caccia) s.textContent = testoCaccia(); }
 

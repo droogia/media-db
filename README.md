@@ -367,7 +367,7 @@ Candidates are ranked by title, year and director (or by medium, year and label)
 | Size | Up to 330 pixels wide | 250 pixels |
 
 - **In a card**, *Mostra la copertina* finds the cover and only shows it. *Salva la copertina* keeps it, *Un'altra* moves to the next candidate, *Dal computer* or dragging a file onto the picture uses an image of your own (reduced to 700 pixels). With *Mostra sempre*, the cover is looked for every time a card is opened, still without saving it.
-- **All together**: *Cerca le copertine mancanti*, in the *Copertine* view, works in the background, can be stopped, and resumes where it left off. It saves a cover only when title and year or director match (artist and title for discs). The uncertain ones are listed in *Controlli*.
+- **All together**: *Cerca le copertine mancanti*, in the *Copertine* view, works in the background, can be stopped, and resumes where it left off. When a site is busy it waits and tries again. It saves a cover only when title and year or director match (artist and title for discs). The uncertain ones are listed in *Controlli*.
 - *Completa da internet* also offers the cover of the chosen result.
 
 Saved covers are ordinary files in the data folder, named after the card code:
