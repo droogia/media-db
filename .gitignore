@@ -1,0 +1,6 @@
+# Personal data must never end up in this public repository
+*.mdb
+*.ldb
+*-archivio*.json
+Copie di sicurezza/
+*.xlsx
