@@ -1,8 +1,8 @@
 # media-db
 
-**Version 001.2**
+**Version 001.3**
 
-A catalogue for a private collection of films and discs, in a single, self-contained HTML file (`Collezione.html`). It replaces two Microsoft Access databases, `Film.mdb` and `Dischi.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
+A catalogue for a private collection of films, discs, coins and pens, plus the archive of a closed shop, in a single, self-contained HTML file (`Collezione.html`). It replaces five Microsoft Access databases, `Film.mdb`, `Dischi.mdb`, `Monete.mdb`, `Penne.mdb` and `negozio.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
 
 **Live:** https://droogia.github.io/media-db/
 
@@ -11,6 +11,8 @@ A catalogue for a private collection of films and discs, in a single, self-conta
 ![The collection as a shelf of spines](scaffale.png)
 
 ![A film card](scheda.png)
+
+![The stock of the shop](negozio.png)
 
 *The titles and names in the screenshots are invented. This repository contains the program only, no collection data.*
 
@@ -33,25 +35,28 @@ A catalogue for a private collection of films and discs, in a single, self-conta
 
 - **Import from Access**: reads the original `.mdb` files, which are never modified
 - **Search** (*Ricerca*): words in any field, or field by field, "contains" or "starts with", with the Access wildcards `*` and `?`; accents and capitals are ignored
-- **Three views**: sortable table with selectable columns (*Tabella*), a shelf of coloured spines (*Scaffale*), or a wall of covers (*Copertine*)
+- **One tab for each archive**, with its own fields, views, prints and checks
+- **Several views**: sortable table with selectable columns (*Tabella*), a shelf of coloured spines (*Scaffale*), a wall of covers (*Copertine*), a tray of coins (*Vassoio*), a showcase of pens and boxes (*Vetrina*)
 - **Cards** (*Schede*): fast keyboard entry, names completed while typing, warning when the title is already in the collection, duplicate a card for another edition
 - **Lists** (*Elenchi*): directors, actors, countries, formats and so on; rename everywhere, merge duplicates, delete unused entries
 - **Checks** (*Controlli*): finds probable errors and missing fields, fixes the simple ones in one go, exports a report
 - **Online completion** (*Completa da internet*): Wikidata for films, MusicBrainz for discs
 - **Covers**: shown in the card without saving them, or saved in the folder; found one at a time or all together in the background
+- **Coins and pens**: photographs from the computer, totals by country, event, year, metal or box (*Riepilogo*)
+- **Shop**: stock movements inside each article, purchases and sales, value of the stock at any year, sales by year and month, search across all the sections
 - **Readable capitals** (*Maiuscole leggibili*): shows `CITTA' DI CARTA, LA` as `Città di Carta, La` on screen and in print, without touching the stored text
 - **Bulk edit**, **undo** (up to 200 steps per session), **print** with preview, **Excel export**
 - **Automatic saving** with one backup copy per day of use
 
 ## Getting started
 
-1. Put `Film.mdb` and `Dischi.mdb` in a folder, for example `Documents\Collezione`. (Chrome does not let a page use Documents, Desktop or Downloads themselves, only a folder inside them.)
+1. Put the `.mdb` files (all or some of them) in a folder, for example `Documents\Collezione`. (Chrome does not let a page use Documents, Desktop or Downloads themselves, only a folder inside them.)
 2. Open the live page, or a downloaded copy of `Collezione.html`, with Chrome or Edge.
 3. Click *Scegli la cartella*, choose the folder and allow access.
 
 The data are imported and saved in the same folder. The next time, *Apri la collezione* reopens it. To move to another computer, copy the folder.
 
-After the import, changes made in Access are not picked up: *Archivio* > *Rileggi da Access* replaces the whole archive.
+A database that is kept elsewhere, or found later, can be added with *Archivio* > *Importa da Access*, which accepts files from any folder. After the import, changes made in Access are not picked up: the same command replaces the whole archive, after asking.
 
 Firefox and Safari cannot write to a folder: there the files are opened by hand and changes are saved by downloading them.
 
@@ -70,9 +75,9 @@ Firefox and Safari cannot write to a folder: there the files are opened by hand 
 
 ## The original databases
 
-Both files are in Jet 4 format (Access 2000), converted from an earlier Access version. Each one has a main table and a set of lookup tables. Every lookup table has the same shape: an AutoNumber primary key `ID_x` and one text field.
+All the files are in Jet 4 format (Access 2000), converted from earlier Access versions. `Film.mdb`, `Dischi.mdb` and `Monete.mdb` have a main table and lookup tables; every lookup table has the same shape, an AutoNumber primary key `ID_x` and one text field. `Penne.mdb` has two independent tables, `negozio.mdb` is a small stock management system.
 
-Text lengths are in characters. No field is marked as required.
+Text lengths are in characters. In `Film.mdb` and `Dischi.mdb` no field is marked as required.
 
 ### Film.mdb
 
@@ -172,6 +177,114 @@ erDiagram
 
 Four enforced relationships, without cascading updates or deletes.
 
+### Monete.mdb
+
+```mermaid
+erDiagram
+    Nazione ||--o{ MONETE : ID_NAZIONE
+```
+
+**`MONETE`** (sport coins)
+
+| Field | Type | Content |
+|---|---|---|
+| `ID_MONETA` | AutoNumber | Card code |
+| `ID_NAZIONE` | Long, required | → `Nazione` |
+| `ANNO` | Integer | Year on the coin |
+| `AVVENIMENTO` | Text 50 | Event, usually with its year; the coin can be a few years older |
+| `FIGURA` | Text 20 | Subject |
+| `METALLO` | Text 5 | Chemical symbol: `AG`, `NI`, `CU`, `AL` |
+| `VALORE` | Text 20 | Face value and currency |
+| `COSTO` | Currency | Price paid, in **Italian lire** |
+
+**`Nazione`**: `ID_NAZIONE`, `NAZIONE` (Text 50, required).
+
+### Penne.mdb
+
+Two tables with no relationship between them.
+
+**`PENNE`** (single pens)
+
+| Field | Type | Content |
+|---|---|---|
+| `ID_PENNA` | AutoNumber | Card code |
+| `TIPO` | Text 255 | Maker, model and details, in one free text |
+| `MARCA` | Double | -1 if the pen carries a maker's name, otherwise 0 |
+| `RECLAME` | Double | -1 if it is an advertising pen, otherwise 0. The form did not accept both |
+
+**`RACCOGLITORI`** (boxes and cases, one row each)
+
+| Field | Type | Content |
+|---|---|---|
+| `SCATOLA` | Text 50 | Kind or material of the content; the same text can be repeated on many boxes. Names starting with `-` are sets and cases |
+| `PENNE`, `MATITE`, `TAGLIACARTE`, `SIGILLI`, `TEMPERINI`, `RIGHELLI` | Double | Number of pens, pencils, paper knives, seals, sharpeners, rulers |
+
+This table has **no key**. The program numbers the rows in file order and adds `ID_RACCOGLITORE`.
+
+### negozio.mdb
+
+The names of the relationships below are those used by forms and queries: the file declares only one, not enforced and between the wrong fields, so there are movements that point to deleted articles.
+
+```mermaid
+erDiagram
+    Fornitori ||--o{ Video : Fornitore_video
+    Fornitori ||--o{ Soundtracks : Fornitore_ost
+    Fornitori ||--o{ Libri : Fornitore_book
+    Fornitori ||--o{ Varie : Fornitore_varie
+    Ricerca ||--o{ Video : Ricerca_video
+    Ricerca ||--o{ Soundtracks : Ricerca_ost
+    Ricerca ||--o{ Libri : Ricerca_book
+    Ricerca ||--o{ Varie : Ricerca_varie
+    Video ||--o{ Magazzino_Video : video
+    Soundtracks ||--o{ Magazzino_ost : OST
+    Libri ||--o{ Magazzino_book : book
+    Varie ||--o{ Magazzino_varie : varie
+    Clienti
+```
+
+**Articles**: `Video`, `Soundtracks`, `Libri`, `Varie`. Almost every field name ends with the suffix of the table: `_video`, `_ost`, `_book`, `_varie`.
+
+| Table | Key | Own fields |
+|---|---|---|
+| `Video` | `ID_video` | `Titolo`, `Regia`, `Attori`, `Formato`, `Caratteristiche`, `Etichetta`, `Numero Catalogo` |
+| `Soundtracks` | `ID_ost` | `Nome`, `Cognome`, `Titolo`, `Titolo italiano`, `Formato`, `Etichetta`, `Numero Catalogo` |
+| `Libri` | `ID_book` | `Nome`, `Cognome`, `Titolo`, `Tipo`, `Casa Editrice`, `ISBN` |
+| `Varie` | `ID_varie` | `Genere oggetto`, `Oggetto`, `Caratteristiche` |
+
+Common to all four:
+
+| Field | Type | Content |
+|---|---|---|
+| `Fornitore` | Double | → `Fornitori` |
+| `Copie ordinate` (`Pezzi ordinati` in `Varie`) | Double | Despite the name, a hand-kept copy of the pieces **in stock** |
+| `Data ultimo ordine` | Date/Time | Last order |
+| `Copie vendute` (`Pezzi venduti`) | Double | Never used, always 0. Not imported |
+| `Note` | Text 250 | Notes, often list prices |
+| `Ricerca` | Double | → `Ricerca` |
+
+**Stock movements**: `Magazzino_Video`, `Magazzino_ost`, `Magazzino_book`, `Magazzino_varie`, with the same shape (`x` is the suffix). A row is a purchase, updated when its pieces are sold; the pieces left are `N_x_A - N_x_V`.
+
+| Field | Type | Content | In the archive file |
+|---|---|---|---|
+| `ID_M_x` | AutoNumber | Key | `id` |
+| `x` | Double | → article | (the movement is inside the article) |
+| `Data_A`, `Data_V` | Date/Time | Purchase and (last) sale | `a`, `v` |
+| `N_x_A`, `N_x_V` | Double | Pieces purchased and sold | `na`, `nv` |
+| `Costo_x` | Double | Unit cost in euro. Amounts in lire were converted by an update query | `c` |
+| `Costo$_x` | Double | Unit cost in US dollars | `d` |
+| `Prezzo` | Double | Unit selling price in euro | `p` |
+| `ANNO` | Double | Stock year; it can differ from the year of `Data_A` | `y` |
+
+**Registers**
+
+| Table | Key | Fields |
+|---|---|---|
+| `Clienti` | `ID_Cliente` | `Nome_Cliente`, `Cognome_Cliente`, `Via`, `CAP`, `Città`, `Note` (memo), `Circolari` (-1 / 0: wants the newsletter), `Telefono`, `E_mail` |
+| `Fornitori` | `ID_Fornitore` | `Fornitore`, `Via`, `CAP`, `Città`, `Stato`, `Telefono`, `Fax`, `E-mail`, `HTTP` (all with suffix `_Fornitore`), `Genere`, `Note_Fornitore` (memo) |
+| `Ricerca` | `ID` | `Ricerca` (Text 250): topics such as a genre, an actor or a series, one for each article |
+
+`Errori di incollamento`, left by a failed paste, is not imported.
+
 ### Conventions in the data
 
 - Text is in capitals, except for codes such as `(v.o.)`, names such as `McQUEEN` and some edition notes.
@@ -196,17 +309,31 @@ Four enforced relationships, without cascading updates or deletes.
 | Reports `Lista Dischi`, narrow, medium and wide spacing | The three *Lista dischi* prints |
 | Report title asked at every print | Title box in the print preview |
 
-The only VBA code in the two files is an empty click handler in the `FILM` form.
+| `Monete.mdb`: forms `MONETE`, `Nazione`, query `Ricerca`, report `Lista Monete` with the total cost | *Schede*, *Elenchi*, *Ricerca*, print *Lista monete* |
+| `Penne.mdb`: forms `PENNE`, `RACCOGLITORI`, reports for makers, advertising pens and boxes | The two sections of the tab *Penne*, and their prints, with totals by box |
+| `negozio.mdb`: forms `Video`, `Soundtracks`, `Book`, `Varie` with the stock subform | Article cards with the panel *Magazzino* |
+| Forms `Ricerca ...` with "all" or "in stock" | *Ricerca* with *Solo in magazzino* |
+| `Novità` (arrived since a date) | *Novità: arrivati dal*, in *Ricerca* |
+| `Ricerca magazzino` (one topic in all the sections) | *Ricerca generale*, also by free words |
+| `Magazzino parametri`, `LIFO ...` forms and reports | *Magazzino* |
+| Forms `Clienti`, `Fornitori`, `Ricerca` | Sections *Clienti*, *Fornitori*, *Argomenti* |
+| `Circolari` (newsletter to customers), price update queries | Not carried over: the shop is closed |
+
+The only VBA code in the film and disc files is an empty click handler in the `FILM` form.
 
 Behaviour that differs on purpose:
 
 - The Access film search left out films with an empty value in some of the searched fields. Here they are always found.
 - Renaming an actor updates the films too.
 - The length limits of the text fields no longer apply.
+- *Vendite* (sales by year and month, best sellers) did not exist in Access.
+- When a purchase or a sale is recorded, `Copie ordinate` follows the stock, if it matched before.
+
+The value of the stock follows the Access queries: for each article and stock year, the pieces left at the average unit cost of the purchases of that year. The original queries grouped identical rows before averaging, so their total differs very slightly (about 0.01%); the program uses the exact weighted average.
 
 ## Archive file format
 
-One UTF-8 JSON file per archive, `Film-archivio.json` and `Dischi-archivio.json`, with one entry per line so that it can be read and repaired by hand:
+One UTF-8 JSON file per section, with one entry per line: `Film-`, `Dischi-`, `Monete-`, `Penne-`, `Raccoglitori-archivio.json`, and for the shop `Negozio-video-`, `-colonne-sonore-`, `-libri-`, `-varie-`, `-clienti-`, `-fornitori-`, `-argomenti-archivio.json`. They can be read and repaired by hand:
 
 ```
 {"formato":"collezione","versione":1,"archivio":"dischi","salvato":"2026-12-23T21:58:00.356Z",
@@ -228,12 +355,13 @@ One UTF-8 JSON file per archive, `Film-archivio.json` and `Dischi-archivio.json`
 | Key | Content |
 |---|---|
 | `formato`, `versione` | File type and format version |
-| `archivio` | `film` or `dischi` |
+| `archivio` | Name of the section: `film`, `dischi`, `monete`, `penne`, `raccoglitori`, `video`, `ost`, `libri`, `varie`, `clienti`, `fornitori`, `argomenti` |
 | `salvato` | Time of the last save (UTC) |
 | `prossimi` | Next ID for the main table and for each lookup table; IDs are never reused |
 | `ignorati` | Warnings marked *Va bene così*, as rule and ID joined by a vertical bar |
 | `elenchi` | Lookup tables, as `[id, text]` pairs |
-| `righe` | Records, with the original Access field names and IDs. Empty fields are left out; dates are `YYYY-MM-DD` |
+| `sciolti` | Shop only: movements whose article no longer exists, with the lost code in `rif` |
+| `righe` | Records, with the original Access field names and IDs. Empty fields are left out; dates are `YYYY-MM-DD`. Shop articles keep their movements in `MOV` |
 
 ## Software architecture
 
@@ -241,7 +369,7 @@ Everything is in `Collezione.html`: styles, a compacted Access reader, and the p
 
 ```mermaid
 flowchart TD
-    MDB[("Film.mdb, Dischi.mdb<br>(read only)")] -->|mdb-reader| IMP[Import]
+    MDB[("Access databases<br>(read only)")] -->|mdb-reader| IMP[Import]
     JSON[("*-archivio.json")] <-->|File System Access API| STO[Storage]
     STO --> BAK[("Copie di sicurezza/<br>daily copies")]
     IMP --> MEM["In-memory data<br>Map id → record"]
@@ -255,21 +383,22 @@ flowchart TD
     LIST[Lists] --> TX
     CHECK[Checks] --> TX
     BULK[Bulk edit] --> TX
+    MOV[Stock movements] --> TX
     TX --> MEM
     TX -->|autosave| STO
-    MEM --> VIEWS[Table, shelf, print, Excel]
+    MEM --> VIEWS[Table, shelf, summaries, print, Excel]
 ```
 
 The script is divided into numbered sections:
 
 | Section | Content |
 |---|---|
-| 1. *Struttura dei due archivi* | `SCHEMI`, the description of both archives: fields, types, lookup tables, form groups, search criteria, table columns, prints. Every view is generated from it |
+| 1. *Struttura degli archivi* | `SCHEMI`, the description of every section, and `TAB`, the tabs that group them: fields, types, lookup tables, form groups, search criteria, table columns, prints. Every view is generated from it |
 | 2. *Attrezzi generali* | DOM helper `el()`, text normalisation, dates, dialogs, messages |
 | 3. *Dati in memoria* | `db`, `valore()`, sorting, and `modifica()` / `annulla()` |
 | 4. *Importazione da Access e formato del file* | `leggiAccess()`, `inTesto()`, `daTesto()` |
 | 5. *Cartella, salvataggio automatico, copie di sicurezza* | Folder access, autosave, backups, conflict detection |
-| 6. *Barra e navigazione* | Top bar and switching between views |
+| 6. *Barra e navigazione* | Tabs, sections, switching between views, import of single databases |
 | 7. *Tabella* | Table that draws only the visible rows |
 | 8. *Ricerca* | Criteria, matching, bulk edit |
 | 9. *Caselle con proposte* | Completion boxes, modelled on Access combo boxes |
@@ -278,15 +407,16 @@ The script is divided into numbered sections:
 | 12. *Stampe* | Print layouts and preview |
 | 13. *File Excel* | `.xlsx` writer without libraries |
 | 14. *Maiuscole leggibili* | `leggibile()`, display only |
-| 15. *Custodie, icone e scaffale* | Drawn cases and sleeves, shelf view |
+| 15. *Custodie, icone e scaffale* | Drawn cases, sleeves, coins, pens and boxes; shelf view |
 | 16. *Controlli* | Check rules |
 | 17. *Completamento da internet* | Wikidata and MusicBrainz clients |
 | 18. *Copertine* | Cover search, storage, card controls, background job, gallery view, sample page |
-| 19. *Avvio* | Startup |
+| 19. *Monete, penne e negozio* | Stock panel, linked articles, *Ricerca generale*, *Magazzino*, *Vendite*, *Riepilogo*, checks of the new archives |
+| 20. *Avvio* | Startup |
 
 ### Data model
 
-`db.film` and `db.dischi` have the same shape: `righe` (Map from ID to record), `elenchi` (one Map from ID to text for each lookup table), `prossimi` and `ignorati`. The original field names and IDs are kept, so an archive can always be compared with the Access file it came from.
+All the sections (`db.film`, `db.monete`, `db.video`, ...) have the same shape: `righe` (Map from ID to record), `elenchi` (one Map from ID to text for each lookup table), `prossimi` and `ignorati`. The original field names and IDs are kept, so an archive can always be compared with the Access file it came from.
 
 Field types in `SCHEMI`:
 
@@ -297,6 +427,11 @@ Field types in `SCHEMI`:
 | `elenco` | Entry of a lookup table, stored as its ID |
 | `nomi` | Text taken from a lookup table, stored as text (actors) |
 | `numero`, `data`, `note` | Number, date, multi-line text |
+| `soldi`, `sino` | Amount; yes or no, stored as -1 / 0 |
+| `legame` | Link to a card of another section (supplier, topic), stored as its ID |
+| `calc` | Calculated and not stored: pieces in stock, price, cost in euro |
+
+Fields listed in `liberi` are free text, but *Elenchi* also treats them as lists, so that a value can be renamed or merged everywhere.
 
 ### Changes and undo
 
@@ -306,7 +441,7 @@ Every change goes through `modifica(description, work)`, which records the previ
 
 - The folder is opened with the File System Access API; its handle is kept in IndexedDB, so the browser only has to confirm the permission.
 - Saving starts 0.7 seconds after a change and rewrites the whole archive. The browser writes to a temporary file and then swaps it in, so an interrupted save leaves the previous version intact.
-- Before the first save of the day, the existing file is copied to `Copie di sicurezza`. The last 60 copies of each archive are kept.
+- Before the first save of the day, the existing file is copied to `Copie di sicurezza`. The last 60 copies of each archive are kept (10 for the shop, whose files are larger).
 - If the file was changed by another window in the meantime, the program asks before overwriting it.
 - A damaged archive is reported and never overwritten.
 - `localStorage` only holds display settings: text size, columns, view, capitals.
@@ -347,6 +482,13 @@ The result goes in the first `<script>` of `Collezione.html`. Licences are in `T
 
 \* can be corrected for all the cards at once.
 
+| Archive | Its own checks |
+|---|---|
+| Coins | Year far from the event, unusual metal, possible duplicates, missing fields, similar events, subjects and values |
+| Pens and boxes | Neither or both of maker and advertising, possible duplicates, empty boxes, similar box names |
+| Shop articles | More sold than purchased; impossible dates; sold before the purchase or without a date; cost over twice the price; stock without a cost; `Copie ordinate` different from the stock\*; similar labels, directors, publishers |
+| Registers | Customers without a surname or with the same telephone; suppliers and topics never used |
+
 *Va bene così* hides a warning for good. The rules are in `regole()`.
 
 ## Online completion
@@ -370,12 +512,15 @@ Candidates are ranked by title, year and director (or by medium, year and label)
 - **All together**: *Cerca le copertine mancanti*, in the *Copertine* view, works in the background, can be stopped, and resumes where it left off. When a site is busy it waits and tries again. It saves a cover only when title and year or director match (artist and title for discs). The uncertain ones are listed in *Controlli*.
 - *Completa da internet* also offers the cover of the chosen result.
 
-Saved covers are ordinary files in the data folder, named after the card code:
+Coins, pens and boxes have no online search: their pictures come from the computer.
+
+Saved pictures are ordinary files in the data folder, named after the card code:
 
 ```
 Copertine/
   Film/145.jpg
   Dischi/7.jpg
+  Monete/12.jpg     also Penne/ and Raccoglitori/
   ricerca.json      cards already searched, with the outcome
 ```
 
@@ -388,11 +533,12 @@ They are not part of the archive files, of the daily backups or of undo.
 | `Collezione.html` | The program (HTML, CSS and JavaScript in one file) |
 | `index.html` | Helper that redirects to `Collezione.html`, so the GitHub Pages root URL works |
 | `THIRD-PARTY.txt` | Licences of the bundled Access reader and its dependencies |
-| `scaffale.png`, `scheda.png` | Screenshots used in this README |
+| `scaffale.png`, `scheda.png`, `negozio.png` | Screenshots used in this README |
 | `.gitignore` | Keeps databases, archives and backups out of the repository |
 
 ## Changelog
 
+- **v001.3**: coins, pens and shop archives, each with its own tab; stock movements, stock value, sales; photographs; import of single databases from any folder
 - **v001.2**: covers: shown in the card, saved in the folder, searched in the background; *Copertine* view; sample page
 - **v001.1**: checks with report and automatic corrections; online completion; readable capitals; shelf view, card header with drawn case, colours by format
 - **v001.0**: first version: import from Access, search, cards, lists, prints, Excel export, automatic saving and backups
