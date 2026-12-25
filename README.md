@@ -1,6 +1,6 @@
 # media-db
 
-**Version 001.3**
+**Version 001.4**
 
 A catalogue for a private collection of films, discs, coins and pens, plus the archive of a closed shop, in a single, self-contained HTML file (`Collezione.html`). It replaces five Microsoft Access databases, `Film.mdb`, `Dischi.mdb`, `Monete.mdb`, `Penne.mdb` and `negozio.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
 
@@ -13,6 +13,8 @@ A catalogue for a private collection of films, discs, coins and pens, plus the a
 ![A film card](scheda.png)
 
 ![The stock of the shop](negozio.png)
+
+![The choice of the look](stili.png)
 
 *The titles and names in the screenshots are invented. This repository contains the program only, no collection data.*
 
@@ -44,6 +46,7 @@ A catalogue for a private collection of films, discs, coins and pens, plus the a
 - **Covers**: shown in the card without saving them, or saved in the folder; found one at a time or all together in the background
 - **Coins and pens**: photographs from the computer, totals by country, event, year, metal or box (*Riepilogo*)
 - **Shop**: stock movements inside each article, purchases and sales, value of the stock at any year, sales by year and month, search across all the sections
+- **Thirteen looks** (*Stile*, in the top bar), from the sober default to starship consoles, op art, patchwork, comics and 8 bit. The choice is remembered by the browser; data, functions and prints do not change
 - **Readable capitals** (*Maiuscole leggibili*): shows `CITTA' DI CARTA, LA` as `Città di Carta, La` on screen and in print, without touching the stored text
 - **Bulk edit**, **undo** (up to 200 steps per session), **print** with preview, **Excel export**
 - **Automatic saving** with one backup copy per day of use
@@ -414,6 +417,8 @@ The script is divided into numbered sections:
 | 19. *Monete, penne e negozio* | Stock panel, linked articles, *Ricerca generale*, *Magazzino*, *Vendite*, *Riepilogo*, checks of the new archives |
 | 20. *Avvio* | Startup |
 
+The looks are pure CSS. Every colour, border, font and background is a variable; `[data-pelle]` holds the default values and `[data-pelle=name]` those of each look, followed by its few own rules. All the decorations are original drawings, inline SVG or gradients: no logos, characters, external images or fonts. Paper (`.carta`) resets the variables, so prints are always the same. The list with names and descriptions is `PELLI`, in section 6 of the code.
+
 ### Data model
 
 All the sections (`db.film`, `db.monete`, `db.video`, ...) have the same shape: `righe` (Map from ID to record), `elenchi` (one Map from ID to text for each lookup table), `prossimi` and `ignorati`. The original field names and IDs are kept, so an archive can always be compared with the Access file it came from.
@@ -533,11 +538,12 @@ They are not part of the archive files, of the daily backups or of undo.
 | `Collezione.html` | The program (HTML, CSS and JavaScript in one file) |
 | `index.html` | Helper that redirects to `Collezione.html`, so the GitHub Pages root URL works |
 | `THIRD-PARTY.txt` | Licences of the bundled Access reader and its dependencies |
-| `scaffale.png`, `scheda.png`, `negozio.png` | Screenshots used in this README |
+| `scaffale.png`, `scheda.png`, `negozio.png`, `stili.png` | Screenshots used in this README |
 | `.gitignore` | Keeps databases, archives and backups out of the repository |
 
 ## Changelog
 
+- **v001.4**: thirteen selectable looks
 - **v001.3**: coins, pens and shop archives, each with its own tab; stock movements, stock value, sales; photographs; import of single databases from any folder
 - **v001.2**: covers: shown in the card, saved in the folder, searched in the background; *Copertine* view; sample page
 - **v001.1**: checks with report and automatic corrections; online completion; readable capitals; shelf view, card header with drawn case, colours by format
