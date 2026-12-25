@@ -1,8 +1,8 @@
 # media-db
 
-**Version 001.4**
+**Version 001.5**
 
-A catalogue for a private collection of films, discs, coins and pens, plus the archive of a closed shop, in a single, self-contained HTML file (`Collezione.html`). It replaces five Microsoft Access databases, `Film.mdb`, `Dischi.mdb`, `Monete.mdb`, `Penne.mdb` and `negozio.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
+A catalogue for a private collection of films, discs, coins and pens, plus the archive of a closed shop with its invoices and an address labeller, in a single, self-contained HTML file (`Collezione.html`). It replaces seven Microsoft Access databases, `Film.mdb`, `Dischi.mdb`, `Monete.mdb`, `Penne.mdb`, `negozio.mdb`, `Fatture.mdb` and `posta_convertito.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
 
 **Live:** https://droogia.github.io/media-db/
 
@@ -13,6 +13,8 @@ A catalogue for a private collection of films, discs, coins and pens, plus the a
 ![A film card](scheda.png)
 
 ![The stock of the shop](negozio.png)
+
+![An invoice](fattura.png)
 
 ![The choice of the look](stili.png)
 
@@ -46,7 +48,9 @@ A catalogue for a private collection of films, discs, coins and pens, plus the a
 - **Covers**: shown in the card without saving them, or saved in the folder; found one at a time or all together in the background
 - **Coins and pens**: photographs from the computer, totals by country, event, year, metal or box (*Riepilogo*)
 - **Shop**: stock movements inside each article, purchases and sales, value of the stock at any year, sales by year and month, search across all the sections
-- **Thirteen looks** (*Stile*, in the top bar), from the sober default to starship consoles, op art, patchwork, comics and 8 bit. The choice is remembered by the browser; data, functions and prints do not change
+- **Invoices** (*Fatture*): lines with VAT included, recap by VAT code, automatic number, printed invoice and register, totals by year and customer
+- **Post** (*Posta*): a list of addresses, typed or taken from the other archives, printed as envelope labels, return receipt labels and a postal list
+- **Fifteen looks** (*Stile*, in the top bar), from the sober default to starship consoles, op art, patchwork, comics, 8 bit, casino lights and a 1997 home page. The choice is remembered by the browser; data, functions and prints do not change
 - **Readable capitals** (*Maiuscole leggibili*): shows `CITTA' DI CARTA, LA` as `Città di Carta, La` on screen and in print, without touching the stored text
 - **Bulk edit**, **undo** (up to 200 steps per session), **print** with preview, **Excel export**
 - **Automatic saving** with one backup copy per day of use
@@ -78,7 +82,7 @@ Firefox and Safari cannot write to a folder: there the files are opened by hand 
 
 ## The original databases
 
-All the files are in Jet 4 format (Access 2000), converted from earlier Access versions. `Film.mdb`, `Dischi.mdb` and `Monete.mdb` have a main table and lookup tables; every lookup table has the same shape, an AutoNumber primary key `ID_x` and one text field. `Penne.mdb` has two independent tables, `negozio.mdb` is a small stock management system.
+All the files are in Jet 4 format (Access 2000), converted from earlier Access versions. `Film.mdb`, `Dischi.mdb` and `Monete.mdb` have a main table and lookup tables; every lookup table has the same shape, an AutoNumber primary key `ID_x` and one text field. `Penne.mdb` has two independent tables, `negozio.mdb` is a small stock management system, `Fatture.mdb` holds its invoices and `posta_convertito.mdb` is a tool for printing labels.
 
 Text lengths are in characters. In `Film.mdb` and `Dischi.mdb` no field is marked as required.
 
@@ -288,6 +292,50 @@ Common to all four:
 
 `Errori di incollamento`, left by a failed paste, is not imported.
 
+### Fatture.mdb
+
+No relationship is declared; these are the ones used by forms and queries.
+
+```mermaid
+erDiagram
+    Anagrafica ||--o{ Fatture : ID_cliente
+    Fatture ||--o{ Articoli : Fattura
+    IVA ||--o{ Articoli : IVA
+```
+
+| Table | Field | Type | Content |
+|---|---|---|---|
+| `Fatture` | `ID_Fattura` | AutoNumber | Card code |
+| | `Data` | Date/Time | Date |
+| | `Numero` | Double | Invoice number; it restarts every year |
+| | `ID_cliente` | Double | → `Anagrafica` |
+| | `Sconto` | Double | Discount in euro, stored as a **negative** amount |
+| `Articoli` | `ID_Articolo` | AutoNumber | Line code |
+| | `Descrizione` | Text 250 | Description |
+| | `Quantità` | Double | Quantity |
+| | `Prezzo_unitario` | Double | Unit price in euro, **VAT included** |
+| | `IVA` | Double | → `IVA.Codice` |
+| | `Fattura` | Double | → `Fatture` |
+| `IVA` | `Codice` | Double | VAT code |
+| | `Aliq` | Double | Rate, in percent |
+| | `Descr`, `Art` | Text 50 | Reason of the exemption and article of the law, for the codes at 0% |
+| `Anagrafica` | `ID_Anagrafica` | AutoNumber | Card code |
+| | `Genere` | Text 50 | Form of address: `Egr. Sig.`, `Gent. Sig.ra`, `Spett.le` |
+| | `Cliente`, `Via`, `CAP`, `Città`, `Prov` | Text | Name and address |
+| | `CF`, `PI` | Text 50 | Tax code, VAT number |
+
+The amounts are not stored. For each VAT code of an invoice:
+
+- total = sum of `Quantità` × `Prezzo_unitario`
+- taxable amount = total / (1 + rate), rounded to cents
+- tax = taxable amount × rate, rounded to cents
+
+The amount to pay is the total of the invoice plus the (negative) discount. The program uses the same formulas and the same rounding.
+
+### posta_convertito.mdb
+
+One table, `CLIENTI`, with no key: `tit` (form of address, Text 50), `socio` (name, Text 255), `via` (Text 255), `CAP` (Text 50), `CITTA'` (Text 255), `PROV` (Text 255). It is a work list and not an archive: the addresses of a mailing were typed, printed, and then deleted by a macro, so an empty file is normal. The program adds `ID_DESTINATARIO`.
+
 ### Conventions in the data
 
 - Text is in capitals, except for codes such as `(v.o.)`, names such as `McQUEEN` and some edition notes.
@@ -311,7 +359,6 @@ Common to all four:
 | Reports `Report Scheda`, `Report scheda istantaneo` | Print *Schede complete*, button *Stampa scheda* |
 | Reports `Lista Dischi`, narrow, medium and wide spacing | The three *Lista dischi* prints |
 | Report title asked at every print | Title box in the print preview |
-
 | `Monete.mdb`: forms `MONETE`, `Nazione`, query `Ricerca`, report `Lista Monete` with the total cost | *Schede*, *Elenchi*, *Ricerca*, print *Lista monete* |
 | `Penne.mdb`: forms `PENNE`, `RACCOGLITORI`, reports for makers, advertising pens and boxes | The two sections of the tab *Penne*, and their prints, with totals by box |
 | `negozio.mdb`: forms `Video`, `Soundtracks`, `Book`, `Varie` with the stock subform | Article cards with the panel *Magazzino* |
@@ -320,6 +367,12 @@ Common to all four:
 | `Ricerca magazzino` (one topic in all the sections) | *Ricerca generale*, also by free words |
 | `Magazzino parametri`, `LIFO ...` forms and reports | *Magazzino* |
 | Forms `Clienti`, `Fornitori`, `Ricerca` | Sections *Clienti*, *Fornitori*, *Argomenti* |
+| `Fatture.mdb`: form `Fatture` with the subforms of lines and VAT recap | Invoice cards with the lines and the recap |
+| Report of the invoice, with the letterhead of the shop | *Stampa la fattura*. The letterhead is typed once and is kept only in the archive file |
+| Queries that converted lire to euro | Not needed: the amounts are already in euro |
+| `posta_convertito.mdb`: envelope labels (105 × 37 mm, two per row), A.R. labels (70 × 25 mm, three per row), postal list | *Etichette per buste*, *Etichette A.R.*, *Distinta postale*. The size can be changed, and labels already used on a sheet can be skipped |
+| Macro `INDIRIZZO`, which filled in Turin and its province from the postcode | The same, when the postcode is typed |
+| Macro `ELIMINAZIONE`, which emptied the table | *Svuota l'elenco*, with undo |
 | `Circolari` (newsletter to customers), price update queries | Not carried over: the shop is closed |
 
 The only VBA code in the film and disc files is an empty click handler in the `FILM` form.
@@ -336,7 +389,7 @@ The value of the stock follows the Access queries: for each article and stock ye
 
 ## Archive file format
 
-One UTF-8 JSON file per section, with one entry per line: `Film-`, `Dischi-`, `Monete-`, `Penne-`, `Raccoglitori-archivio.json`, and for the shop `Negozio-video-`, `-colonne-sonore-`, `-libri-`, `-varie-`, `-clienti-`, `-fornitori-`, `-argomenti-archivio.json`. They can be read and repaired by hand:
+One UTF-8 JSON file per section, with one entry per line: `Film-`, `Dischi-`, `Monete-`, `Penne-`, `Raccoglitori-archivio.json`, and for the shop `Negozio-video-`, `-colonne-sonore-`, `-libri-`, `-varie-`, `-clienti-`, `-fornitori-`, `-argomenti-archivio.json`; then `Fatture-`, `Fatture-clienti-`, `Fatture-iva-` and `Posta-archivio.json`. They can be read and repaired by hand:
 
 ```
 {"formato":"collezione","versione":1,"archivio":"dischi","salvato":"2026-12-23T21:58:00.356Z",
@@ -358,13 +411,14 @@ One UTF-8 JSON file per section, with one entry per line: `Film-`, `Dischi-`, `M
 | Key | Content |
 |---|---|
 | `formato`, `versione` | File type and format version |
-| `archivio` | Name of the section: `film`, `dischi`, `monete`, `penne`, `raccoglitori`, `video`, `ost`, `libri`, `varie`, `clienti`, `fornitori`, `argomenti` |
+| `archivio` | Name of the section: `film`, `dischi`, `monete`, `penne`, `raccoglitori`, `video`, `ost`, `libri`, `varie`, `clienti`, `fornitori`, `argomenti`, `fatture`, `intestatari`, `aliquote`, `posta` |
 | `salvato` | Time of the last save (UTC) |
 | `prossimi` | Next ID for the main table and for each lookup table; IDs are never reused |
 | `ignorati` | Warnings marked *Va bene così*, as rule and ID joined by a vertical bar |
 | `elenchi` | Lookup tables, as `[id, text]` pairs |
-| `sciolti` | Shop only: movements whose article no longer exists, with the lost code in `rif` |
-| `righe` | Records, with the original Access field names and IDs. Empty fields are left out; dates are `YYYY-MM-DD`. Shop articles keep their movements in `MOV` |
+| `sciolti` | Shop and invoices: movements, or invoice lines, whose article or invoice no longer exists, with the lost code in `rif`. They are kept, but not counted |
+| `intestazione` | Invoices only: letterhead to print |
+| `righe` | Records, with the original Access field names and IDs. Empty fields are left out; dates are `YYYY-MM-DD`. Shop articles keep their movements in `MOV`, invoices their lines in `RIGHE` |
 
 ## Software architecture
 
@@ -415,7 +469,8 @@ The script is divided into numbered sections:
 | 17. *Completamento da internet* | Wikidata and MusicBrainz clients |
 | 18. *Copertine* | Cover search, storage, card controls, background job, gallery view, sample page |
 | 19. *Monete, penne e negozio* | Stock panel, linked articles, *Ricerca generale*, *Magazzino*, *Vendite*, *Riepilogo*, checks of the new archives |
-| 20. *Avvio* | Startup |
+| 20. *Fatture e posta* | Invoice lines and totals, letterhead, invoice and label prints, choice of addresses, checks |
+| 21. *Avvio* | Startup |
 
 The looks are pure CSS. Every colour, border, font and background is a variable; `[data-pelle]` holds the default values and `[data-pelle=name]` those of each look, followed by its few own rules. All the decorations are original drawings, inline SVG or gradients: no logos, characters, external images or fonts. Paper (`.carta`) resets the variables, so prints are always the same. The list with names and descriptions is `PELLI`, in section 6 of the code.
 
@@ -434,7 +489,7 @@ Field types in `SCHEMI`:
 | `numero`, `data`, `note` | Number, date, multi-line text |
 | `soldi`, `sino` | Amount; yes or no, stored as -1 / 0 |
 | `legame` | Link to a card of another section (supplier, topic), stored as its ID |
-| `calc` | Calculated and not stored: pieces in stock, price, cost in euro |
+| `calc` | Calculated and not stored: pieces in stock, price, cost in euro, invoice totals |
 
 Fields listed in `liberi` are free text, but *Elenchi* also treats them as lists, so that a value can be renamed or merged everywhere.
 
@@ -492,6 +547,8 @@ The result goes in the first `<script>` of `Collezione.html`. Licences are in `T
 | Coins | Year far from the event, unusual metal, possible duplicates, missing fields, similar events, subjects and values |
 | Pens and boxes | Neither or both of maker and advertising, possible duplicates, empty boxes, similar box names |
 | Shop articles | More sold than purchased; impossible dates; sold before the purchase or without a date; cost over twice the price; stock without a cost; `Copie ordinate` different from the stock\*; similar labels, directors, publishers |
+| Invoices | Repeated or skipped numbers, dates out of order, invoices without lines, unknown VAT codes, wrong check digit in the VAT number |
+| Post | Repeated addresses, postcodes that are not five digits, missing fields |
 | Registers | Customers without a surname or with the same telephone; suppliers and topics never used |
 
 *Va bene così* hides a warning for good. The rules are in `regole()`.
@@ -538,11 +595,12 @@ They are not part of the archive files, of the daily backups or of undo.
 | `Collezione.html` | The program (HTML, CSS and JavaScript in one file) |
 | `index.html` | Helper that redirects to `Collezione.html`, so the GitHub Pages root URL works |
 | `THIRD-PARTY.txt` | Licences of the bundled Access reader and its dependencies |
-| `scaffale.png`, `scheda.png`, `negozio.png`, `stili.png` | Screenshots used in this README |
+| `scaffale.png`, `scheda.png`, `negozio.png`, `fattura.png`, `stili.png` | Screenshots used in this README |
 | `.gitignore` | Keeps databases, archives and backups out of the repository |
 
 ## Changelog
 
+- **v001.5**: invoice and post archives, with invoice, label and postal list prints; two more looks
 - **v001.4**: thirteen selectable looks
 - **v001.3**: coins, pens and shop archives, each with its own tab; stock movements, stock value, sales; photographs; import of single databases from any folder
 - **v001.2**: covers: shown in the card, saved in the folder, searched in the background; *Copertine* view; sample page

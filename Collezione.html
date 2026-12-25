@@ -247,6 +247,8 @@ dialog.largo .trovati{max-height:11.5rem}dialog.largo .confronto{max-height:min(
 /* ===== 001.3: monete, penne, negozio ===== */
 body[data-pelle=triste][data-arch=monete]{--tinta:#6d5313;--tinta-ch:#f2e9cf}
 body[data-pelle=triste][data-arch=penne]{--tinta:#34407f;--tinta-ch:#e0e4f4}
+body[data-pelle=triste][data-arch=fatture]{--tinta:#8a3f1d;--tinta-ch:#f3e2d6}
+body[data-pelle=triste][data-arch=posta]{--tinta:#1f558c;--tinta-ch:#dbe8f4}
 body[data-pelle=triste][data-arch=negozio]{--tinta:#2d5f3c;--tinta-ch:#dcebdf}
 .navi{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .3rem;padding:.3rem .9rem;background:var(--fondo);border-bottom:1px solid var(--linea)}
 .navi .voce{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.35rem .7rem}
@@ -291,6 +293,17 @@ dialog.stili{width:min(78rem,95vw)}
 .pelli .cima span{background:var(--testata-c);padding:.05rem .35rem;margin-left:-.35rem}
 .pelli .colori{display:flex;height:.7rem}.pelli .colori i{flex:1}
 .pelli .nota{padding:.5rem .8rem .65rem;background:var(--foglio);color:var(--inchiostro);font-size:.95rem;min-height:4.2rem}
+/* ===== 001.5: fatture e posta ===== */
+@media (max-width:1950px){.barra .arch{font-size:1.18rem;padding-inline:.7rem}.barra button{padding-inline:.6rem}}
+.pannello .recap{width:auto;min-width:34rem;margin-top:1.1rem}
+.figura svg.foglio{height:10rem}.figura svg.busta{height:7.4rem}body[data-arch=fatture] .dorso{min-height:0;padding-block:.6rem}body[data-arch=fatture] .figura svg.foglio{height:7.4rem}
+.attrezzi button.rischio{color:var(--male)}
+.indirizzi{max-height:46vh;overflow:auto;border:1px solid var(--linea)}dialog:has(.indirizzi){width:min(56rem,95vw)}@media (min-width:1561px) and (max-width:1760px){.barra .arch svg{display:none}}@media (max-width:1560px){.barra{row-gap:0}.barra .sep~*{order:-2}.barra .sep{order:-1;flex-basis:100%;height:0}.barra .sep+*{margin-left:auto}}@media (max-width:1950px){body:is([data-pelle=plancia],[data-pelle=terminale]) .barra{row-gap:0}body:is([data-pelle=plancia],[data-pelle=terminale]) .barra .sep~*{order:-2}body:is([data-pelle=plancia],[data-pelle=terminale]) .barra .sep{order:-1;flex-basis:100%;height:0}body:is([data-pelle=plancia],[data-pelle=terminale]) .barra .sep+*{margin-left:auto}body:is([data-pelle=plancia],[data-pelle=terminale]) .barra .arch svg{display:block}}.indirizzi label{display:grid!important;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.35rem .7rem;border-bottom:1px solid var(--linea2);cursor:pointer}.indirizzi label:hover{background:var(--tinta-ch)}.indirizzi input{width:1.15rem!important;height:1.15rem;accent-color:var(--tinta)}.indirizzi small{color:var(--tenue);font-size:.95rem}
+.etichette{color:#000;font-family:"Segoe UI",Arial,sans-serif}.pagetic{display:grid;width:210mm;height:297mm;box-sizing:border-box;background:#fff;margin:0 auto 6mm;overflow:hidden}.etic{padding:4mm 8mm;display:flex;flex-direction:column;justify-content:center;font-size:12pt;line-height:1.3;outline:1px dashed #c5c5c5;outline-offset:-1px;overflow:hidden}.etic .nome{font-weight:600}.etic.piccola{font-size:10.5pt;padding:2mm 6mm;line-height:1.2}
+.carta.fatt .testata{text-align:center;border-bottom:.6mm solid #000;padding-bottom:4mm;margin-bottom:6mm}.carta.fatt .testata h1{font-size:22pt;margin:0 0 1mm}.carta.fatt .testata p{margin:0;font-size:11pt}.carta.fatt .manca{color:#777}
+.carta.fatt .dati{display:grid;grid-template-columns:1fr 1.25fr;gap:8mm;margin-bottom:8mm}.carta.fatt .riq{border:.3mm solid #000;padding:3mm 4mm;font-size:11.5pt}.carta.fatt .riq p{margin:0 0 1.5mm}.carta.fatt .riq small{display:block;font-size:9pt;color:#444}
+.carta.fatt td,.carta.fatt th{font-size:11pt;padding:1.4mm 2mm}.carta.fatt .fondo{display:grid;grid-template-columns:1.3fr 1fr;gap:8mm;margin-top:10mm;align-items:start}
+@media print{.etic{outline:0}.pagetic{margin:0;break-after:page}.pagetic:last-child{break-after:auto}}
 
 /* ===== stili alternativi (generati da pelli.mjs) ===== */
 /* plancia */
@@ -299,6 +312,8 @@ body[data-pelle=plancia][data-arch=dischi]{--tinta:#d597c9}
 body[data-pelle=plancia][data-arch=monete]{--tinta:#e8c66a}
 body[data-pelle=plancia][data-arch=penne]{--tinta:#97adf2}
 body[data-pelle=plancia][data-arch=negozio]{--tinta:#7fccb8}
+body[data-pelle=plancia][data-arch=fatture]{--tinta:#ff9f8a}
+body[data-pelle=plancia][data-arch=posta]{--tinta:#8fd0f0}
 body[data-pelle=plancia] .barra{border-bottom:.55rem solid var(--tinta);border-radius:0 0 0 1.6rem;padding:.45rem .8rem .35rem;gap:.35rem;box-shadow:none}
 body[data-pelle=plancia] .barra button{background:#97adf2;border-radius:1.2rem;padding:.35rem .85rem;margin:0;text-transform:uppercase;font-family:var(--titoli)}
 body[data-pelle=plancia] .barra button:nth-of-type(3n){background:#d597c9}
@@ -324,6 +339,8 @@ body[data-pelle=astronave][data-arch=dischi]{--tinta:#a11f1c}
 body[data-pelle=astronave][data-arch=monete]{--tinta:#6b4c00}
 body[data-pelle=astronave][data-arch=penne]{--tinta:#5a3a88}
 body[data-pelle=astronave][data-arch=negozio]{--tinta:#1f6547}
+body[data-pelle=astronave][data-arch=fatture]{--tinta:#8a3d10}
+body[data-pelle=astronave][data-arch=posta]{--tinta:#2d5a78}
 body[data-pelle=astronave] .barra{padding-bottom:.5rem}
 body[data-pelle=astronave] .barra::after{content:"";position:absolute;inset:auto 0 0 0;height:.38rem;background:repeating-linear-gradient(90deg,#e23b2e 0 1.1rem,#111 0 1.3rem,#ffb21a 0 2.4rem,#111 0 2.6rem,#37b38a 0 3.7rem,#111 0 3.9rem,#4b8fe0 0 5rem,#111 0 5.2rem);pointer-events:none}
 body[data-pelle=astronave] .barra .arch[aria-pressed=true]{border-radius:.5rem;margin-bottom:.25rem;padding-block:.5rem}
@@ -338,6 +355,8 @@ body[data-pelle=mostri][data-arch=dischi]{--tinta:#2852b0}
 body[data-pelle=mostri][data-arch=monete]{--tinta:#7d5c00}
 body[data-pelle=mostri][data-arch=penne]{--tinta:#673c9e}
 body[data-pelle=mostri][data-arch=negozio]{--tinta:#276f30}
+body[data-pelle=mostri][data-arch=fatture]{--tinta:#a8420a}
+body[data-pelle=mostri][data-arch=posta]{--tinta:#0f6a78}
 body[data-pelle=mostri] .barra{border-bottom:.3rem solid #1d2436}
 body[data-pelle=mostri] .barra .arch[aria-pressed=true]{border-radius:1rem 1rem 0 0}
 body[data-pelle=mostri] .dorso{padding-bottom:2.3rem}
@@ -354,6 +373,8 @@ body[data-pelle=patchwork][data-arch=dischi]{--tinta:#93404f}
 body[data-pelle=patchwork][data-arch=monete]{--tinta:#765612}
 body[data-pelle=patchwork][data-arch=penne]{--tinta:#674a79}
 body[data-pelle=patchwork][data-arch=negozio]{--tinta:#4a6638}
+body[data-pelle=patchwork][data-arch=fatture]{--tinta:#8f4a2a}
+body[data-pelle=patchwork][data-arch=posta]{--tinta:#3f6470}
 body[data-pelle=patchwork] :is(.dorso h2,.inizio h1,dialog h2){font-family:"Segoe Print","Ink Free",Georgia,serif;font-weight:700}
 body[data-pelle=patchwork] .dorso h2{font-size:1.8rem;line-height:1.3}
 body[data-pelle=patchwork]:not(#x) .dorso .chi{background:#fffaf0;color:#3a2a22;padding:.6rem 1.1rem;justify-self:start;border:2px dashed #93404f;border-radius:.8rem;box-shadow:0 0 0 6px #fffaf0,0 4px 10px #3a2a2255}
@@ -370,6 +391,8 @@ body[data-pelle=optical][data-arch=dischi]{--tinta:#000}
 body[data-pelle=optical][data-arch=monete]{--tinta:#000}
 body[data-pelle=optical][data-arch=penne]{--tinta:#000}
 body[data-pelle=optical][data-arch=negozio]{--tinta:#000}
+body[data-pelle=optical][data-arch=fatture]{--tinta:#000}
+body[data-pelle=optical][data-arch=posta]{--tinta:#000}
 body[data-pelle=optical] .barra{padding-bottom:.6rem}
 body[data-pelle=optical] .barra::after{content:"";position:absolute;inset:auto 0 0 0;height:.6rem;background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/.6rem .6rem;pointer-events:none}
 body[data-pelle=optical] .barra .arch{font-size:1.2rem;border-radius:0;opacity:1}
@@ -386,6 +409,8 @@ body[data-pelle=psichedelico][data-arch=dischi]{--tinta:#a01463}
 body[data-pelle=psichedelico][data-arch=monete]{--tinta:#805200}
 body[data-pelle=psichedelico][data-arch=penne]{--tinta:#5f3096}
 body[data-pelle=psichedelico][data-arch=negozio]{--tinta:#48610f}
+body[data-pelle=psichedelico][data-arch=fatture]{--tinta:#a8330f}
+body[data-pelle=psichedelico][data-arch=posta]{--tinta:#0f6266}
 body[data-pelle=psichedelico] .barra .arch[aria-pressed=true]{border-radius:1.4rem 1.4rem 0 0}
 body[data-pelle=psichedelico]:not(#x) .dorso .chi{background:#fff8e6;color:#3b1408;padding:.6rem 1.1rem;justify-self:start;border:4px solid #3b1408;border-radius:2rem 1rem 2.4rem 1.2rem;padding:.8rem 1.6rem}
 body[data-pelle=psichedelico] .dorso .sup div:not(.targa){background:#fff8e6;color:#3b1408;padding:.15rem .6rem;width:fit-content;margin-left:auto}
@@ -400,6 +425,8 @@ body[data-pelle=neon][data-arch=dischi]{--tinta:#ff9366}
 body[data-pelle=neon][data-arch=monete]{--tinta:#ffd25c}
 body[data-pelle=neon][data-arch=penne]{--tinta:#b09cff}
 body[data-pelle=neon][data-arch=negozio]{--tinta:#45e0c8}
+body[data-pelle=neon][data-arch=fatture]{--tinta:#ff8fa8}
+body[data-pelle=neon][data-arch=posta]{--tinta:#6cc4ff}
 body[data-pelle=neon] .barra{border-bottom:2px solid var(--tinta);box-shadow:0 0 1.2rem color-mix(in srgb,var(--tinta) 60%,transparent)}
 body[data-pelle=neon] :is(.dorso h2,.inizio h1,.barra .arch[aria-pressed=true]){text-shadow:0 0 .7rem var(--tinta)}
 body[data-pelle=neon] .dorso h2 small{text-shadow:0 0 .4rem #1b0a3c,0 0 .4rem #1b0a3c}
@@ -413,6 +440,8 @@ body[data-pelle=terminale][data-arch=dischi]{--tinta:#4dff88}
 body[data-pelle=terminale][data-arch=monete]{--tinta:#4dff88}
 body[data-pelle=terminale][data-arch=penne]{--tinta:#4dff88}
 body[data-pelle=terminale][data-arch=negozio]{--tinta:#4dff88}
+body[data-pelle=terminale][data-arch=fatture]{--tinta:#4dff88}
+body[data-pelle=terminale][data-arch=posta]{--tinta:#4dff88}
 body[data-pelle=terminale]::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px)}
 body[data-pelle=terminale] .barra{border-bottom:1px solid var(--tinta);box-shadow:none}
 body[data-pelle=terminale] .barra .arch{border-radius:0;font-size:1.12rem}
@@ -428,6 +457,8 @@ body[data-pelle=fumetto][data-arch=dischi]{--tinta:#1b56ae}
 body[data-pelle=fumetto][data-arch=monete]{--tinta:#7d5700}
 body[data-pelle=fumetto][data-arch=penne]{--tinta:#6a2a8c}
 body[data-pelle=fumetto][data-arch=negozio]{--tinta:#126a36}
+body[data-pelle=fumetto][data-arch=fatture]{--tinta:#a8430a}
+body[data-pelle=fumetto][data-arch=posta]{--tinta:#0e6476}
 body[data-pelle=fumetto] .barra{border-bottom:4px solid #111;box-shadow:none}
 body[data-pelle=fumetto] .barra .arch[aria-pressed=true]{border:3px solid #111;border-bottom:0;border-radius:.4rem .4rem 0 0}
 body[data-pelle=fumetto] :is(.attrezzi>button,.piede>button,.azioni>button,.filtri>button,.comandicop button,.navi .nuovo,.conoggi>button,.sunto button){box-shadow:3px 3px 0 #111;font-weight:600}
@@ -449,6 +480,8 @@ body[data-pelle=giallo][data-arch=dischi]{--tinta:#7d0f14}
 body[data-pelle=giallo][data-arch=monete]{--tinta:#574100}
 body[data-pelle=giallo][data-arch=penne]{--tinta:#1d2a55}
 body[data-pelle=giallo][data-arch=negozio]{--tinta:#17402b}
+body[data-pelle=giallo][data-arch=fatture]{--tinta:#5c2a0e}
+body[data-pelle=giallo][data-arch=posta]{--tinta:#123f52}
 body[data-pelle=giallo] .barra::after{content:"";position:absolute;inset:100% 0 auto 0;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='46' viewBox='0 0 420 46' %3E%3Cpath d='M0 0h420v7c-8 0-9 5-13 5s-6-3-10-3-4 21-9 21-5-18-9-18-7 4-13 4-8-7-15-7-7 34-12 34-5-30-10-30-9 3-17 3-10-5-16-5-5 13-9 13-6-9-11-9-11 2-19 2-9 26-14 26-5-22-9-22-9-5-17-5-9 5-15 5-6-3-11-3-4 17-8 17-5-15-10-15-10 3-19 3-7 30-13 30-6-27-10-27-10-3-19-3-8 9-14 9-7-8-13-8-9 2-17 2-5 14-9 14-6-12-11-12-8-4-14-4z' fill='%23b3121a'/%3E%3C/svg%3E");background-size:219px 24px;pointer-events:none;z-index:4}
 body[data-pelle=giallo] .barra{box-shadow:none;border-bottom:3px solid #b3121a}
 body[data-pelle=giallo] .navi{padding-top:26px}
@@ -465,6 +498,8 @@ body[data-pelle=western][data-arch=dischi]{--tinta:#5c3a1e}
 body[data-pelle=western][data-arch=monete]{--tinta:#6d4a05}
 body[data-pelle=western][data-arch=penne]{--tinta:#3d4859}
 body[data-pelle=western][data-arch=negozio]{--tinta:#47561f}
+body[data-pelle=western][data-arch=fatture]{--tinta:#80380c}
+body[data-pelle=western][data-arch=posta]{--tinta:#2f5560}
 body[data-pelle=western] .barra{border-bottom:.3rem solid #2e1a0e}
 body[data-pelle=western] .dorso .chi{text-shadow:0 1px 3px #2a0d0a,0 0 8px #2a0d0a}
 body[data-pelle=western] .dorso .comandicop button{text-shadow:none}
@@ -477,6 +512,8 @@ body[data-pelle=ottobit][data-arch=dischi]{--tinta:#ffa14d}
 body[data-pelle=ottobit][data-arch=monete]{--tinta:#ffd84d}
 body[data-pelle=ottobit][data-arch=penne]{--tinta:#a3b6ff}
 body[data-pelle=ottobit][data-arch=negozio]{--tinta:#5fe08a}
+body[data-pelle=ottobit][data-arch=fatture]{--tinta:#ff9f80}
+body[data-pelle=ottobit][data-arch=posta]{--tinta:#6fd0ff}
 body[data-pelle=ottobit] .barra{border-bottom:4px solid var(--tinta);box-shadow:none}
 body[data-pelle=ottobit] .barra .arch{font-size:1.1rem;border-radius:0}
 body[data-pelle=ottobit] .barra .arch svg{image-rendering:pixelated}
@@ -488,6 +525,67 @@ body[data-pelle=ottobit] :is(.attrezzi>button,.piede>button,.azioni>button,.filt
 body[data-pelle=ottobit] dialog{border:0;box-shadow:0 -6px 0 var(--tinta),0 6px 0 var(--tinta),-6px 0 0 var(--tinta),6px 0 0 var(--tinta);border-radius:0}
 body[data-pelle=ottobit] .brindisi{border-radius:0;box-shadow:0 -4px 0 var(--segno),0 4px 0 var(--segno),-4px 0 0 var(--segno),4px 0 0 var(--segno)}
 body[data-pelle=ottobit] :is(.tab .bollo::before,.targa){border-radius:0}
+/* vegas */
+[data-pelle=vegas]{--tinta:#ffcf4d;--fondo:#3b0610;--fondo-i:radial-gradient(60rem 30rem at 50% 0,#8a102455,transparent);--foglio:#4a0916;--inchiostro:#fff1cf;--tenue:#f0c98a;--linea:#b8862c;--linea2:#6e1a28;--tinta-ch:#6b1424;--su-tinta:#2a0308;--segno:#ffd04a;--segno2:#ffe28a;--su-segno:#2a0308;--male:#ffb0b8;--casella:#26030a;--bordo-c:#d9a53a;--freccia:#7a1a2a;--righe2:#420812;--mod-f:#5c3a06;--mod-b:#ffd04a;--avviso-f:#5c3a06;--avviso-b:#ffd04a;--scuro:#1a0206;--su-scuro:#ffe9a3;--barra-f:linear-gradient(#5a0614,#2a0308);--barra-c:#3b0610;--barra-t:#ffe9a3;--testata-f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160' %3E%3Ccircle cx='9' cy='17' r='1.3' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='216' cy='116' r='1.7' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='128' cy='124' r='1.0' fill='%23ff9ec0' opacity='.8'/%3E%3Cpath d='M164 82.6l2.1 8.3 8.3 2.1-8.3 2.1-2.1 8.3-2.1-8.3-8.3-2.1 8.3-2.1z' fill='%23ffd04a'/%3E%3Ccircle cx='7' cy='118' r='1.6' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='166' cy='109' r='0.8' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='235' cy='135' r='1.9' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='52' cy='101' r='1.7' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='5' cy='138' r='1.9' fill='%23ff9ec0' opacity='.8'/%3E%3Cpath d='M74 108.8l2.1 8.3 8.3 2.1-8.3 2.1-2.1 8.3-2.1-8.3-8.3-2.1 8.3-2.1z' fill='%23fff'/%3E%3Ccircle cx='149' cy='32' r='1.1' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='104' cy='8' r='1.7' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='202' cy='14' r='1.3' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='101' cy='51' r='1.2' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='89' cy='69' r='1.9' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='130' cy='69' r='1.8' fill='%23ff9ec0' opacity='.8'/%3E%3Cpath d='M227 64.5l1.9 7.6 7.6 1.9-7.6 1.9-1.9 7.6-1.9-7.6-7.6-1.9 7.6-1.9z' fill='%23ff9ec0'/%3E%3Ccircle cx='156' cy='65' r='1.8' fill='%23ffe9a3' opacity='.8'/%3E%3Cpath d='M69 -5.0l1.9 7.6 7.6 1.9-7.6 1.9-1.9 7.6-1.9-7.6-7.6-1.9 7.6-1.9z' fill='%23ffe9a3'/%3E%3Ccircle cx='58' cy='107' r='1.1' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='34' cy='122' r='1.3' fill='%23fff' opacity='.8'/%3E%3Cpath d='M181 -7.1l1.9 7.5 7.5 1.9-7.5 1.9-1.9 7.5-1.9-7.5-7.5-1.9 7.5-1.9z' fill='%23ff9ec0'/%3E%3Ccircle cx='184' cy='153' r='0.8' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='9' cy='157' r='1.6' fill='%23ffd04a' opacity='.8'/%3E%3Cpath d='M126 125.1l1.7 6.8 6.8 1.7-6.8 1.7-1.7 6.8-1.7-6.8-6.8-1.7 6.8-1.7z' fill='%23ff9ec0'/%3E%3Ccircle cx='2' cy='18' r='1.8' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='21' cy='46' r='1.4' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='162' cy='101' r='1.0' fill='%23ff9ec0' opacity='.8'/%3E%3Cpath d='M240 90.3l1.7 6.9 6.9 1.7-6.9 1.7-1.7 6.9-1.7-6.9-6.9-1.7 6.9-1.7z' fill='%23ffe9a3'/%3E%3Ccircle cx='213' cy='26' r='1.3' fill='%23fff' opacity='.8'/%3E%3Cpath d='M101 63.6l2.1 8.5 8.5 2.1-8.5 2.1-2.1 8.5-2.1-8.5-8.5-2.1 8.5-2.1z' fill='%23ffd04a'/%3E%3Ccircle cx='132' cy='106' r='0.9' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='44' cy='134' r='1.3' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='130' cy='21' r='1.6' fill='%23fff' opacity='.8'/%3E%3Cpath d='M3 77.3l1.9 7.5 7.5 1.9-7.5 1.9-1.9 7.5-1.9-7.5-7.5-1.9 7.5-1.9z' fill='%23ffd04a'/%3E%3Ccircle cx='51' cy='11' r='1.9' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='31' cy='133' r='0.7' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='173' cy='142' r='1.9' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='202' cy='44' r='1.9' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='0' cy='20' r='0.9' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='124' cy='19' r='1.1' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='157' cy='39' r='1.1' fill='%23fff' opacity='.8'/%3E%3Cpath d='M180 99.2l1.9 7.8 7.8 1.9-7.8 1.9-1.9 7.8-1.9-7.8-7.8-1.9 7.8-1.9z' fill='%23ffe9a3'/%3E%3Ccircle cx='67' cy='87' r='1.4' fill='%23fff' opacity='.8'/%3E%3Cpath d='M98 78.3l2.0 7.9 7.9 2.0-7.9 2.0-2.0 7.9-2.0-7.9-7.9-2.0 7.9-2.0z' fill='%23ff9ec0'/%3E%3Cpath d='M98 46.8l2.1 8.5 8.5 2.1-8.5 2.1-2.1 8.5-2.1-8.5-8.5-2.1 8.5-2.1z' fill='%23fff'/%3E%3Cpath d='M225 27.7l2.1 8.4 8.4 2.1-8.4 2.1-2.1 8.4-2.1-8.4-8.4-2.1 8.4-2.1z' fill='%23ff9ec0'/%3E%3Ccircle cx='171' cy='91' r='1.9' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='44' cy='77' r='1.5' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='180' cy='111' r='1.8' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='71' cy='122' r='1.7' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='132' cy='148' r='0.7' fill='%23ff9ec0' opacity='.8'/%3E%3Cpath d='M160 77.9l1.9 7.8 7.8 1.9-7.8 1.9-1.9 7.8-1.9-7.8-7.8-1.9 7.8-1.9z' fill='%23ff9ec0'/%3E%3Cpath d='M220 -0.0l1.8 7.1 7.1 1.8-7.1 1.8-1.8 7.1-1.8-7.1-7.1-1.8 7.1-1.8z' fill='%23ffd04a'/%3E%3Ccircle cx='168' cy='14' r='1.4' fill='%23ffe9a3' opacity='.8'/%3E%3Ccircle cx='73' cy='59' r='1.3' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='3' cy='64' r='1.5' fill='%23ff9ec0' opacity='.8'/%3E%3Ccircle cx='197' cy='8' r='1.5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='152' cy='22' r='0.9' fill='%23ffd04a' opacity='.8'/%3E%3Ccircle cx='11' cy='44' r='1.9' fill='%23ffe9a3' opacity='.8'/%3E%3C/svg%3E"),linear-gradient(#0000,#0006),repeating-linear-gradient(90deg,#5a0614 0,#9c1026 1.1rem,#c41f38 1.6rem,#8a0d21 2.3rem,#5a0614 3.2rem);--testata-c:#5a0614;--testata-t:#ffe9a3;--testata-t2:#ffdca0;--galleria:#3b0610;--galleria-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' %3E%3Cg fill='%237a1022'%3E%3Cpath d='M30 14c-4 10-16 14-16 23 0 9 11 10 14 4-1 5-3 8-6 10h16c-3-2-5-5-6-10 3 6 14 5 14-4 0-9-12-13-16-23z'/%3E%3Cpath d='M90 74l14 19-14 19-14-19z'/%3E%3C/g%3E%3Cg fill='%238f1730'%3E%3Cpath d='M90 48C80 38 72 33 72 25c0-9 13-11 18-2 5-9 18-7 18 2 0 8-8 13-18 23z'/%3E%3Cpath d='M30 70a9 9 0 0 1 8 13 9 9 0 1 1-6 15c0 5 2 8 5 10H23c3-2 5-5 5-10a9 9 0 1 1-6-15 9 9 0 0 1 8-13z'/%3E%3C/g%3E%3C/svg%3E");--mobile:repeating-linear-gradient(90deg,#5a0614 0,#9c1026 1.1rem,#c41f38 1.6rem,#8a0d21 2.3rem,#5a0614 3.2rem) #5a0614;--legno:#d9a53a;--r:.6rem;--b:2px;--titoli:"Goudy Stout","Showcard Gothic","Cooper Black","Rockwell Extra Bold",Rockwell,Georgia,serif;color-scheme:dark}
+body[data-pelle=vegas][data-arch=dischi]{--tinta:#ff9ec0}
+body[data-pelle=vegas][data-arch=monete]{--tinta:#ffe28a}
+body[data-pelle=vegas][data-arch=penne]{--tinta:#c9b4ff}
+body[data-pelle=vegas][data-arch=negozio]{--tinta:#8fe3a4}
+body[data-pelle=vegas][data-arch=fatture]{--tinta:#ffb070}
+body[data-pelle=vegas][data-arch=posta]{--tinta:#8fd4ff}
+@keyframes lampadine{to{background-position:2.2rem 0}}
+@keyframes insegna{0%,100%{text-shadow:0 0 .3rem #ff9d1e,0 0 1rem #ff4d1e}50%{text-shadow:0 0 .5rem #ffd04a,0 0 1.700rem #ff8a1e,0 0 2.400rem #ff4d1e}}
+body[data-pelle=vegas] .barra{padding-bottom:.95rem;box-shadow:0 .3rem 1.2rem #000a}
+body[data-pelle=vegas] .barra::after{content:"";position:absolute;inset:auto 0 0 0;height:.9rem;background:radial-gradient(circle at .55rem 50%,#fffbe0 0 .16rem,#ffc21e .2rem .3rem,#ff8a0088 .34rem,transparent .5rem) 0 0/2.2rem 100%,radial-gradient(circle at 1.650rem 50%,#ffe9a3 0 .1rem,#a8680c .16rem .26rem,transparent .3rem) 0 0/2.200rem 100%,#1a0206;border-block:2px solid #d9a53a;pointer-events:none;animation:lampadine .9s steps(2) infinite}
+body[data-pelle=vegas] .dorso::after{content:"";position:absolute;inset:auto 0 0 0;height:.9rem;background:radial-gradient(circle at .55rem 50%,#fffbe0 0 .16rem,#ffc21e .2rem .3rem,#ff8a0088 .34rem,transparent .5rem) 0 0/2.2rem 100%,radial-gradient(circle at 1.650rem 50%,#ffe9a3 0 .1rem,#a8680c .16rem .26rem,transparent .3rem) 0 0/2.200rem 100%,#1a0206;border-block:2px solid #d9a53a;pointer-events:none;animation:lampadine .9s steps(2) infinite}
+body[data-pelle=vegas] .dorso{position:relative;padding-bottom:1.900rem;border-bottom:0}
+body[data-pelle=vegas] .barra .arch{font-size:1.02rem}
+body[data-pelle=vegas] .barra .arch[aria-pressed=true]{background:linear-gradient(#fff3c4,#ffd04a 45%,#b8801c 55%,#ffdf80) #ffd04a;color:#2a0308;border-radius:.6rem;margin-bottom:.3rem;padding-block:.5rem;box-shadow:0 0 1rem #ffc21e}
+body[data-pelle=vegas] .dorso h2{font-size:1.9rem;line-height:1.2;animation:insegna 1.800s ease-in-out infinite}
+body[data-pelle=vegas] .dorso h2 small{text-shadow:none}
+body[data-pelle=vegas] .dorso .chi{background:#1a0206e6;border:3px solid #d9a53a;border-radius:2.200rem;padding:.7rem 1.900rem;justify-self:start;box-shadow:0 0 0 4px #5a0614,0 0 0 6px #ffd04a,0 0 1.600rem #ff9d1e88}
+body[data-pelle=vegas] .dorso .sup div:not(.targa){background:#1a0206;padding:.15rem .7rem;border:1px solid #d9a53a;width:fit-content;margin-left:auto}
+body[data-pelle=vegas] :is(.attrezzi>button,.piede>button,.azioni>button,.filtri>button,.comandicop button,.navi .nuovo,.conoggi>button,.sunto button){background:linear-gradient(#fff3c4,#ffd04a 45%,#c48a1e 55%,#ffdf80) #ffd04a;color:#2a0308;border-color:#8a5c10;font-weight:600}
+body[data-pelle=vegas] :is(.attrezzi>button,.piede>button,.azioni>button,.filtri>button,.comandicop button,.navi .nuovo,.conoggi>button,.sunto button):hover:not(:disabled){background:linear-gradient(#fff,#ffe28a 45%,#d9a53a 55%,#fff0b8) #ffe28a;box-shadow:0 0 1rem #ffc21e}
+body[data-pelle=vegas] :is(button.rischio,button.rischio:hover){color:#8a0d14!important}
+body[data-pelle=vegas] .navi{border-bottom:2px solid #d9a53a}
+body[data-pelle=vegas] dialog{border:.35rem solid #d9a53a;border-top:1.100rem dotted #ffd04a;border-radius:1.400rem;box-shadow:0 0 3rem #ff9d1e99;background:radial-gradient(circle at 50% 0,#7a1022,#3b0610 70%)}
+body[data-pelle=vegas] .brindisi{border:2px solid #ffd04a;border-radius:2rem;box-shadow:0 0 1.200rem #ff9d1e}
+body[data-pelle=vegas] :is(.tessera b,.tessera>small){background:#1a0206;padding:.05rem .55rem;border-radius:.5rem;color:#ffe9a3}
+body[data-pelle=vegas] :is(.cust,.album .busta,.quadro img){outline:2px solid #ffd04a}
+@media (prefers-reduced-motion:reduce){body[data-pelle=vegas] :is(.barra::after,.dorso::after,.dorso h2){animation:none}}
+/* web97 */
+[data-pelle=web97]{--tinta:#000080;--fondo:#c0c0c0;--foglio:#fff;--inchiostro:#000;--tenue:#333;--linea:#808080;--linea2:#c0c0c0;--tinta-ch:#ffffcc;--su-tinta:#fff;--segno:#ffff00;--segno2:#ffff99;--su-segno:#c00000;--male:#8c0000;--bott:#c0c0c0;--bordo-c:#606060;--freccia:#c0c0c0;--righe2:#e0ffff;--mod-f:#ffff99;--mod-b:#c00000;--avviso-f:#ffff99;--avviso-b:#c00000;--scuro:#000080;--barra-f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' %3E%3Cg fill='%23fff'%3E%3Crect x='114' y='105' width='1' height='1'/%3E%3Crect x='50' y='83' width='1' height='1'/%3E%3Crect x='36' y='46' width='1' height='1'/%3E%3Crect x='26' y='73' width='1' height='1'/%3E%3Crect x='111' y='10' width='1' height='1'/%3E%3Crect x='81' y='80' width='1' height='2'/%3E%3Crect x='7' y='29' width='1' height='1'/%3E%3Crect x='39' y='24' width='1' height='1'/%3E%3Crect x='60' y='115' width='1' height='1'/%3E%3Crect x='74' y='15' width='2' height='1'/%3E%3Crect x='85' y='111' width='1' height='1'/%3E%3Crect x='45' y='53' width='1' height='1'/%3E%3Crect x='48' y='93' width='1' height='1'/%3E%3Crect x='96' y='101' width='1' height='1'/%3E%3Crect x='41' y='113' width='1' height='1'/%3E%3Crect x='98' y='47' width='1' height='1'/%3E%3Crect x='63' y='2' width='1' height='1'/%3E%3Crect x='61' y='58' width='1' height='1'/%3E%3Crect x='59' y='22' width='1' height='1'/%3E%3Crect x='3' y='91' width='1' height='2'/%3E%3Crect x='101' y='79' width='1' height='2'/%3E%3Crect x='46' y='107' width='1' height='1'/%3E%3C/g%3E%3Cpath d='M30 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffff66'/%3E%3Cpath d='M88 82l1.500 5 5 1.500-5 1.500-1.500 5-1.500-5-5-1.500 5-1.500z' fill='%2366ffff'/%3E%3C/svg%3E");--barra-c:#00003a;--barra-t:#ffff66;--testata-f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='64' viewBox='0 0 150 64' %3E%3Cg%3E%3Cpath d='M75 4l34 56H41z' fill='%23ffd800' stroke='%23000' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M75 23v18' stroke='%23000' stroke-width='6'/%3E%3Ccircle cx='75' cy='50' r='3.500'/%3E%3C/g%3E%3C/svg%3E") 74% 50% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' %3E%3Cg fill='%23fff'%3E%3Crect x='114' y='105' width='1' height='1'/%3E%3Crect x='50' y='83' width='1' height='1'/%3E%3Crect x='36' y='46' width='1' height='1'/%3E%3Crect x='26' y='73' width='1' height='1'/%3E%3Crect x='111' y='10' width='1' height='1'/%3E%3Crect x='81' y='80' width='1' height='2'/%3E%3Crect x='7' y='29' width='1' height='1'/%3E%3Crect x='39' y='24' width='1' height='1'/%3E%3Crect x='60' y='115' width='1' height='1'/%3E%3Crect x='74' y='15' width='2' height='1'/%3E%3Crect x='85' y='111' width='1' height='1'/%3E%3Crect x='45' y='53' width='1' height='1'/%3E%3Crect x='48' y='93' width='1' height='1'/%3E%3Crect x='96' y='101' width='1' height='1'/%3E%3Crect x='41' y='113' width='1' height='1'/%3E%3Crect x='98' y='47' width='1' height='1'/%3E%3Crect x='63' y='2' width='1' height='1'/%3E%3Crect x='61' y='58' width='1' height='1'/%3E%3Crect x='59' y='22' width='1' height='1'/%3E%3Crect x='3' y='91' width='1' height='2'/%3E%3Crect x='101' y='79' width='1' height='2'/%3E%3Crect x='46' y='107' width='1' height='1'/%3E%3C/g%3E%3Cpath d='M30 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffff66'/%3E%3Cpath d='M88 82l1.500 5 5 1.500-5 1.500-1.500 5-1.500-5-5-1.500 5-1.500z' fill='%2366ffff'/%3E%3C/svg%3E");--testata-c:#000014;--testata-t:#00ff40;--testata-t2:#66ffff;--testata-a:#ff66ff;--galleria:#000028;--galleria-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' %3E%3Cg fill='%23fff'%3E%3Crect x='114' y='105' width='1' height='1'/%3E%3Crect x='50' y='83' width='1' height='1'/%3E%3Crect x='36' y='46' width='1' height='1'/%3E%3Crect x='26' y='73' width='1' height='1'/%3E%3Crect x='111' y='10' width='1' height='1'/%3E%3Crect x='81' y='80' width='1' height='2'/%3E%3Crect x='7' y='29' width='1' height='1'/%3E%3Crect x='39' y='24' width='1' height='1'/%3E%3Crect x='60' y='115' width='1' height='1'/%3E%3Crect x='74' y='15' width='2' height='1'/%3E%3Crect x='85' y='111' width='1' height='1'/%3E%3Crect x='45' y='53' width='1' height='1'/%3E%3Crect x='48' y='93' width='1' height='1'/%3E%3Crect x='96' y='101' width='1' height='1'/%3E%3Crect x='41' y='113' width='1' height='1'/%3E%3Crect x='98' y='47' width='1' height='1'/%3E%3Crect x='63' y='2' width='1' height='1'/%3E%3Crect x='61' y='58' width='1' height='1'/%3E%3Crect x='59' y='22' width='1' height='1'/%3E%3Crect x='3' y='91' width='1' height='2'/%3E%3Crect x='101' y='79' width='1' height='2'/%3E%3Crect x='46' y='107' width='1' height='1'/%3E%3C/g%3E%3Cpath d='M30 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffff66'/%3E%3Cpath d='M88 82l1.500 5 5 1.500-5 1.500-1.500 5-1.500-5-5-1.500 5-1.500z' fill='%2366ffff'/%3E%3C/svg%3E");--mobile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' %3E%3Cg fill='%23fff'%3E%3Crect x='114' y='105' width='1' height='1'/%3E%3Crect x='50' y='83' width='1' height='1'/%3E%3Crect x='36' y='46' width='1' height='1'/%3E%3Crect x='26' y='73' width='1' height='1'/%3E%3Crect x='111' y='10' width='1' height='1'/%3E%3Crect x='81' y='80' width='1' height='2'/%3E%3Crect x='7' y='29' width='1' height='1'/%3E%3Crect x='39' y='24' width='1' height='1'/%3E%3Crect x='60' y='115' width='1' height='1'/%3E%3Crect x='74' y='15' width='2' height='1'/%3E%3Crect x='85' y='111' width='1' height='1'/%3E%3Crect x='45' y='53' width='1' height='1'/%3E%3Crect x='48' y='93' width='1' height='1'/%3E%3Crect x='96' y='101' width='1' height='1'/%3E%3Crect x='41' y='113' width='1' height='1'/%3E%3Crect x='98' y='47' width='1' height='1'/%3E%3Crect x='63' y='2' width='1' height='1'/%3E%3Crect x='61' y='58' width='1' height='1'/%3E%3Crect x='59' y='22' width='1' height='1'/%3E%3Crect x='3' y='91' width='1' height='2'/%3E%3Crect x='101' y='79' width='1' height='2'/%3E%3Crect x='46' y='107' width='1' height='1'/%3E%3C/g%3E%3Cpath d='M30 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23ffff66'/%3E%3Cpath d='M88 82l1.500 5 5 1.500-5 1.500-1.500 5-1.500-5-5-1.500 5-1.500z' fill='%2366ffff'/%3E%3C/svg%3E") #300048;--legno:#c0c0c0;--r:0px;--b:2px;--titoli:"Comic Sans MS","Comic Neue","Chalkboard SE",sans-serif;--testo:"Times New Roman",Times,"Liberation Serif",serif}
+body[data-pelle=web97][data-arch=dischi]{--tinta:#800080}
+body[data-pelle=web97][data-arch=monete]{--tinta:#6b5200}
+body[data-pelle=web97][data-arch=penne]{--tinta:#0000c0}
+body[data-pelle=web97][data-arch=negozio]{--tinta:#006000}
+body[data-pelle=web97][data-arch=fatture]{--tinta:#a02000}
+body[data-pelle=web97][data-arch=posta]{--tinta:#00606a}
+@keyframes scorriarco{to{background-position:200% 0}}
+@keyframes lampeggia{0%,55%{opacity:1}56%,100%{opacity:0}}
+body[data-pelle=web97] .barra{padding-bottom:.7rem;box-shadow:none;background:#000040}
+body[data-pelle=web97] .barra::after{content:"";position:absolute;inset:auto 0 0 0;height:.6rem;background:linear-gradient(90deg,#f00,#ff8000,#ff0,#0c0,#0cf,#22f,#c0f,#f00) 0 0/200% 100%;pointer-events:none;animation:scorriarco 5s linear infinite}
+body[data-pelle=web97] .dorso::after{content:"";position:absolute;inset:auto 0 0 0;height:.6rem;background:linear-gradient(90deg,#f00,#ff8000,#ff0,#0c0,#0cf,#22f,#c0f,#f00) 0 0/200% 100%;pointer-events:none;animation:scorriarco 5s linear infinite}
+body[data-pelle=web97] .dorso{position:relative;padding-bottom:1.500rem}
+body[data-pelle=web97] .barra .arch{text-decoration:underline;font-size:1.080rem;color:#66ffff;opacity:1;border-radius:0}
+body[data-pelle=web97] .barra .arch[aria-pressed=true]{color:#000080;border:3px outset #e8e8e8;text-decoration:none}
+body[data-pelle=web97] :is(.navi .voce,.trovato a){text-decoration:underline;color:#0000d0}
+body[data-pelle=web97] .navi .voce[aria-current=page]{color:#800080}
+body[data-pelle=web97] :is(:is(.attrezzi>button,.piede>button,.azioni>button,.filtri>button,.comandicop button,.navi .nuovo,.conoggi>button,.sunto button),.sezioni button,.coppia button,.conscelta button,button.primo){border:3px outset #e8e8e8;font-family:Arial,sans-serif}
+body[data-pelle=web97] :is(:is(.attrezzi>button,.piede>button,.azioni>button,.filtri>button,.comandicop button,.navi .nuovo,.conoggi>button,.sunto button),.sezioni button,.coppia button):active{border-style:inset}
+body[data-pelle=web97] :is(.sezioni,.coppia) [aria-pressed=true]{border-style:inset}
+body[data-pelle=web97] :is(input,select,textarea){border-style:inset;font-family:Arial,sans-serif}
+body[data-pelle=web97] .navi .nuovo{font-family:"Comic Sans MS",cursive}
+body[data-pelle=web97] .navi .nuovo::after{content:"NEW!" / "";display:inline-block;margin-left:.5rem;padding:0 .35rem;background:#c00000;color:#ffff00;transform:rotate(-8deg);animation:lampeggia 1.100s step-end infinite}
+body[data-pelle=web97] .dorso .chi{background:#000014;border:5px ridge #c0c0c0;padding:.6rem 1.300rem;justify-self:start}
+body[data-pelle=web97] .dorso .sup div:not(.targa){background:#000014;padding:.1rem .5rem;width:fit-content;margin-left:auto}
+body[data-pelle=web97] :is(.tab,.pannello .movim){font-size:1.080rem}
+body[data-pelle=web97] dialog{border:5px outset #e8e8e8;border-top:1.500rem solid #000080;background:#c0c0c0;box-shadow:8px 8px 0 #0007}
+body[data-pelle=web97] .brindisi{border:4px ridge #ffff66;font-family:"Comic Sans MS",cursive}
+body[data-pelle=web97] :is(.tessera b,.tessera>small){background:#000028;color:#ffff66;padding:.05rem .4rem}
+body[data-pelle=web97] .tessera>small{color:#66ffff}
+@media (prefers-reduced-motion:reduce){body[data-pelle=web97] :is(.barra::after,.dorso::after,.navi .nuovo::after){animation:none}}
 
 </style>
 </head>
@@ -507,11 +605,12 @@ body[data-pelle=ottobit] :is(.tab .bollo::before,.targa){border-radius:0}
 'use strict';
 /* ============================================================================
    Collezione
-   Sostituisce i database Access Film.mdb, Dischi.mdb, Monete.mdb, Penne.mdb e negozio.mdb.
+   Sostituisce i database Access Film.mdb, Dischi.mdb, Monete.mdb, Penne.mdb, negozio.mdb,
+   Fatture.mdb e posta.mdb.
    I dati stanno in file di testo (JSON, una scheda per riga) nella cartella
    scelta dall'utente; i file .mdb vengono solo letti, mai modificati.
    ========================================================================== */
-const VERSIONE = '001.4';
+const VERSIONE = '001.5';
 
 /* ---------- 1. Struttura degli archivi -------------------------------------- */
 /* tipi: testo | suggerito (testo con proposte) | elenco (voce di un elenco, si salva l'ID)
@@ -655,7 +754,44 @@ SCHEMI.fornitori = anagrafe({ nome: 'Fornitori', uno: 'fornitore', tabella: 'For
 SCHEMI.argomenti = anagrafe({ nome: 'Argomenti', uno: 'argomento', tabella: 'Ricerca', id: 'ID', file: 'Negozio-argomenti-archivio.json', titolo: 'Ricerca', nuovo: 'Nuovo argomento', facoltativo: false, gemelli: ['Ricerca'],
   gruppi: [[F('Ricerca', 'Argomento', 'testo', { w: 30 })]], cerca: ['Ricerca'], ordine: ['Ricerca'], colonne: ['Ricerca'], stampe: { lista: { nome: 'Argomenti di ricerca', colonne: [['Ricerca', 100]] } } });
 
-const TAB = { film: 'Film', dischi: 'Dischi', monete: 'Monete', penne: 'Penne', negozio: 'Negozio' };
+/* --- fatture del negozio e posta (001.5) --- */
+const r2 = x => Math.round((x + Math.sign(x) * 1e-9) * 100) / 100;
+const annoDi = r => r.Data ? r.Data.slice(0, 4) : '';
+/* I prezzi delle righe comprendono l'IVA: come in Access si somma per codice IVA, si ricava l'imponibile e su quello si calcola l'imposta */
+function contoFattura(r) {
+  const per = new Map(); let tot = 0;
+  for (const x of r.RIGHE ?? []) { const t = (x.q ?? 0) * (x.p ?? 0); tot += t; per.set(x.iva, (per.get(x.iva) ?? 0) + t); }
+  const voci = [...per].map(([cod, t]) => { const a = db.aliquote?.righe.get(cod), aliq = a?.Aliq ?? 0, imp = r2(t / (100 + aliq) * 100); return { cod, imp, aliq, tax: r2(imp * aliq / 100), descr: a?.Descr ?? '' }; }).sort((x, y) => x.cod - y.cod);
+  return { tot: r2(tot), netto: r2(tot + (r.Sconto ?? 0)), voci, imp: r2(voci.reduce((t, v) => t + v.imp, 0)), tax: r2(voci.reduce((t, v) => t + v.tax, 0)) };
+}
+const prossimoNumero = () => { const y = String(new Date().getFullYear()); let n = 0; for (const r of db.fatture.righe.values()) if (annoDi(r) === y && r.Numero > n) n = r.Numero; return n + 1; };
+SCHEMI.fatture = { tab: 'fatture', nome: 'Fatture', uno: 'fattura', firma: 'Fatture', tabella: 'Fatture', id: 'ID_Fattura', file: 'Fatture-archivio.json', titolo: 'ID_cliente', nuovo: 'Nuova fattura', elenchi: {}, idElenco: {}, nomiElenco: {}, chi: [], gemelli: false, facoltativo: false,
+  sotto: ['Fattura ', '_ETICHETTA'], extra: '_ETICHETTA', disegno: 'foglio', viste: { tabella: 'Tabella' }, mancanti: [], simili: [], cercaAltri: ['_RIGHE'],
+  gruppi: [[F('ID_cliente', 'Cliente', 'legame', { w: 22, verso: 'intestatari' }), F('Numero', 'Numero', 'numero', { w: 6, pred: prossimoNumero })], [F('Data', 'Data', 'data', { w: 8, pred: () => oggi() }), F('Sconto', 'Sconto', 'soldi', { w: 6, meno: true, pred: 0 })]],
+  calcolati: [F('_ANNO', 'Anno', 'calc', { w: 5, testo: true, f: annoDi }), F('_RIGHE', 'Articoli', 'calc', { w: 22, testo: true, f: r => (r.RIGHE ?? []).map(x => x.des).filter(Boolean).join(', ') }), F('_ETICHETTA', 'Fattura', 'calc', { w: 13, testo: true, f: r => `n. ${r.Numero ?? '?'} del ${mostraData(r.Data) || '?'}` }),
+    F('_IMP', 'Imponibile', 'calc', { w: 7, dec: 2, f: r => contoFattura(r).imp }), F('_IVA', 'Imposta', 'calc', { w: 7, dec: 2, f: r => contoFattura(r).tax }), F('_TOT', 'Totale', 'calc', { w: 7, dec: 2, f: r => contoFattura(r).tot }), F('_NETTO', 'Netto', 'calc', { w: 7, dec: 2, f: r => contoFattura(r).netto })],
+  cerca: ['ID_cliente', '_ANNO', 'Numero'], ordine: ['Data', 'Numero'], colonne: ['_ANNO', 'Numero', 'Data', 'ID_cliente', '_RIGHE', '_IMP', '_IVA', '_TOT', 'Sconto', '_NETTO'],
+  totale: l => { const k = l.map(contoFattura), t = n => soldi(k.reduce((a, x) => a + x[n], 0)); return `imponibile ${t('imp')}, imposta ${t('tax')}, netto a pagare ${t('netto')} euro`; },
+  riepilogo: { per: ['_ANNO', 'ID_cliente'], conta: 'Fatture', somme: [['_IMP', 'Imponibile', 2], ['_IVA', 'Imposta', 2], ['_TOT', 'Totale', 2], ['_NETTO', 'Netto', 2]] },
+  stampaScheda: r => stampaFattura(r), etScheda: 'Stampa la fattura',
+  stampe: { lista: { nome: 'Registro delle fatture', oriz: true, somme: ['_IMP', '_IVA', '_TOT', 'Sconto', '_NETTO'], colonne: [['ID_cliente', 32], ['Numero', 8], ['Data', 11], ['_IMP', 10], ['_IVA', 10], ['_TOT', 10], ['Sconto', 9], ['_NETTO', 10]] } } };
+SCHEMI.intestatari = { tab: 'fatture', nome: 'Clienti fattura', uno: 'cliente', firma: 'Fatture', tabella: 'Anagrafica', id: 'ID_Anagrafica', file: 'Fatture-clienti-archivio.json', titolo: 'Cliente', nuovo: 'Nuovo cliente', elenchi: {}, idElenco: {}, nomiElenco: {}, liberi: ['Città', 'Genere'], chi: [], gemelli: ['Cliente'], disegno: 'biglietto', sotto: ['', 'Città'], viste: { tabella: 'Tabella' }, mancanti: ['Via', 'CAP', 'Città'], simili: ['Città'], cercaAltri: [],
+  gruppi: [[F('Genere', 'Genere', 'suggerito', { w: 8 }), F('Cliente', 'Cliente', 'testo', { w: 28 }), F('Via', 'Via', 'testo', { w: 20 }), F('CAP', 'CAP', 'testo', { w: 6, crudo: true })], [F('Città', 'Città', 'suggerito', { w: 11 }), F('Prov', 'Provincia', 'suggerito', { w: 6, crudo: true }), F('PI', 'Partita IVA', 'testo', { w: 10, crudo: true }), F('CF', 'Codice fiscale', 'testo', { w: 13, crudo: true })]],
+  cerca: ['Cliente', 'Via', 'Città', 'PI', 'CF'], ordine: ['Cliente'], colonne: ['Genere', 'Cliente', 'Via', 'CAP', 'Città', 'Prov', 'PI', 'CF'],
+  stampe: { lista: { nome: 'Clienti delle fatture', oriz: true, colonne: [['Cliente', 32], ['Via', 24], ['CAP', 7], ['Città', 12], ['PI', 12], ['CF', 13]] } } };
+SCHEMI.aliquote = { tab: 'fatture', nome: 'Aliquote IVA', uno: 'aliquota', firma: 'Fatture', tabella: 'IVA', id: 'Codice', file: 'Fatture-iva-archivio.json', titolo: 'Art', nuovo: 'Nuova aliquota', elenchi: {}, idElenco: {}, nomiElenco: {}, chi: [], gemelli: ['Art'], disegno: 'biglietto', viste: { tabella: 'Tabella' }, mancanti: [], simili: [], cercaAltri: [],
+  gruppi: [[F('Art', 'Tipo di articoli', 'testo', { w: 16 }), F('Aliq', 'Aliquota %', 'numero', { w: 8 }), F('Descr', 'Motivo se esente', 'testo', { w: 24 })]], cerca: ['Art'], ordine: ['Art'], colonne: ['Art', 'Aliq', 'Descr'], stampe: { lista: { nome: 'Aliquote IVA', colonne: [['Art', 30], ['Aliq', 20], ['Descr', 50]] } } };
+
+const MISURE = { '105x37': [105, 37, 2, 8, '105 × 37 mm, 2 per riga'], '70x25': [70, 25, 3, 11, '70 × 25 mm, 3 per riga'], '70x37': [70, 37, 3, 8, '70 × 37 mm, 3 per riga'], '105x48': [105, 48, 2, 6, '105 × 48 mm, 2 per riga'] };
+SCHEMI.posta = { tab: 'posta', nome: 'Destinatari', uno: 'destinatario', firma: 'CLIENTI', senza: 'Magazzino_Video', tabella: 'CLIENTI', id: 'ID_DESTINATARIO', senzaId: true, file: 'Posta-archivio.json', titolo: 'socio', nuovo: 'Nuovo destinatario', elenchi: {}, idElenco: {}, nomiElenco: {}, liberi: ["CITTA'"], chi: [], gemelli: ['socio'], disegno: 'busta', sotto: ['', "CITTA'"], viste: { tabella: 'Tabella' }, mancanti: ['via', 'CAP', "CITTA'"], simili: ["CITTA'"], cercaAltri: [],
+  gruppi: [[F('tit', 'Titolo', 'suggerito', { w: 8 }), F('socio', 'Destinatario', 'testo', { w: 26 }), F('via', 'Indirizzo', 'testo', { w: 24 })], [F('CAP', 'CAP', 'testo', { w: 6, crudo: true }), F("CITTA'", 'Città', 'suggerito', { w: 14 }), F('PROV', 'Provincia', 'suggerito', { w: 6, crudo: true })]],
+  calcolati: [F('_IND', 'Indirizzo completo', 'calc', { w: 30, testo: true, f: r => [r.via, r.CAP, r["CITTA'"], r.PROV].filter(Boolean).join(' ') })],
+  cerca: ['socio', 'via', 'CAP', "CITTA'"], ordine: ['socio'], colonne: ['tit', 'socio', 'via', 'CAP', "CITTA'", 'PROV'],
+  alCambio: (n, t, metti) => { if (n !== 'CAP') return; if (/^101\d\d$/.test(t)) { metti("CITTA'", 'TORINO'); metti('PROV', 'TO'); } else if (/^100\d\d$/.test(t)) metti('PROV', 'TO'); },     // come la macro INDIRIZZO
+  strumenti: righe => [el('button', { onclick: prendiIndirizzi }, 'Prendi indirizzi'), el('button', { onclick: () => anteprima(righe(), 'buste') }, 'Etichette per buste'), el('button', { onclick: () => anteprima(righe(), 'ar') }, 'Etichette A.R.'), el('button', { onclick: () => anteprima(righe(), 'distinta') }, 'Distinta postale'), el('button', { classe: 'rischio', onclick: svuotaPosta }, 'Svuota l\'elenco')],
+  stampe: { distinta: { nome: 'Distinta postale', conta: true, oggetto: true, colonne: [['socio', 38], ['_IND', 57]] }, buste: { nome: 'Etichette per buste', etichette: '105x37', testo: r => [[r.tit, r.socio].filter(Boolean).join(' '), r.via, [r.CAP, r["CITTA'"], r.PROV].filter(Boolean).join(' ')] }, ar: { nome: 'Etichette A.R.', etichette: '70x25', testo: r => [r.socio, r.via, [r.CAP, r["CITTA'"], r.PROV].filter(Boolean).join(' ')] } } };
+
+const TAB = { film: 'Film', dischi: 'Dischi', monete: 'Monete', penne: 'Penne', negozio: 'Negozio', fatture: 'Fatture', posta: 'Posta' };
 const sezioni = t => Object.keys(SCHEMI).filter(a => SCHEMI[a].tab === t && db[a]);
 const ARTICOLI = Object.keys(SCHEMI).filter(a => SCHEMI[a].magazzino);
 
@@ -746,7 +882,7 @@ const S = () => SCHEMI[arch], D = () => db[arch];
 
 function valore(r, n, a = arch) {        // testo da mostrare per un campo
   const c = SCHEMI[a].campo[n], v = r[n];
-  if (c?.tipo === 'calc') { const x = c.f(r); return x == null ? '' : c.dec == null ? n0(x) : soldi(x, c.dec); }
+  if (c?.tipo === 'calc') { const x = c.f(r); return x == null ? '' : c.testo ? String(x) : c.dec == null ? n0(x) : soldi(x, c.dec); }
   if (v == null) return '';
   if (c?.tipo === 'elenco') return db[a].elenchi[c.elenco].get(v) ?? '';
   if (c?.tipo === 'data') return mostraData(v);
@@ -762,7 +898,7 @@ function idDiVoce(a, elenco, testo) {
   for (const [id, v] of db[a].elenchi[elenco]) { if (v === testo) return id; if (simile == null && norm(v) === k) simile = id; }
   return simile;
 }
-const numerico = c => ['numero', 'soldi', 'calc'].includes(c?.tipo);
+const numerico = c => ['numero', 'soldi', 'calc'].includes(c?.tipo) && !c.testo;
 function confronta(a, chiavi, verso = 1) {
   const s = SCHEMI[a];
   return (x, y) => {
@@ -807,7 +943,7 @@ async function annulla() {
 function leggiAccess(buf) {     // -> { film: dati, dischi: dati, ... } per ciò che il file contiene
   const mdb = new MDBReader(Buffer.from(buf)), tab = new Map(mdb.getTableNames().map(t => [t.toLowerCase(), t])), esito = {};
   for (const [a, s] of Object.entries(SCHEMI)) {
-    if (!tab.has((s.firma ?? s.tabella).toLowerCase()) || !tab.has(s.tabella.toLowerCase())) continue;
+    if (!tab.has((s.firma ?? s.tabella).toLowerCase()) || !tab.has(s.tabella.toLowerCase()) || (s.senza && tab.has(s.senza.toLowerCase()))) continue;
     const d = { righe: new Map(), elenchi: {}, prossimi: {}, ignorati: new Map() };
     const prossimo = m => { let x = 0; for (const k of m.keys()) if (k > x) x = k; return x + 1; };
     for (const [e, campo] of Object.entries(s.elenchi)) {
@@ -823,6 +959,7 @@ function leggiAccess(buf) {     // -> { film: dati, dischi: dati, ... } per ciò
     }
     d.prossimi[s.tabella] = prossimo(d.righe);
     if (s.magazzino) leggiMagazzino(mdb, tab, s, d);
+    if (a === 'fatture') leggiRighe(mdb, tab, d);
     esito[a] = d;
   }
   return esito;
@@ -838,20 +975,29 @@ function leggiMagazzino(mdb, tab, s, d) {          // i movimenti entrano nella 
   }
   d.prossimi.MOV = max + 1;
 }
+function leggiRighe(mdb, tab, d) {                  // le righe entrano nella loro fattura
+  if (!tab.has('articoli')) throw new Error('Nel database manca la tabella Articoli.'); let max = 0; d.sciolti = [];
+  for (const r of mdb.getTable(tab.get('articoli')).getData()) {
+    const x = { id: r.ID_Articolo, des: r.Descrizione ?? null, q: r['Quantità'] ?? null, p: r.Prezzo_unitario ?? null, iva: r.IVA ?? null }, f = d.righe.get(r.Fattura); if (x.id > max) max = x.id;
+    if (f) (f.RIGHE ??= []).push(x); else d.sciolti.push({ ...x, rif: r.Fattura });
+  }
+  d.prossimi.RIGHE = max + 1;
+}
+const DENTRO = ['MOV', 'RIGHE'];                    // tabelle figlie tenute dentro la scheda
 const senzaVuoti = o => Object.fromEntries(Object.entries(o).filter(e => e[1] != null));
 function inTesto(a) {
   const s = SCHEMI[a], d = db[a], righe = [];
-  for (const r of d.righe.values()) righe.push(JSON.stringify(r.MOV ? { ...senzaVuoti(r), MOV: r.MOV.map(senzaVuoti) } : senzaVuoti(r)));
+  for (const r of d.righe.values()) righe.push(JSON.stringify(DENTRO.reduce((o, k) => r[k] ? { ...o, [k]: r[k].map(senzaVuoti) } : o, senzaVuoti(r))));
   const el = Object.entries(d.elenchi).map(([e, m]) => `${JSON.stringify(e)}:[\n${[...m].map(x => JSON.stringify(x)).join(',\n')}\n]`);
-  return `{"formato":"collezione","versione":1,"archivio":"${a}","salvato":"${new Date().toISOString()}",\n"prossimi":${JSON.stringify(d.prossimi)},\n"ignorati":${JSON.stringify([...d.ignorati.keys()])},${d.sciolti?.length ? `\n"sciolti":${JSON.stringify(d.sciolti.map(senzaVuoti))},` : ''}\n"elenchi":{\n${el.join(',\n')}\n},\n"righe":[\n${righe.join(',\n')}\n]}\n`;
+  return `{"formato":"collezione","versione":1,"archivio":"${a}","salvato":"${new Date().toISOString()}",\n"prossimi":${JSON.stringify(d.prossimi)},\n"ignorati":${JSON.stringify([...d.ignorati.keys()])},${d.intestazione?.length ? `\n"intestazione":${JSON.stringify(d.intestazione)},` : ''}${d.sciolti?.length ? `\n"sciolti":${JSON.stringify(d.sciolti.map(senzaVuoti))},` : ''}\n"elenchi":{\n${el.join(',\n')}\n},\n"righe":[\n${righe.join(',\n')}\n]}\n`;
 }
 function daTesto(t) {
   const j = JSON.parse(t), s = SCHEMI[j.archivio];
   if (j.formato !== 'collezione' || !s || !Array.isArray(j.righe)) throw new Error('Non è un archivio di questo programma.');
   const d = { righe: new Map(), elenchi: {}, prossimi: j.prossimi, ignorati: new Map((j.ignorati ?? []).map(k => [k, true])) };
   for (const e of Object.keys(s.elenchi)) d.elenchi[e] = new Map(j.elenchi[e]);
-  for (const r of j.righe) { const x = { [s.id]: r[s.id] }; for (const c of s.campi) x[c.n] = r[c.n] ?? null; if (r.MOV) x.MOV = r.MOV; d.righe.set(x[s.id], x); }
-  if (j.sciolti) d.sciolti = j.sciolti;
+  for (const r of j.righe) { const x = { [s.id]: r[s.id] }; for (const c of s.campi) x[c.n] = r[c.n] ?? null; for (const k of DENTRO) if (r[k]) x[k] = r[k]; d.righe.set(x[s.id], x); }
+  if (j.sciolti) d.sciolti = j.sciolti; if (j.intestazione) d.intestazione = j.intestazione;
   return { a: j.archivio, d };
 }
 
@@ -968,7 +1114,7 @@ async function inizio(messaggio) {
       el('div', { classe: 'azioni' }, el('button', { classe: 'primo', onclick: () => el('input', { type: 'file', multiple: true, accept: '.mdb,.json', onchange: e => apriFile(e.target.files) }).click() }, 'Apri i file'))
     ] : [
       nota ? el('p', {}, `L'ultima volta hai usato la cartella "${nota.name}". Il browser può chiedere di confermare il permesso.`)
-        : el('p', {}, 'La prima volta scegli la cartella che contiene i database Access: Film.mdb, Dischi.mdb, Monete.mdb, Penne.mdb, negozio.mdb. Ne basta anche uno solo. I dati vengono importati e i database restano come sono.'),
+        : el('p', {}, 'La prima volta scegli la cartella che contiene i database Access: Film.mdb, Dischi.mdb, Monete.mdb, Penne.mdb, negozio.mdb, Fatture.mdb, posta.mdb. Ne basta anche uno solo. I dati vengono importati e i database restano come sono.'),
       el('div', { classe: 'azioni' }, nota && el('button', { classe: 'primo', onclick: riapri }, 'Apri la collezione'),
         el('button', { classe: nota ? '' : 'primo', onclick: scegliCartella }, nota ? 'Scegli un\'altra cartella' : 'Scegli la cartella'))]));
 }
@@ -1004,7 +1150,8 @@ function barra() {
 /* Stili: cambiano solo l'aspetto. I valori sono nel CSS, sotto [data-pelle=...]; la scelta resta in questo browser */
 const PELLI = { triste: ['Triste', 'Quello di sempre, sobrio e ordinato.'], plancia: ['Plancia stellare', 'Nero, pannelli a pillola e colori caldi, da astronave del ventiquattresimo secolo.'], astronave: ['Astronave anni \'60', 'Pulsanti come caramelle, luci colorate e uniformi oro, blu e rosse.'], mostri: ['Mostriciattoli tascabili', 'Rosso, blu e giallo da console portatile, con l\'erba alta.'],
   patchwork: ['Prateria e patchwork', 'Quadretti, fiorellini e cuciture, nei toni della coperta della nonna.'], optical: ['Optical', 'Bianco e nero che si muove da solo. O quasi.'], psichedelico: ['Psichedelico anni \'70', 'Raggi, fiori e arancione. Molto arancione, baby.'],
-  neon: ['Neon anni \'80', 'Tramonto digitale, griglia e luci al neon.'], terminale: ['Terminale verde', 'Fosfori verdi su nero: segui il coniglio bianco.'], fumetto: ['Fumetto', 'Retini, contorni neri e colori primari. SBAM!'], giallo: ['Giallo all\'italiana', 'Copertina gialla, guanti neri e una goccia di sangue.'], western: ['Western all\'italiana', 'Tramonto, polvere, legno e un\'armonica in lontananza.'], ottobit: ['8 bit', 'Bordi a scalini e colori da sala giochi.'] };
+  neon: ['Neon anni \'80', 'Tramonto digitale, griglia e luci al neon.'], terminale: ['Terminale verde', 'Fosfori verdi su nero: segui il coniglio bianco.'], fumetto: ['Fumetto', 'Retini, contorni neri e colori primari. SBAM!'], giallo: ['Giallo all\'italiana', 'Copertina gialla, guanti neri e una goccia di sangue.'], western: ['Western all\'italiana', 'Tramonto, polvere, legno e un\'armonica in lontananza.'], ottobit: ['8 bit', 'Bordi a scalini e colori da sala giochi.'],
+  vegas: ['Las Vegas', 'Velluto rosso, oro massiccio e lampadine che si rincorrono. Sobrietà: zero.'], web97: ['Il mio sito 1997', 'Benvenuto nella mia home page! Stelline, arcobaleni e pulsanti grigi. Lavori in corso.'] };
 const pelle = () => { const p = ricorda.leggi('pelle', 'triste'); return PELLI[p] ? p : 'triste'; };
 const vesti = () => { document.body.dataset.pelle = pelle(); };
 async function menuStili() {
@@ -1104,7 +1251,7 @@ function trova() {
   const s = S(), st = statoRicerca[arch], inizia = ricorda.leggi('modo', 'contiene') === 'inizia', prove = [];
   for (const c of chiaviRicerca(s)) { const f = confrontatore(st.q[c.k] ?? '', inizia); if (f) prove.push(r => c.campi.some(n => f(norm(valore(r, n))))); }
   const parole = norm(st.ovunque).split(/\s+/).filter(Boolean);
-  if (parole.length) prove.push(r => { const t = s.campi.map(c => norm(valore(r, c.n))).join('\n'); return parole.every(p => t.includes(p)); });
+  if (parole.length) prove.push(r => { const t = [...s.campi, ...s.calcolati.filter(c => c.testo)].map(c => norm(valore(r, c.n))).join('\n'); return parole.every(p => t.includes(p)); });
   if (st.solo) prove.push(r => giacenza(r) > 0);
   if (st.dal) prove.push(r => (r.MOV ?? []).some(m => m.a >= st.dal && m.a <= oggi()));
   const righe = [...D().righe.values()].filter(r => prove.every(p => p(r)));
@@ -1148,7 +1295,7 @@ function vistaRicerca() {
       !scaf && el('button', { onclick: async () => { if (await scegliColonne(a, visibili())) mostra('ricerca'); } }, 'Colonne'),
       el('button', { disabled: false, onclick: () => modificaInBlocco(righe) }, 'Modifica in blocco'),
       el('button', { onclick: () => scarica(`${s.nome} ${oggi()}.xlsx`, faiExcel(a, righe), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') }, 'Esporta in Excel'),
-      el('button', { onclick: () => anteprima(righe) }, 'Stampa')), tab.el)));
+      s.strumenti ? s.strumenti(() => righe) : el('button', { onclick: () => anteprima(righe) }, 'Stampa')), tab.el)));
   aggiorna(); primo.focus();
 }
 async function scegliColonne(a, ora) {
@@ -1226,7 +1373,7 @@ function interpreta(c, testo, prima) {          // testo scritto -> { v } | { nu
   if (!t) return { v: null };
   if (c.tipo === 'data') { const v = leggiData(t); return v === undefined ? { errore: 'Data non valida: scrivi giorno/mese/anno, per esempio 15/12/26.' } : { v }; }
   if (c.tipo === 'sino') return { v: norm(t) === 'si' ? -1 : 0 };
-  if (c.tipo === 'soldi') { const v = leggiSoldi(t, c.dec); return v == null ? { errore: `${c.et}: scrivi un importo, per esempio ${c.dec === 0 ? '25000' : '12,50'}.` } : { v }; }
+  if (c.tipo === 'soldi') { let v = leggiSoldi(c.meno ? t.replace(/^[-−]\s*/, '') : t, c.dec); if (c.meno && v) v = -v; return v == null ? { errore: `${c.et}: scrivi un importo, per esempio ${c.dec === 0 ? '25000' : '12,50'}.` } : { v }; }
   if (c.tipo === 'legame') { const k = norm(t), n = SCHEMI[c.verso].titolo; for (const [id, r] of db[c.verso]?.righe ?? []) if (norm(r[n]).trim() === k) return { v: id }; return { nuova: t }; }
   if (c.tipo === 'numero') return /^\d{1,4}$/.test(t) ? { v: +t } : { errore: `${c.et}: scrivi solo cifre.` };
   if (c.tipo === 'elenco') { const id = idDiVoce(arch, c.elenco, t); return id == null ? { nuova: t } : { v: id }; }
@@ -1259,11 +1406,11 @@ async function lascia() {
     if (r.errore) { sc.ing[c.n].focus(); avvisa(r.errore); return false; }
     if (r.nuova) voci.push([c, r.nuova]); else nuovo[c.n] = r.v;
   }
-  if (!nuovo[s.titolo] && !(s.facoltativo && s.campi.some(c => nuovo[c.n] != null && c.tipo !== 'sino'))) { segnaErrore(s.campo[s.titolo], `"${s.campo[s.titolo].et}" non può restare vuoto.`); sc.ing[s.titolo].focus();
+  if (!nuovo[s.titolo] && !voci.some(([c]) => c.n === s.titolo) && !(s.facoltativo && s.campi.some(c => nuovo[c.n] != null && c.tipo !== 'sino'))) { segnaErrore(s.campo[s.titolo], `"${s.campo[s.titolo].et}" non può restare vuoto.`); sc.ing[s.titolo].focus();
     if (sc.id == null) { const r = await chiedi({ titolo: `Manca: ${s.campo[s.titolo].et.toLowerCase()}`, testo: 'Così la scheda non può essere salvata.', azioni: [['Butta la scheda nuova', 'butta', 'rischio'], ['Lo scrivo', null, 'primo']] }); if (r === 'butta') { scheda = null; return true; } }
     return false; }
   if (voci.length && !(voci.every(([c, t]) => sc.fidate?.has(norm(t)) && !simili(c.elenco ?? c, t).length)) && !(await confermaVoci(voci))) { sc.ing[voci[0][0].n].focus(); return false; }
-  modifica(`${sc.id == null ? 'nuova scheda' : 'modifiche a'} "${tit(nuovo)}"`, op => {
+  modifica(`${sc.id == null ? 'nuova scheda' : 'modifiche a'} "${tit(nuovo) || sc.ing[s.titolo].value}"`, op => {
     if (sc.id == null) { sc.id = nuovo[s.id] = op.nuovoId(s.tabella); giro = null; }
     for (const [c, t] of voci) nuovo[c.n] = nuovaVoce(op, c, t);
     op.scheda(sc.id, nuovo);
@@ -1283,10 +1430,10 @@ function vistaScheda() {
   const s = S(), d = D();
   let ids = giro?.filter(i => d.righe.has(i)); if (!ids?.length) ids = [...d.righe.keys()].sort((a, b) => a - b);
   if (!scheda) { if (!ids.length) scheda = { id: null }; else scheda = { id: ids.at(-1) }; }       // Access apriva sull'ultima
-  const sc = scheda, rec = sc.id == null ? (sc.base ?? Object.fromEntries(s.campi.map(c => [c.n, c.pred != null ? (c.tipo === 'elenco' ? idDiVoce(arch, c.elenco, c.pred) : c.pred) : null]))) : d.righe.get(sc.id);
+  const sc = scheda, rec = sc.id == null ? (sc.base ?? Object.fromEntries(s.campi.map(c => [c.n, typeof c.pred === 'function' ? c.pred() : c.pred != null ? (c.tipo === 'elenco' ? idDiVoce(arch, c.elenco, c.pred) : c.pred) : null]))) : d.righe.get(sc.id);
   sc.orig = {}; sc.ing = {}; sc.veli = [];
   const h2 = el('h2'), anno = el('span', { classe: 'anno' }), figura = el('div', { classe: 'figura', title: 'Puoi trascinare qui un\'immagine' }), comandi = el('div', { classe: 'comandicop' }), sup = el('div', { classe: 'sup' }), gemelli = el('div', { classe: 'gemelli' });
-  const v = n => sc.ing[n].value;
+  const v = n => sc.ing[n] ? sc.ing[n].value : sc.id != null ? valore(d.righe.get(sc.id), n) : '';
   const dorso = sc.dorso = () => {
     const m = n => leggibili() ? leggibile(v(n), s.campo[n]) : v(n), f = s.forma ? v(s.forma) : '', chi = s.chi.map(m).filter(x => !vuoto(x)).join(' '), sotto = s.sotto && !vuoto(v(s.sotto[1])) ? s.sotto[0] + m(s.sotto[1]) : '';
     h2.replaceChildren(...(chi ? [el('small', {}, chi)] : []), m(s.titolo) || (sc.id == null ? s.nuovo : 'Senza titolo'), ...(sotto ? [el('small', {}, sotto)] : []));
@@ -1303,7 +1450,7 @@ function vistaScheda() {
     const id = 'c_' + c.n.replace(/\W/g, '_'), i = c.tipo === 'sino' ? el('select', { id }, ['', 'Sì', 'No'].map(x => el('option', { value: x }, x))) : el(c.tipo === 'note' ? 'textarea' : 'input', { id, spellcheck: false, autocomplete: 'off' });
     i.value = valore(rec, c.n).replace(/\r\n/g, '\n'); sc.ing[c.n] = i; sc.orig[c.n] = sc.id == null && !sc.base ? i.value : sc.id == null ? '' : i.value;
     i.addEventListener('input', () => { segnaErrore(c); aggiornaSegni(); dorso(); if (c.contro && i.value === 'Sì' && sc.ing[c.contro].value !== 'No') { sc.ing[c.contro].value = 'No'; aggiornaSegni(); avvisa('Una penna è marca oppure réclame: ho messo "No" all\'altra.'); } if (s.gemelli && s.gemelli.includes(c.n)) { clearTimeout(sc.t); sc.t = setTimeout(cercaGemelli, 250); } });
-    if (c.tipo === 'numero') i.inputMode = 'numeric'; if (c.tipo === 'soldi') i.inputMode = 'decimal'; if (c.tipo === 'data') i.placeholder = 'gg/mm/aa';
+    if (c.tipo === 'numero') i.inputMode = 'numeric'; if (c.tipo === 'soldi') i.inputMode = 'decimal'; if (s.alCambio) i.addEventListener('change', () => s.alCambio(c.n, i.value.trim(), (n, x) => { const y = sc.ing[n]; if (y && !y.value.trim()) { y.value = x; aggiornaSegni(); dorso(); } })); if (c.tipo === 'data') i.placeholder = 'gg/mm/aa';
     let dentro = i, velo = el('span', { classe: 'velo', 'aria-hidden': 'true' }); if (!nonTestuale(c)) sc.veli.push([c, i, velo]); else velo = null;
     if (['elenco', 'nomi', 'suggerito', 'legame'].includes(c.tipo)) { conProposte(i, () => proposte(c), { inLinea: c.tipo !== 'suggerito' }); dentro = el('div', { classe: 'conscelta' }, i, el('button', { tabIndex: -1, title: 'Mostra l\'elenco (F4)', 'aria-label': 'Mostra l\'elenco', onmousedown: e => e.preventDefault(), onclick: () => i.apriProposte() }, '▾')); }
     if (c.tipo === 'data') dentro = el('div', { classe: 'conoggi' }, i, el('button', { tabIndex: -1, onclick: () => { i.value = mostraData(oggi()); i.dispatchEvent(new Event('input')); i.focus(); } }, 'Oggi'));
@@ -1315,7 +1462,7 @@ function vistaScheda() {
   sc.muovi = x => muovi(pos < 0 ? ids.length - 1 : pos + x);
   const num = el('input', { classe: 'num', value: pos < 0 ? '' : pos + 1, 'aria-label': 'Vai alla scheda numero', onkeydown: e => { if (e.key === 'Enter') { e.stopPropagation(); muovi(Math.max(0, Math.min(ids.length, +e.target.value || 1) - 1)); } } });
   const modulo = el('div', { classe: 'modulo', onkeydown: tastiModulo }, s.gruppi.map(g => el('fieldset', { classe: 'gruppo' }, g.map(campo))));
-  $('#vista').replaceChildren(el('div', { classe: 'dorso' + (sc.id == null ? ' nuova' : '') }, figura, el('div', { classe: 'chi' }, anno, h2, gemelli, comandi), sup), motivo() ?? '', el('div', { classe: 'modulone' }, modulo, sc.id != null && s.magazzino ? pannelloMovimenti(rec) : '', sc.id != null ? pannelloLegami(sc.id) ?? '' : ''),
+  $('#vista').replaceChildren(el('div', { classe: 'dorso' + (sc.id == null ? ' nuova' : '') }, figura, el('div', { classe: 'chi' }, anno, h2, gemelli, comandi), sup), motivo() ?? '', el('div', { classe: 'modulone' }, modulo, sc.id != null && s.magazzino ? pannelloMovimenti(rec) : '', sc.id != null && arch === 'fatture' ? pannelloRighe(rec) : '', sc.id != null ? pannelloLegami(sc.id) ?? '' : ''),
     el('div', { classe: 'piede' },
       el('button', { title: 'Prima scheda', disabled: pos === 0, onclick: () => muovi(0) }, '⏮'), el('button', { disabled: pos === 0, title: 'Pag su', onclick: () => sc.muovi(-1) }, 'Indietro'),
       num, `di ${n0(ids.length)}${giro ? ' trovate' : ''}`,
@@ -1326,7 +1473,7 @@ function vistaScheda() {
       el('button', { 'data-se': 'mod', title: 'Esc', onclick: scarta }, 'Scarta le modifiche'),
       s.rete && el('button', { classe: 'rete', title: arch === 'film' ? 'Cerca i dati su Wikidata' : 'Cerca i dati su MusicBrainz', onclick: () => completa() }, 'Completa da internet'),
       el('button', { title: 'Per un\'altra edizione dello stesso titolo', onclick: async () => { if (!(await lascia()) || scheda?.id == null) return; const r = D().righe.get(scheda.id); scheda = { id: null, base: r }; giro = null; mostra('scheda'); avvisa('Copia della scheda: cambia quello che serve e salva.'); }, disabled: sc.id == null }, 'Duplica'),
-      el('button', { disabled: sc.id == null, onclick: async () => { if (await lascia()) anteprima([D().righe.get(scheda.id)], 'schede'); } }, 'Stampa scheda'),
+      el('button', { disabled: sc.id == null, onclick: async () => { if (await lascia()) { const x = D().righe.get(scheda.id); s.stampaScheda ? s.stampaScheda(x) : anteprima([x], s.stampe.schede ? 'schede' : Object.keys(s.stampe)[0]); } } }, s.etScheda ?? 'Stampa scheda'),
       el('button', { classe: 'rischio', disabled: sc.id == null, onclick: elimina }, 'Elimina')));
   dorso(); aggiornaSegni(); copertinaScheda(sc, figura, comandi); if (sc.id == null) { cercaGemelli(); sc.ing[s.campi[0].n].focus(); }
   function motivo() {
@@ -1337,8 +1484,8 @@ function vistaScheda() {
   }
   async function elimina() {
     const r = D().righe.get(sc.id), usata = legamiDi(arch, sc.id).reduce((t, x) => t + x[1].length, 0);
-    if (usata) return chiedi({ titolo: 'Non si può eliminare', testo: `"${tit(r)}" è usato in ${n0(usata)} ${usata === 1 ? 'scheda' : 'schede'} del negozio.`, azioni: [['Ho capito', null, 'primo']] });
-    const ok = await chiedi({ titolo: 'Eliminare questa scheda?', testo: `${tit(r) || 'Senza titolo'}\nCodice ${sc.id}${r.MOV?.length ? `\nCon la scheda si eliminano anche i suoi ${n0(r.MOV.length)} movimenti di magazzino.` : ''}`, azioni: [['Tieni la scheda', false, 'primo'], ['Elimina', true, 'rischio']] });
+    if (usata) return chiedi({ titolo: 'Non si può eliminare', testo: `"${tit(r)}" è usato in ${n0(usata)} ${usata === 1 ? 'scheda' : 'schede'}.`, azioni: [['Ho capito', null, 'primo']] });
+    const ok = await chiedi({ titolo: 'Eliminare questa scheda?', testo: `${tit(r) || 'Senza titolo'}\nCodice ${sc.id}${r.MOV?.length ? `\nCon la scheda si eliminano anche i suoi ${n0(r.MOV.length)} movimenti di magazzino.` : ''}${r.RIGHE?.length ? `\nCon la fattura si eliminano anche le sue ${n0(r.RIGHE.length)} righe.` : ''}`, azioni: [['Tieni la scheda', false, 'primo'], ['Elimina', true, 'rischio']] });
     if (!ok) return; scheda = null;
     modifica(`eliminazione di "${tit(r)}"`, op => op.scheda(sc.id, undefined));
     const altro = ids[pos + 1] ?? ids[pos - 1]; scheda = altro == null ? null : { id: altro }; mostra('scheda'); avvisa('Scheda eliminata.', ['Annulla', annulla]);
@@ -1440,9 +1587,13 @@ function anteprima(tutte, tipo) {
   const s = S(); let righe = tutte; if (!righe.length) return avvisa('Non c\'è niente da stampare.');
   const foglio = el('div'), pagina = el('style'), sola = righe.length === 1 && tipo === 'schede';
   const titolo = el('input', { value: '', placeholder: 'per esempio: Film di fantascienza', oninput: () => { const h = foglio.querySelector('h1'); if (h) h.textContent = titolo.value || s.nome; } });
-  const sel = el('select', { onchange: () => disegna() }, Object.entries(s.stampe).map(([k, v]) => el('option', { value: k, selected: k === tipo }, v.nome)));
+  const sel = el('select', { 'aria-label': 'Tipo di stampa' }, Object.entries(s.stampe).map(([k, v]) => el('option', { value: k, selected: k === tipo }, v.nome)));
+  const st0 = () => s.stampe[sel.value], misura = el('select', { 'aria-label': 'Misura delle etichette', onchange: () => disegna() }, Object.entries(MISURE).map(([k, v]) => el('option', { value: k }, v[4]))), salta = el('input', { type: 'number', min: 0, max: 40, value: 0, style: 'width:5rem', onchange: () => disegna() });
+  const gruppoE = el('label', { classe: 'fila' }, 'Etichette già usate sul primo foglio', salta), gruppoT = el('label', { classe: 'campotit' }, 'Titolo', titolo); if (st0()?.etichette) misura.value = st0().etichette;
+  sel.addEventListener('change', () => { if (st0().etichette) misura.value = st0().etichette; });
   async function disegna() {
-    const st = s.stampe[sel.value]; righe = st.solo ? tutte.filter(st.solo) : tutte; const data = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    const st = s.stampe[sel.value]; gruppoE.hidden = misura.hidden = !st.etichette; gruppoT.hidden = !!st.etichette; gruppoT.firstChild.data = st.oggetto ? 'Oggetto' : 'Titolo'; if (st.oggetto) titolo.placeholder = 'per esempio: Convocazione assemblea';
+    if (st.etichette) { pagina.textContent = '@page{size:A4 portrait;margin:0}'; return foglio.replaceChildren(foglioEtichette(righe, st, misura.value, Math.max(0, Math.min(40, +salta.value || 0)))); } righe = st.solo ? tutte.filter(st.solo) : tutte; const data = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
     if (st.schede && righe.length > 300 && !(await chiedi({ titolo: `${n0(righe.length)} schede complete`, testo: `Sono circa ${n0(Math.ceil(righe.length / (s.magazzino ? 3 : arch === 'film' ? 2 : 6)))} pagine.`, azioni: [['Torna alla lista', false, 'primo'], ['Prepara lo stesso', true]] }))) { sel.selectedIndex = 0; return disegna(); }
     if (!st.schede && s.magazzino && righe.length > 5000 && !(await chiedi({ titolo: `${n0(righe.length)} righe`, testo: `Sono circa ${n0(Math.ceil(righe.length / 32))} pagine, e prepararle richiede qualche secondo.`, azioni: [['Lascia stare', false, 'primo'], ['Prepara lo stesso', true]] }))) return a.remove();
     pagina.textContent = `@page{size:A4 ${st.oriz ? 'landscape' : 'portrait'};margin:12mm 10mm 14mm;@bottom-right{content:"Pagina " counter(page) " di " counter(pages);font:9pt "Segoe UI",sans-serif}@bottom-left{content:"${data}";font:9pt "Segoe UI",sans-serif}}`;
@@ -1455,7 +1606,7 @@ function anteprima(tutte, tipo) {
         el('tbody', {}, corpoTabella()));
     function corpoTabella() {
       const riga = (r, i) => el('tr', {}, st.conta && el('td', { classe: 'n' }, String(i + 1)), st.colonne.map(c => el('td', { classe: nm(c[0]) }, v(r, c[0]))));
-      const tot = (l, et) => el('tr', { classe: 'totale' }, st.conta && el('td'), st.colonne.map((c, i) => el('td', { classe: nm(c[0]) }, i === 0 ? et : st.somme.includes(c[0]) ? soldi(somma(l, c[0]), 0) : '')));
+      const tot = (l, et) => el('tr', { classe: 'totale' }, st.conta && el('td'), st.colonne.map((c, i) => el('td', { classe: nm(c[0]) }, i === 0 ? et : st.somme.includes(c[0]) ? soldi(l.reduce((t, q) => t + (s.campo[c[0]].f ? s.campo[c[0]].f(q) ?? 0 : conta(q, c[0])), 0), s.tab === 'fatture' ? 2 : 0) : '')));
       let t = [];
       if (st.gruppo) for (const l of tuttiGruppi(righe, r => r[st.gruppo])) { t.push(...l.map(riga)); if (l.length > 1) t.push(tot(l, `Totale ${l[0][st.gruppo] ?? ''}`)); } else t = righe.map(riga);
       if (st.somme && righe.length > 1) t.push(tot(righe, 'Totale generale')); return t;
@@ -1463,8 +1614,8 @@ function anteprima(tutte, tipo) {
     foglio.replaceChildren(el('div', { classe: `carta ${st.oriz ? 'oriz' : ''} ${st.classe ?? ''}` }, testa, corpo));
   }
   const a = el('div', { classe: 'anteprima' }, pagina, el('div', { classe: 'attrezzi' }, el('strong', {}, 'Anteprima di stampa'), !sola && sel,
-    !sola && el('label', { classe: 'campotit' }, 'Titolo', titolo), el('button', { onclick: () => a.remove() }, 'Chiudi'), el('button', { classe: 'primo', onclick: () => print() }, 'Stampa')), el('div', { classe: 'rotolo' }, foglio));
-  document.body.append(a); disegna();
+    !sola && gruppoT, misura, gruppoE, el('button', { onclick: () => a.remove() }, 'Chiudi'), el('button', { classe: 'primo', onclick: () => print() }, 'Stampa')), el('div', { classe: 'rotolo' }, foglio));
+  sel.addEventListener('change', () => disegna()); document.body.append(a); disegna();
 }
 const tuttiGruppi = (l, f) => { const m = new Map(); for (const r of l) { const k = f(r); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); } return [...m.values()]; };
 const tabellina = mov => el('table', { classe: 'movim' }, el('thead', {}, el('tr', {}, ['Anno', 'Acquisto', 'Vendita', 'Acq.', 'Vend.', 'Costo €', 'Costo $', 'Prezzo'].map((t, i) => el('th', { classe: i > 2 ? 'n' : '' }, t)))),
@@ -1616,6 +1767,8 @@ function disegna(a, o) {
     const c = coloreDi(o.titolo), n = Math.max(0, Math.min(26, +o.extra || 0)), passo = 128 / Math.max(n, 7), g = Math.min(4, passo * .36);
     return svg('0 0 150 120', `<rect x="2" y="6" width="146" height="108" rx="5" fill="#4a3324"/><rect x="9" y="13" width="132" height="94" rx="2" fill="#7d1f2d"/>${Array.from({ length: n }, (_, i) => { const x = 75 + (i - (n - 1) / 2) * passo; return `<rect x="${x - g}" y="20" width="${2 * g}" height="58" rx="${g}" fill="${c}" stroke="#0005" stroke-width=".5"/><path d="M${x - g * .8} 78h${g * 1.600}l${-g * .8} 15z" fill="#cbd3d7"/>`; }).join('')}<rect x="9" y="97" width="132" height="10" fill="#4a3324"/>`, 'disegno scatola');
   }
+  if (s.disegno === 'foglio') return svg('0 0 100 130', `<path d="M8 4h66l18 18v104H8z" fill="#fff" stroke="#0005" stroke-width="1.500"/><path d="M74 4v18h18z" fill="#cfd6da"/><g fill="#9aa7ae"><rect x="17" y="16" width="38" height="8" rx="1" fill="#8a3f1d"/><rect x="50" y="34" width="33" height="4"/><rect x="50" y="42" width="26" height="4"/><rect x="17" y="58" width="66" height="3"/><rect x="17" y="67" width="66" height="3"/><rect x="17" y="76" width="66" height="3"/><rect x="17" y="85" width="66" height="3"/></g><rect x="50" y="98" width="33" height="14" rx="1.500" fill="#f2dfb0"/><text x="66.500" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#3b2a10">€</text>`, 'disegno foglio');
+  if (s.disegno === 'busta') return svg('0 0 150 100', `<rect x="3" y="3" width="144" height="94" rx="3" fill="#fffdf6" stroke="#0005" stroke-width="1.500"/><path d="M3 5l72 52 72-52" fill="#f1ead7" stroke="#0004" stroke-width="1.500"/><g fill="none" stroke-width="5"><path d="M6 94h138" stroke="#c0392b" stroke-dasharray="10 20"/><path d="M6 94h138" stroke="#2b5fa8" stroke-dasharray="10 20" stroke-dashoffset="-15"/></g><rect x="118" y="11" width="21" height="25" fill="#2f7a5a" stroke="#fff" stroke-width="2" stroke-dasharray="2 1.500"/>`, 'disegno busta');
   if (s.disegno === 'biglietto') { const [x, y] = tintaDi(o.titolo || '?'); return el('div', { classe: 'biglietto', style: `--x:${x};--y:${y}` }, (o.titolo || '?').trim()[0]?.toUpperCase() ?? '?'); }
   return disegnaCustodia(s.disegno, o.titolo, o.nome, o.sup);
 }
@@ -1625,7 +1778,9 @@ function icona(a) {
     dischi: '<path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 4a8 8 0 0 1 8 8h-1.4A6.6 6.6 0 0 0 12 5.4z"/>',
     monete: '<path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zm0 1.8a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm-1.900 2.900 2.600-1.200h.9v8.600h-1.900v-6.300l-1.600.6z"/>',
     penne: '<path fill="currentColor" d="M20.600 2 9 11.800 12.200 15 22 3.400zM8 12.800 3.600 16 2 22l6-1.600 3.200-4.400zM5.400 19.700l-.9-.9 2.600-2.600.9.9z"/>',
-    negozio: '<path fill="currentColor" fill-rule="evenodd" d="M4 3h16l2 6a3 3 0 0 1-2 2.800V21H4v-9.200A3 3 0 0 1 2 9zm2 9v7h6v-5h4v5h2v-7a3.500 3.500 0 0 1-3-1 4 4 0 0 1-6 0 3.500 3.500 0 0 1-3 1z"/>' }[a];
+    negozio: '<path fill="currentColor" fill-rule="evenodd" d="M4 3h16l2 6a3 3 0 0 1-2 2.800V21H4v-9.200A3 3 0 0 1 2 9zm2 9v7h6v-5h4v5h2v-7a3.500 3.500 0 0 1-3-1 4 4 0 0 1-6 0 3.500 3.500 0 0 1-3 1z"/>',
+    fatture: '<path fill="currentColor" fill-rule="evenodd" d="M4 2l2.700 1.600L9.300 2 12 3.600 14.700 2l2.600 1.600L20 2v20l-2.700-1.600L14.700 22 12 20.400 9.300 22l-2.600-1.600L4 22zm3.500 5.500v2h9v-2zm0 4v2h9v-2zm0 4v2h5v-2z"/>',
+    posta: '<path fill="currentColor" fill-rule="evenodd" d="M2 5h20v14H2zm2 2v.6l8 5.700 8-5.700V7zm0 3v7h16v-7l-8 5.700z"/>' }[a];
   return s;
 }
 class Scaffale {                               // stessi comandi della Tabella, ma con i dorsi in fila
@@ -1688,12 +1843,13 @@ regola('doppio', E, 'Anno e durata uguali', 'Lo stesso valore scritto due volte.
     regola('annocoll', P, 'Anno diverso dalla collocazione 2', 'La collocazione porta un altro anno fra parentesi.', r => annoOk(r.ANNO) && annoColl(r) && annoColl(r) !== r.ANNO && `Anno ${r.ANNO}, collocazione "${r['COLLOCAZIONE 2']}"`);
     lista('annofilm', P, 'Stesso film con anni diversi', 'Più edizioni dello stesso film, stesso regista, con anni vicini ma non uguali.', perGruppi(righe.filter(r => annoOk(r.ANNO) && !vuoto(r['TITOLO ORIGINALE']) && !vuoto(valore(r, 'ID_REGIA'))), r => radiceT(r['TITOLO ORIGINALE']) + '|' + r.ID_REGIA).flatMap(g => { const a = [...new Set(g.map(r => r.ANNO))].sort(); return a.length > 1 && a.at(-1) - a[0] <= 3 ? g.map(r => ({ id: r[s.id], che: `Qui ${r.ANNO}, altrove ${a.filter(x => x !== r.ANNO).join(' e ')}` })) : []; }));
     lista('numeri', P, 'Stesso numero su film non abbinati', 'Due schede con lo stesso numero e nessuna indicazione in "Abbinato a".', perGruppi(righe.filter(r => !vuoto(r.NUMERO)), r => r.NUMERO).filter(g => g.every(r => vuoto(r['ABBINATO A']))).flatMap(g => g.map(r => ({ id: r[s.id], che: `${r.NUMERO}, anche: ${g.filter(x => x !== r).map(x => vedi(x, 'TITOLO')).slice(0, 2).join('; ')}` }))));
-  } else if (!s.rete) regoleAltre({ regola, lista, righe, s, E, P });
+  } else if (s.tab === 'fatture' || s.tab === 'posta') regoleFatture({ regola, lista, righe, s, E, P });
+  else if (!s.rete) regoleAltre({ regola, lista, righe, s, E, P });
   else {
     regola('anno', E, 'Anno impossibile', 'Prima dei dischi o nel futuro.', r => r.ANNO != null && (r.ANNO < 1900 || r.ANNO > new Date().getFullYear() + 1) && `Anno ${r.ANNO}`);
     lista('doppi', P, 'Possibili doppioni', 'Stesso nome, titolo, anno, supporto ed etichetta.', perGruppi(righe.filter(r => r.TITOLO), r => [r.ID_NOME, norm(r.TITOLO), r.ANNO, r.ID_SUPPORTO, norm(r.ETICHETTA)].join('|')).flatMap(g => g.map(r => ({ id: r[s.id], che: `Uguale alla scheda ${g.filter(x => x !== r).map(x => x[s.id]).join(', ')}` }))));
   }
-  regola('parentesi', E, 'Parentesi non chiuse', '', r => parentesiRotte(r[s.titolo]) && 'Nel titolo manca o avanza una parentesi');
+  regola('parentesi', E, 'Parentesi non chiuse', '', r => parentesiRotte(tit(r)) && 'Nel titolo manca o avanza una parentesi');
   regola('spazi', E, 'Spazi di troppo', 'Spazi doppi, oppure all\'inizio o alla fine.', r => { const x = spazi(r); return x.length && x.map(c => c.et).join(', '); }, r => { const n = { ...r }; for (const c of spazi(r)) n[c.n] = r[c.n].replace(/ {2,}/g, ' ').trim() || null; return n; });
   if (film) regola('annorecup', M, 'Anno ricavabile dalla collocazione', 'L\'anno manca, ma la collocazione 2 lo riporta. Nelle altre schede i due anni coincidono 9 volte su 10.', r => vuoto(r.ANNO) && annoColl(r) && `La collocazione dice ${annoColl(r)}`, r => ({ ...r, ANNO: annoColl(r) }));
   for (const n of film ? ['ANNO', 'ID_REGIA', 'ATTORE 1', 'DURATA', 'TITOLO ORIGINALE', 'ID_NAZIONE', 'ID_GENERE', 'ID_DISTRIBUZIONE', 'ID_VIDEO', 'ID_AUDIO', 'ID_FONTE', 'NOTE', 'COLLOCAZIONE 1', 'MUSICA', 'SCENEGGIATURA', 'FOTOGRAFIA'] : s.mancanti ?? ['TITOLO', 'ANNO', 'ID_SUPPORTO', 'ETICHETTA', 'ID_CATEGORIA', 'GENERE', 'ID_COLLOCAZIONE'])
@@ -2061,6 +2217,17 @@ function datiProva() {
 }
 
 /* ---------- 19. Monete, penne e negozio: viste e controlli propri ------------ */
+/* --- finestra con più caselle --- */
+async function finestra(titolo, campi, azioni) {     // campi: [etichetta, chiave, tipo, valore, proposte o scelta] ; torna { scelta, ...valori }
+  const ing = campi.map(c => c[2] === 'scelta' ? el('select', {}, c[3].map(([v, t]) => el('option', { value: v, selected: v === c[4] }, t))) : el('input', { value: c[3] ?? '', inputMode: c[2] === 'data' || c[2] === 'testo' ? 'text' : 'decimal', placeholder: c[2] === 'data' ? 'gg/mm/aa' : '', spellcheck: false }));
+  campi.forEach((c, i) => { if (c[2] === 'testo' && c[4]) conProposte(ing[i], () => c[4], { inLinea: false }); });
+  for (;;) {
+    const s = await chiedi({ titolo, corpo: el('div', { classe: 'campi due' }, campi.map((c, i) => el('label', { classe: c[2] === 'scelta' || c[2] === 'testo' ? 'largo' : '' }, c[0], ing[i]))), azioni }); if (!s || s === 'elimina') return s && { scelta: s };
+    const v = { scelta: s }; let male = '';
+    campi.forEach((c, i) => { const t = ing[i].value.trim(); const x = c[2] === 'scelta' ? +t : c[2] === 'testo' ? t || null : !t ? null : c[2] === 'data' ? leggiData(t) ?? NaN : leggiSoldi(t) ?? NaN; if (Number.isNaN(x) || (c[2] === 'intero' && x != null && !Number.isInteger(x) && t !== String(c[3]))) male ||= `${c[0]}: valore non valido.`; v[c[1]] = x; });
+    if (male) { avvisa(male); continue; } return v;
+  }
+}
 /* --- magazzino di un articolo, sotto la sua scheda --- */
 function pannelloMovimenti(r) {
   const id = r[S().id], a = arch;
@@ -2073,15 +2240,6 @@ function pannelloMovimenti(r) {
       el('tbody', {}, mov.map(riga)), el('tfoot', {}, el('tr', {}, ['Totale', '', '', n0(tot('na')), n0(tot('nv')), n0(k.mag), '', '', ''].map((t, i) => el('td', { classe: i > 2 ? 'n' : '' }, t))))) : el('p', {}, 'Nessun movimento.'));
   /* il contatore tenuto a mano ("copie ordinate") segue i movimenti, se prima tornava */
   function scrivi(descr, f) { modifica(`${descr} di "${tit(r)}"`, op => { const x = db[a].righe.get(id), n = S().contatore, y = { ...x, MOV: f(x.MOV ?? [], op) }; if ((x[n] ?? 0) === giacenza(x)) y[n] = giacenza(y); op.scheda(id, y); }); const y = $('.modulone').scrollTop; scheda = { id }; mostra('scheda'); $('.modulone').scrollTop = y; }
-  async function finestra(titolo, campi, azioni) {     // campi: [etichetta, chiave, tipo, valore] ; torna { scelta, ...valori }
-    const ing = campi.map(c => c[2] === 'scelta' ? el('select', {}, c[3].map(([v, t]) => el('option', { value: v }, t))) : el('input', { value: c[3] ?? '', inputMode: c[2] === 'data' ? 'text' : 'decimal', placeholder: c[2] === 'data' ? 'gg/mm/aa' : '', spellcheck: false }));
-    for (;;) {
-      const s = await chiedi({ titolo, corpo: el('div', { classe: 'campi due' }, campi.map((c, i) => el('label', { classe: c[2] === 'scelta' ? 'largo' : '' }, c[0], ing[i]))), azioni }); if (!s || s === 'elimina') return s && { scelta: s };
-      const v = { scelta: s }; let male = '';
-      campi.forEach((c, i) => { const t = ing[i].value.trim(); const x = c[2] === 'scelta' ? +t : !t ? null : c[2] === 'data' ? leggiData(t) ?? NaN : leggiSoldi(t) ?? NaN; if (Number.isNaN(x) || (c[2] === 'intero' && x != null && !Number.isInteger(x) && t !== String(c[3]))) male ||= `${c[0]}: valore non valido.`; v[c[1]] = x; });
-      if (male) { avvisa(male); continue; } return v;
-    }
-  }
   async function movimento(m) {
     if (!(await lascia())) return; const s = (v) => v == null ? '' : String(v).replace('.', ',');
     const v = await finestra(m ? 'Movimento di magazzino' : 'Nuovo acquisto', [['Data acquisto', 'a', 'data', m ? mostraData(m.a) : mostraData(oggi())], ['Anno di magazzino', 'y', 'intero', m ? m.y : new Date().getFullYear()], ['Pezzi acquistati', 'na', 'intero', m ? s(m.na) : 1], ['Pezzi venduti', 'nv', 'intero', m ? s(m.nv) : 0], ['Data vendita', 'v', 'data', m ? mostraData(m.v) : ''], ['Costo in euro', 'c', 'soldi', m ? s(m.c) : ''], ['Costo in dollari', 'd', 'soldi', m ? s(m.d) : ''], ['Prezzo di vendita in euro', 'p', 'soldi', m ? s(m.p) : s(k.prezzo)]],
@@ -2100,12 +2258,14 @@ function pannelloMovimenti(r) {
 }
 /* --- articoli collegati a un fornitore o a un argomento --- */
 function legamiDi(b, id) {
-  const out = []; for (const a in db) { const cc = SCHEMI[a].campi.filter(c => c.verso === b); if (cc.length) { const l = [...db[a].righe.values()].filter(r => cc.some(c => r[c.n] === id)); if (l.length) out.push([a, l]); } } return out;
+  const out = []; for (const a in db) { const cc = SCHEMI[a].campi.filter(c => c.verso === b); if (cc.length) { const l = [...db[a].righe.values()].filter(r => cc.some(c => r[c.n] === id)); if (l.length) out.push([a, l]); } }
+  if (b === 'aliquote') { const l = [...db.fatture.righe.values()].filter(r => r.RIGHE?.some(x => x.iva === id)); if (l.length) out.push(['fatture', l]); }
+  return out;
 }
 function pannelloLegami(id) {
-  const a = arch; if (!Object.values(SCHEMI).some(s => s.campi.some(c => c.verso === a))) return null;
-  const l = legamiDi(a, id); return el('section', { classe: 'pannello' }, el('div', { classe: 'attrezzi' }, el('strong', {}, l.length ? 'Articoli collegati' : 'Nessun articolo collegato'),
-    l.map(([b, r]) => el('button', { onclick: () => { const ids = r.sort(confronta(b, SCHEMI[b].ordine)).map(x => x[SCHEMI[b].id]); apriScheda(b, ids[0], ids); } }, `${SCHEMI[b].nome}: ${n0(r.length)}, in magazzino ${n0(r.reduce((t, x) => t + giacenza(x), 0))} pezzi`))));
+  const a = arch; const F = S().tab === 'fatture'; if (a !== 'aliquote' && !Object.values(SCHEMI).some(s => s.campi.some(c => c.verso === a))) return null;
+  const l = legamiDi(a, id); return el('section', { classe: 'pannello' }, el('div', { classe: 'attrezzi' }, el('strong', {}, F ? (l.length ? 'Le sue fatture' : 'Nessuna fattura') : l.length ? 'Articoli collegati' : 'Nessun articolo collegato'),
+    l.map(([b, r]) => el('button', { onclick: () => { const ids = r.sort(confronta(b, SCHEMI[b].ordine)).map(x => x[SCHEMI[b].id]); apriScheda(b, ids[0], ids); } }, F ? `${n0(r.length)}, netto ${soldi(r.reduce((t, x) => t + contoFattura(x).netto, 0))} euro` : `${SCHEMI[b].nome}: ${n0(r.length)}, in magazzino ${n0(r.reduce((t, x) => t + giacenza(x), 0))} pezzi`))));
 }
 /* --- tabella ordinabile per le viste che seguono --- */
 function tabellaLibera(colonne, stato, apri, vuoto) {  // colonne: { k, et, w, n, t: riga -> testo, o: riga -> valore per ordinare }
@@ -2195,7 +2355,7 @@ function vistaRiepilogo() {
   const T = tabellaLibera([{ k: 't', et: s.campo[st.per].et, w: 24, t: g => vedi(g.l[0], st.per) || '(vuoto)' }, { k: 'n', et: R.conta, w: 7, n: 1, t: g => n0(g.l.length), o: g => g.l.length }, ...R.somme.map(([n, et, dec], i) => ({ k: 's' + i, et, w: 8, n: 1, t: g => soldi(g.s[i], dec), o: g => g.s[i] }))], st,
     g => { giro = [...g.l].sort(confronta(arch, s.ordine)).map(r => r[s.id]); percorso = null; scheda = { id: giro[0] }; mostra('scheda'); }, 'Archivio vuoto.');
   const gruppi = tuttiGruppi([...D().righe.values()], r => valore(r, st.per)).map(l => ({ l, s: R.somme.map(([n]) => l.reduce((t, r) => t + num(r, n), 0)) }));
-  conto.replaceChildren(`${n0(gruppi.length)} ${gruppi.length === 1 ? 'voce' : 'voci'}, ${n0(D().righe.size)} ${s.nome.toLowerCase()}`, el('small', {}, s.totale([...D().righe.values()])));
+  conto.replaceChildren(`${n0(gruppi.length)} ${gruppi.length === 1 ? 'voce' : 'voci'}, ${n0(D().righe.size)} ${s.nome.toLowerCase()}`, el('small', {}, s.totale([...D().righe.values()]) + (arch === 'fatture' && D().sciolti?.length ? `. ${n0(D().sciolti.length)} righe di una fattura cancellata in Access sono conservate ma non contate.` : '')));
   $('#vista').replaceChildren(el('div', { classe: 'esiti piena' }, el('div', { classe: 'attrezzi' }, conto, R.per.length > 1 && el('div', { classe: 'coppia', role: 'group', 'aria-label': 'Raggruppa per' }, R.per.map(n => el('button', { 'aria-pressed': String(n === st.per), onclick: () => { statoRiepilogo[arch] = { per: n, k: 't', verso: 1 }; mostra('riepilogo'); } }, 'Per ' + s.campo[n].et.toLowerCase()))), ...uscite(T, () => `${s.nome} per ${s.campo[st.per].et.toLowerCase()}`, () => s.totale([...D().righe.values()]))), T.el));
   T.metti(gruppi);
 }
@@ -2244,9 +2404,95 @@ function provaAltri() {
   metti('ost', ['Cognome_ost', 'Nome_ost', 'Titolo_ost', 'Titolo italiano_ost', 'Formato_ost', 'Etichetta_ost', 'Fornitore_ost', 'Ricerca_ost'], [['QUARANTINI', 'FABIO', 'CAPTAIN FOG', 'CAPITAN NEBBIA', 'CD', 'NORTHERN', 2, 3, [mv(5, '2004-06-01', '2005-01-08', 4, 3, 10.4, 19.99)]]]);
   metti('libri', ['Cognome_book', 'Nome_book', 'Titolo_book', 'Tipo_book', 'Casa Editrice_book', 'Fornitore_book', 'Ricerca_book'], [['MONTELUCE', 'LIDIA', 'IL CINEMA DEI FARI', 'SAGGI', 'EDIZIONI DEL MOLO', 1, 1, [mv(6, '2001-09-12', null, 2, 0, 7.75, 12.9)]]]);
   metti('varie', ['Genere oggetto_varie', 'Oggetto_varie', 'Caratteristiche_varie', 'Fornitore_varie', 'Ricerca_varie'], [['POSTERS', 'CAPITAN NEBBIA', '70X100', 1, 3, [mv(7, '2005-07-07', '2005-08-01', 5, 2, 3, 9.9)]]]);
+  provaFatture(metti);
 }
 
-/* ---------- 20. Avvio ------------------------------------------------------- */
+/* ---------- 20. Fatture e posta ---------------------------------------------- */
+function pannelloRighe(r) {
+  const id = r.ID_Fattura, righe = r.RIGHE ?? [], k = contoFattura(r), nAliq = c => { const a = db.aliquote?.righe.get(c); return a ? `${a.Aliq}%` : `codice ${c ?? '?'}`; };
+  const riga = x => el('tr', { tabIndex: 0, onclick: () => modificaRiga(x), onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); modificaRiga(x); } } }, [x.des, n0(x.q ?? 0), soldi(x.p), nAliq(x.iva), soldi(r2((x.q ?? 0) * (x.p ?? 0)))].map((t, i) => el('td', { classe: i ? 'n' : '' }, t ?? '')));
+  const testa = l => el('thead', {}, el('tr', {}, l.map((t, i) => el('th', { classe: i ? 'n' : '' }, t)))), piede = l => el('tr', {}, l.map((t, i) => el('td', { classe: i ? 'n' : '' }, t)));
+  return el('section', { classe: 'pannello' }, el('div', { classe: 'attrezzi' }, el('strong', {}, `Netto a pagare: ${soldi(k.netto)} euro`), el('button', { onclick: () => modificaRiga(null) }, 'Aggiungi riga')),
+    righe.length ? el('table', { classe: 'movim' }, testa(['Descrizione', 'Quantità', 'Prezzo con IVA', 'IVA', 'Importo']), el('tbody', {}, righe.map(riga)), el('tfoot', {}, piede(['Totale fattura', '', '', '', soldi(k.tot)]), r.Sconto ? piede(['Sconto incondizionato', '', '', '', soldi(r.Sconto)]) : null, r.Sconto ? piede(['Netto a pagare', '', '', '', soldi(k.netto)]) : null)) : el('p', {}, 'La fattura non ha ancora righe.'),
+    righe.length ? el('table', { classe: 'movim recap' }, testa(['Riepilogo IVA', 'Imponibile', 'Aliquota', 'Imposta']), el('tbody', {}, k.voci.map(v => el('tr', {}, [`Codice ${v.cod}${v.descr ? `: ${v.descr}` : ''}`, soldi(v.imp), `${v.aliq}%`, soldi(v.tax)].map((t, i) => el('td', { classe: i ? 'n' : '' }, t)))))) : null);
+  function scrivi(descr, f) { modifica(`${descr} della fattura ${valore(r, '_ETICHETTA')}`, op => { const x = db.fatture.righe.get(id); op.scheda(id, { ...x, RIGHE: f(x.RIGHE ?? [], op) }); }); const y = $('.modulone').scrollTop; scheda = { id }; mostra('scheda'); $('.modulone').scrollTop = y; avvisa('Fattura aggiornata.', ['Annulla', annulla]); }
+  async function modificaRiga(x) {
+    if (!(await lascia())) return; const s = v => v == null ? '' : String(v).replace('.', ','), aliq = [...(db.aliquote?.righe.values() ?? [])].map(a => [a.Codice, `${a.Art}: ${a.Aliq}%${a.Descr ? `, ${a.Descr}` : ''}`]);
+    const gia = [...new Set([...db.fatture.righe.values()].flatMap(f => (f.RIGHE ?? []).map(q => q.des)).filter(Boolean))].sort(ordinatore.compare);
+    const v = await finestra(x ? 'Riga della fattura' : 'Nuova riga', [['Descrizione', 'des', 'testo', x?.des ?? '', gia], ['Quantità', 'q', 'soldi', x ? s(x.q) : 1], ['Prezzo unitario, IVA compresa', 'p', 'soldi', x ? s(x.p) : ''], ['IVA', 'iva', 'scelta', aliq, x?.iva ?? 20]], [x && ['Elimina', 'elimina', 'rischio'], ['Annulla', null], ['Salva', 'ok', 'primo']].filter(Boolean));
+    if (!v) return; if (v.scelta === 'elimina') return scrivi('riga eliminata', l => l.filter(q => q.id !== x.id));
+    delete v.scelta; if (!v.des) return avvisa('Scrivi la descrizione della riga.');
+    scrivi(x ? 'riga' : 'nuova riga', (l, op) => x ? l.map(q => q.id === x.id ? { ...q, ...v } : q) : [...l, { id: op.nuovoId('RIGHE'), ...v }]);
+  }
+}
+/* --- stampa della fattura: l'intestazione del negozio sta solo nell'archivio locale, mai nel programma --- */
+function stampaFattura(r) {
+  const c = db.intestatari?.righe.get(r.ID_cliente) ?? {}, k = contoFattura(r), foglio = el('div');
+  const pagina = el('style', {}, '@page{size:A4 portrait;margin:14mm}');
+  const disegnaF = () => { const t = db.fatture.intestazione ?? [], td = (l, cl) => el('tr', { classe: cl ?? '' }, l.map((x, i) => el('td', { classe: i ? 'n' : '' }, x)));
+    foglio.replaceChildren(el('div', { classe: 'carta fatt' }, el('div', { classe: 'testata' }, t.length ? t.map((x, i) => i ? el('p', {}, x) : el('h1', {}, x)) : el('p', { classe: 'manca' }, 'Intestazione non ancora scritta')),
+      el('div', { classe: 'dati' }, el('div', { classe: 'riq' }, [['Data fattura', mostraData(r.Data)], ['Numero fattura', r.Numero], ['Partita IVA o codice fiscale', c.PI || c.CF]].map(([a, b]) => el('p', {}, el('small', {}, a), String(b ?? '')))), el('div', { classe: 'riq a' }, el('p', {}, c.Genere ?? ''), el('p', {}, el('b', {}, c.Cliente ?? '')), el('p', {}, c.Via ?? ''), el('p', {}, [c.CAP, c['Città'], c.Prov].filter(Boolean).join(' ')))),
+      el('table', {}, el('colgroup', {}, [48, 12, 15, 9, 16].map(w => el('col', { style: `width:${w}%` }))), el('thead', {}, el('tr', {}, ['Descrizione', 'Quantità', 'Prezzo un.', 'C. IVA', 'Importo totale'].map((x, i) => el('th', { classe: i ? 'n' : '' }, x)))), el('tbody', {}, (r.RIGHE ?? []).map(x => td([x.des ?? '', n0(x.q ?? 0), soldi(x.p), String(x.iva ?? ''), soldi(r2((x.q ?? 0) * (x.p ?? 0)))])))),
+      el('div', { classe: 'fondo' }, el('table', {}, el('thead', {}, el('tr', {}, ['C. IVA', 'Imponibile', 'Aliquota %', 'Imposta'].map((x, i) => el('th', { classe: i ? 'n' : '' }, x)))), el('tbody', {}, k.voci.map(v => td([String(v.cod), soldi(v.imp), String(v.aliq), v.aliq > 0 ? soldi(v.tax) : v.descr || soldi(0)])), td(['Totali', soldi(k.imp), '', soldi(k.tax)], 'totale'))),
+        el('table', {}, el('tbody', {}, td(['Totale fattura', soldi(k.tot)]), td(['Sconto incondizionato', soldi(r.Sconto ?? 0)]), td(['Netto a pagare, euro', soldi(k.netto)], 'totale')))))); };
+  const a = el('div', { classe: 'anteprima' }, pagina, el('div', { classe: 'attrezzi' }, el('strong', {}, 'Anteprima di stampa'), el('button', { onclick: intesta }, 'Intestazione'), el('button', { onclick: () => a.remove() }, 'Chiudi'), el('button', { classe: 'primo', onclick: () => print() }, 'Stampa')), el('div', { classe: 'rotolo' }, foglio));
+  async function intesta() {
+    const t = el('textarea', { rows: 7, spellcheck: false }, (db.fatture.intestazione ?? []).join('\n'));
+    if (!(await chiedi({ titolo: 'Intestazione delle fatture', testo: 'La prima riga è il nome, in grande; sotto indirizzo, telefono, partita IVA. Resta solo nell\'archivio su questo computer.', corpo: el('div', { classe: 'campi' }, el('label', {}, 'Una riga per ogni riga stampata', t)), azioni: [['Annulla', null], ['Salva', 1, 'primo']] }))) return;
+    db.fatture.intestazione = t.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean); archivio.segna('fatture'); disegnaF();
+  }
+  document.body.append(a); disegnaF(); if (!db.fatture.intestazione?.length) intesta();
+}
+/* --- posta: indirizzi presi dagli altri archivi, elenco da svuotare dopo la stampa --- */
+const FONTI = { clienti: r => ({ socio: [r.Cognome_Cliente, r.Nome_Cliente].filter(x => !vuoto(x)).join(' '), via: r.Via, CAP: r.CAP, "CITTA'": r['Città'], PROV: null }), fornitori: r => ({ tit: 'Spett.le', socio: r.Fornitore, via: r.Via_Fornitore, CAP: r.CAP_Fornitore, "CITTA'": r['Città_Fornitore'], PROV: null }), intestatari: r => ({ tit: r.Genere, socio: r.Cliente, via: r.Via, CAP: r.CAP, "CITTA'": r['Città'], PROV: r.Prov }) };
+async function prendiIndirizzi() {
+  const tutti = []; for (const a in FONTI) if (db[a]) for (const r of db[a].righe.values()) { const x = FONTI[a](r); if (!vuoto(x.socio) && !vuoto(x.via)) tutti.push({ x, da: `${TAB[SCHEMI[a].tab]}, ${SCHEMI[a].nome.toLowerCase()}`, k: norm([x.socio, x.via, x["CITTA'"]].join(' ')) }); }
+  if (!tutti.length) return avvisa('Negli altri archivi non ci sono indirizzi completi di via.');
+  tutti.sort((p, q) => ordinatore.compare(p.x.socio, q.x.socio)); const scelti = new Set(), lista = el('div', { classe: 'indirizzi' }), conto = el('p', { role: 'status' });
+  const cerca = el('input', { type: 'search', placeholder: 'Cerca un nome, una via o una città', 'aria-label': 'Cerca un indirizzo', spellcheck: false, oninput: disegnaL });
+  function disegnaL() { const p = norm(cerca.value).split(/\s+/).filter(Boolean), l = tutti.filter(t => p.every(w => t.k.includes(w))); conto.textContent = `${n0(l.length)} indirizzi${l.length > 200 ? ', qui i primi 200' : ''}. Scelti: ${n0(scelti.size)}.`;
+    lista.replaceChildren(...l.slice(0, 200).map(t => el('label', {}, el('input', { type: 'checkbox', checked: scelti.has(t), onchange: e => { e.target.checked ? scelti.add(t) : scelti.delete(t); conto.textContent = conto.textContent.replace(/Scelti: .*/, `Scelti: ${n0(scelti.size)}.`); } }), el('span', {}, el('b', {}, t.x.socio), ` ${[t.x.via, t.x.CAP, t.x["CITTA'"]].filter(Boolean).join(' ')}`), el('small', {}, t.da)))); }
+  disegnaL(); if (!(await chiedi({ titolo: 'Prendi indirizzi dagli altri archivi', corpo: el('div', { classe: 'campi' }, cerca, conto, lista), azioni: [['Annulla', null], ['Aggiungi gli scelti', 1, 'primo']] })) || !scelti.size) return;
+  const s = SCHEMI.posta; modifica(`${n0(scelti.size)} destinatari aggiunti`, op => { for (const t of scelti) { const id = op.nuovoId(s.tabella); op.scheda(id, { [s.id]: id, ...Object.fromEntries(s.campi.map(c => [c.n, t.x[c.n] || null])) }); } });
+  mostra('ricerca'); avvisa(`Aggiunti ${n0(scelti.size)} destinatari.`, ['Annulla', annulla]);
+}
+async function svuotaPosta() {
+  const l = [...D().righe.keys()]; if (!l.length) return avvisa('L\'elenco è già vuoto.');
+  if (!(await chiedi({ titolo: 'Svuotare l\'elenco?', testo: `Toglie tutti i ${n0(l.length)} destinatari, per cominciare una nuova spedizione.`, azioni: [['Lascia tutto com\'è', false, 'primo'], ['Svuota', true, 'rischio']] }))) return;
+  modifica('elenco dei destinatari svuotato', op => { for (const id of l) op.scheda(id, undefined); }); scheda = null; giro = null; mostra('ricerca'); avvisa('Elenco svuotato.', ['Annulla', annulla]);
+}
+function foglioEtichette(righe, st, misura, salta) {
+  const [w, h, col, file] = MISURE[misura], n = col * file, tutte = [...Array(salta).fill(null), ...righe], out = [];
+  for (let i = 0; i < tutte.length; i += n) out.push(el('div', { classe: 'pagetic', style: `grid-template:repeat(${file},${h}mm)/repeat(${col},${w}mm);padding-top:${Math.max(0, (297 - h * file) / 2)}mm;padding-left:${(210 - w * col) / 2}mm` }, tutte.slice(i, i + n).map(r => el('div', { classe: 'etic' + (h < 30 ? ' piccola' : '') }, r ? st.testo(r).filter(Boolean).map((t, k) => el('div', { classe: k ? '' : 'nome' }, t)) : null))));
+  return el('div', { classe: 'etichette' }, out);
+}
+const pivaOk = t => { const c = String(t).replace(/\s/g, ''); if (!/^\d{11}$/.test(c)) return false; let s = 0; for (let i = 0; i < 11; i++) { let d = +c[i]; if (i % 2) { d *= 2; if (d > 9) d -= 9; } s += d; } return s % 10 === 0; };
+function regoleFatture({ regola, lista, righe, s, E, P }) {
+  if (arch === 'fatture') {
+    const num = [], doppi = [], ordine = [];
+    for (const g of tuttiGruppi(righe.filter(r => r.Data && r.Numero != null), annoDi)) {
+      g.sort((x, y) => x.Numero - y.Numero); g.forEach((r, i) => { const q = g[i - 1], id = r[s.id];
+        if (r.Numero - (q?.Numero ?? 0) > 1) num.push({ id, che: `Nel ${annoDi(r)} ${r.Numero - (q?.Numero ?? 0) === 2 ? `manca la ${r.Numero - 1}` : `mancano dalla ${(q?.Numero ?? 0) + 1} alla ${r.Numero - 1}`}` });
+        if (q?.Numero === r.Numero) doppi.push({ id, che: `Nel ${annoDi(r)} il numero ${r.Numero} è usato due volte` }); else if (q && q.Data > r.Data) ordine.push({ id, che: `La n. ${r.Numero} è del ${mostraData(r.Data)}, la n. ${q.Numero} del ${mostraData(q.Data)}` }); }); }
+    lista('doppinum', E, 'Numero ripetuto', 'Due fatture dello stesso anno con lo stesso numero.', doppi); lista('salti', P, 'Numeri saltati', 'Nella numerazione dell\'anno manca qualcosa.', num); lista('ordine', P, 'Data fuori ordine', 'Una fattura ha la data precedente a quella col numero prima.', ordine);
+    regola('righe', E, 'Fattura senza righe', '', r => !r.RIGHE?.length && valore(r, '_ETICHETTA')); regola('cliente', E, 'Cliente mancante', '', r => !valore(r, 'ID_cliente') && valore(r, '_ETICHETTA')); regola('datamanca', E, 'Senza data o numero', '', r => (!r.Data || r.Numero == null) && valore(r, '_ETICHETTA'));
+    regola('codiva', E, 'Codice IVA sconosciuto', '', r => (r.RIGHE ?? []).some(x => !db.aliquote?.righe.has(x.iva)) && valore(r, '_ETICHETTA')); regola('zero', P, 'Riga senza quantità o prezzo', '', r => { const x = (r.RIGHE ?? []).find(x => !x.q || !x.p); return x && (x.des ?? 'Riga senza descrizione'); });
+  }
+  if (arch === 'intestatari') {
+    regola('piva', E, 'Partita IVA sbagliata', 'Le cifre non superano il controllo previsto per le partite IVA italiane.', r => r.PI && !pivaOk(r.PI) && r.PI); regola('fisc', P, 'Codice fiscale di lunghezza strana', 'Dovrebbe avere 16 caratteri, o 11 cifre per gli enti.', r => r.CF && ![16, 11].includes(r.CF.replace(/\s/g, '').length) && r.CF); regola('niente', E, 'Né partita IVA né codice fiscale', '', r => !r.PI && !r.CF && 'Mancano tutti e due');
+    const us = new Set([...(db.fatture?.righe.values() ?? [])].map(f => f.ID_cliente)); regola('maiusati', P, 'Senza fatture', '', r => !us.has(r[s.id]) && 'Nessuna fattura');
+  }
+  if (arch === 'posta') { regola('cap', E, 'CAP sbagliato', 'Il CAP italiano ha cinque cifre.', r => r.CAP && !/^\d{5}$/.test(r.CAP.trim()) && r.CAP); lista('doppi', P, 'Destinatari ripetuti', '', perGruppi(righe.filter(r => r.socio), r => norm(r.socio + (r.via ?? ''))).flatMap(g => g.map(r => ({ id: r[s.id], che: `Uguale alla scheda ${g.filter(x => x !== r).map(x => x[s.id]).join(', ')}` })))); }
+}
+function provaFatture(metti) {
+  metti('aliquote', ['Art', 'Aliq', 'Descr'], [['Varie', 20, null], ['Libri', 0, 'Esente']]);
+  metti('intestatari', ['Genere', 'Cliente', 'Via', 'CAP', 'Città', 'Prov', 'PI'], [['Spett.le', 'CINECLUB LANTERNA', 'VIA DEI FARI, 12', '10100', 'TORINO', 'TO', '01234567897'], ['Egr. Sig.', 'OTTO ROCCASPINA', 'PIAZZA DEL MOLO, 3', '14100', 'ASTI', 'AT', '09876543217']]);
+  metti('fatture', ['ID_cliente', 'Data', 'Numero', 'Sconto'], [[1, '2001-03-12', 1, 0], [2, '2001-06-20', 2, 0], [1, '2002-02-04', 1, -5]]);
+  const ri = [[['DVD', 3, 17.99, 1], ['LIBRI', 1, 12.9, 2]], [['CD MUSICALI', 2, 19.99, 1]], [['POSTERS', 5, 9.9, 1]]]; let i = 0; for (const [id, r] of db.fatture.righe) r.RIGHE = ri[id - 1].map(([des, q, p, iva]) => ({ id: ++i, des, q, p, iva })); db.fatture.prossimi.RIGHE = 50; db.fatture.intestazione = ['VIDEOTECA DELLA PROVA', 'Dischi, film e meraviglie', 'Via Inventata, 1 - 10100 Torino'];
+  metti('posta', ['tit', 'socio', 'via', 'CAP', "CITTA'", 'PROV'], [['Spett.le', 'CINECLUB LANTERNA', 'VIA DEI FARI, 12', '10100', 'TORINO', 'TO'], ['Gent. Sig.ra', 'ADA VALDORSI', 'CORSO DELLE NEVI, 45', '10152', 'TORINO', 'TO'], ['Egr. Avv.', 'IVO FERRABRINA', 'VIA DEL TRENO, 8', '14100', 'ASTI', 'AT']]);
+}
+
+/* ---------- 21. Avvio ------------------------------------------------------- */
 vesti();
 (async () => {
   if (location.hash === '#prova') { archivio.prova = archivio.manuale = true; datiProva(); return parti(); }
