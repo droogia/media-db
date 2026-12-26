@@ -1,6 +1,6 @@
 # media-db
 
-**Version 001.5**
+**Version 001.6**
 
 A catalogue for a private collection of films, discs, coins and pens, plus the archive of a closed shop with its invoices and an address labeller, in a single, self-contained HTML file (`Collezione.html`). It replaces seven Microsoft Access databases, `Film.mdb`, `Dischi.mdb`, `Monete.mdb`, `Penne.mdb`, `negozio.mdb`, `Fatture.mdb` and `posta_convertito.mdb`: it reads them directly in the browser, imports everything, and from then on keeps the data in plain text files in a folder of your choice. The interface is in Italian. No server, no installation, no build step.
 
@@ -18,12 +18,15 @@ A catalogue for a private collection of films, discs, coins and pens, plus the a
 
 ![The choice of the look](stili.png)
 
+![On the phone](telefono.png)
+
 *The titles and names in the screenshots are invented. This repository contains the program only, no collection data.*
 
 ## Contents
 
 - [Features](#features)
 - [Getting started](#getting-started)
+- [On the phone](#on-the-phone)
 - [Keyboard](#keyboard)
 - [The original databases](#the-original-databases)
 - [How Access objects map to the program](#how-access-objects-map-to-the-program)
@@ -50,6 +53,7 @@ A catalogue for a private collection of films, discs, coins and pens, plus the a
 - **Shop**: stock movements inside each article, purchases and sales, value of the stock at any year, sales by year and month, search across all the sections
 - **Invoices** (*Fatture*): lines with VAT included, recap by VAT code, automatic number, printed invoice and register, totals by year and customer
 - **Post** (*Posta*): a list of addresses, typed or taken from the other archives, printed as envelope labels, return receipt labels and a postal list
+- **Phone version**, for browsing only: search, filters, covers, records. It works offline from a copy of the data prepared on the PC
 - **Fifteen looks** (*Stile*, in the top bar), from the sober default to starship consoles, op art, patchwork, comics, 8 bit, casino lights and a 1997 home page. The choice is remembered by the browser; data, functions and prints do not change
 - **Readable capitals** (*Maiuscole leggibili*): shows `CITTA' DI CARTA, LA` as `Città di Carta, La` on screen and in print, without touching the stored text
 - **Bulk edit**, **undo** (up to 200 steps per session), **print** with preview, **Excel export**
@@ -66,6 +70,20 @@ The data are imported and saved in the same folder. The next time, *Apri la coll
 A database that is kept elsewhere, or found later, can be added with *Archivio* > *Importa da Access*, which accepts files from any folder. After the import, changes made in Access are not picked up: the same command replaces the whole archive, after asking.
 
 Firefox and Safari cannot write to a folder: there the files are opened by hand and changes are saved by downloading them.
+
+## On the phone
+
+On a small touch screen the same address opens a different, read-only interface. The PC version never uses it.
+
+1. On the PC: *Archivio*, then *Prepara per il telefono*. Choose the archives and save `Collezione-telefono.dat` where the phone can read it, for example in iCloud Drive. Shop, invoices and post are off by default, because they hold other people's data. The file is **not encrypted**.
+2. On the phone: open the page, add it to the Home screen (on iPhone: Share, *Add to Home Screen*), and open it from the new icon.
+3. *Carica i dati*, and pick the file. The archives (`.json`) and the Access databases (`.mdb`) are accepted too.
+
+To update the phone, repeat step 1 and use *Menu*, *Aggiorna i dati*. A file prepared on the PC replaces everything; a single `.json` or `.mdb` replaces only its own archive. A damaged file changes nothing.
+
+On iPhone the data loaded in Safari and in the Home screen app are separate, and Safari can delete its own after some days without visits: load them in the app.
+
+Android follows the same steps on purpose, without using its folder access, so that a test on Android also covers the iPhone. Adding `#telefono` to the address shows this interface on a PC, `#prova-telefono` with sample data.
 
 ## Keyboard
 
@@ -470,7 +488,8 @@ The script is divided into numbered sections:
 | 18. *Copertine* | Cover search, storage, card controls, background job, gallery view, sample page |
 | 19. *Monete, penne e negozio* | Stock panel, linked articles, *Ricerca generale*, *Magazzino*, *Vendite*, *Riepilogo*, checks of the new archives |
 | 20. *Fatture e posta* | Invoice lines and totals, letterhead, invoice and label prints, choice of addresses, checks |
-| 21. *Avvio* | Startup |
+| 21. *Telefono* | File for the phone, local copy, read-only interface for small touch screens |
+| 22. *Avvio* | Startup |
 
 The looks are pure CSS. Every colour, border, font and background is a variable; `[data-pelle]` holds the default values and `[data-pelle=name]` those of each look, followed by its few own rules. All the decorations are original drawings, inline SVG or gradients: no logos, characters, external images or fonts. Paper (`.carta`) resets the variables, so prints are always the same. The list with names and descriptions is `PELLI`, in section 6 of the code.
 
@@ -505,6 +524,12 @@ Every change goes through `modifica(description, work)`, which records the previ
 - If the file was changed by another window in the meantime, the program asks before overwriting it.
 - A damaged archive is reported and never overwritten.
 - `localStorage` only holds display settings: text size, columns, view, capitals.
+
+### Phone file and local copy
+
+`Collezione-telefono.dat` holds the text `COLLEZIONE1` and a line feed, ten digits with the length of the index, the index in JSON (`salvato`, `archivi`: name and size, `cop`: archive, record and size), then the archives in the format above and the covers as JPEG thumbnails of up to 320 pixels.
+
+The phone keeps the data in IndexedDB as text and bytes, never as `Blob`: WebKit can refuse to store them. Each cover is a separate record, read when it is shown. New covers are written next to the old ones, which are deleted only at the end. `sw.js` is registered only on phones and keeps a copy of the page for offline use; with a connection the latest version is always used.
 
 ### Privacy
 
@@ -593,13 +618,15 @@ They are not part of the archive files, of the daily backups or of undo.
 | File | Purpose |
 |---|---|
 | `Collezione.html` | The program (HTML, CSS and JavaScript in one file) |
+| `sw.js`, `collezione.webmanifest`, `icona-*.png` | Phone only: offline copy, name and icon of the installed app |
 | `index.html` | Helper that redirects to `Collezione.html`, so the GitHub Pages root URL works |
 | `THIRD-PARTY.txt` | Licences of the bundled Access reader and its dependencies |
-| `scaffale.png`, `scheda.png`, `negozio.png`, `fattura.png`, `stili.png` | Screenshots used in this README |
+| `scaffale.png`, `scheda.png`, `negozio.png`, `fattura.png`, `stili.png`, `telefono.png` | Screenshots used in this README |
 | `.gitignore` | Keeps databases, archives and backups out of the repository |
 
 ## Changelog
 
+- **v001.6**: read-only phone version for iPhone and Android, installable and offline; file for the phone prepared on the PC
 - **v001.5**: invoice and post archives, with invoice, label and postal list prints; two more looks
 - **v001.4**: thirteen selectable looks
 - **v001.3**: coins, pens and shop archives, each with its own tab; stock movements, stock value, sales; photographs; import of single databases from any folder
